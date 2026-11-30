@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{n as e}from"./B_0XZfqm.js";import{Y as t,t as n}from"./CTyid2q9.js";import{a as r,i}from"./O-6xlBMV.js";function a(e,n){return t(e.$slots,`default`)}var o,s;function c(){return(c=e((()=>{n(),r(),o={},s=i(o,[[`render`,a]]),o.__docgenInfo=Object.assign({displayName:o.name??o.__name},{displayName:`event`,description:``,tags:{},slots:[{name:`default`}],sourceFiles:[`/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/layouts/event.vue`]})})))()}c();export{s as default};

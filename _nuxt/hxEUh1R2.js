@@ -1,5 +1,0 @@
-import{n as e}from"./B_0XZfqm.js";import{n as t,t as n}from"./Bhab53A7.js";var r,i,a,o;function s(){return(s=e((()=>{t(),r={component:n,argTypes:{address:{description:`Contains Information like (Name/Street/Postal Code/City)`,type:`object`},coords:{description:`Coordinates split into Latitude and Longitude`,type:`object`},marker:{description:`Coordinates split into Latitude and Longitude for the marker`,type:`object`},headline:{description:`Headline for the Google Map Component`,type:`object`}},title:`Components/Google Maps`},i={headline:{text:`Hier sind wir`,level:`h3`},coords:{latitude:`50.10343087097074`,longitude:`8.760059035466721`},marker:{latitude:`50.10343087097074`,longitude:`8.760059035466721`},address:{name:`glueckkanja AG`,street:`Kaiserstraße 39`,postalCode:`63065`,city:`Offenbach am Main`}},a={args:{...i}},o=[`GoogleMaps`],a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{
-  args: {
-    ...baseArgs
-  }
-}`,...a.parameters?.docs?.source}}}})))()}s();export{a as GoogleMaps,o as __namedExportsOrder,r as default};
