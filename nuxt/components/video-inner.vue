@@ -153,6 +153,7 @@ export default {
         `${this.variant ? 'video--' + this.variant : ''}`,
         `${Tools.isTrue(this.left) ? 'video--left' : ''}`,
         `${Tools.isTrue(this.light) ? 'video--light' : ''}`,
+        `${Tools.isTrue(this.titleBold) ? 'video--title-bold' : ''}`,
         `${this.hasCustomLevel ? 'video--custom-level' : ''}`,
         this.elementClasses.root,
         'vue-component',
@@ -316,6 +317,10 @@ export default {
       type: [String, Boolean],
       default: false,
     },
+    titleBold: {
+      type: [String, Boolean],
+      default: false,
+    },
     level: {
       default: 'h4',
     },
@@ -447,6 +452,12 @@ export default {
             flex-shrink: 0;
           }
         }
+      }
+    }
+
+    &.video--title-bold {
+      .headline {
+        @include font-weight($weight: 'bold', $important: true);
       }
     }
   }
