@@ -1,0 +1,5 @@
+import{n as e}from"./B_0XZfqm.js";import{n as t,t as n}from"./CStgx3nP.js";var r,i,a;function o(){return(o=e((()=>{n(),r={title:`Components/List`,component:t},i={args:{items:[`Identifikation der IT Bedürfnisse aller Mitarbeiter`,`Entiwcklung IT Strategie`,`Homogenisierung standortübergreifender IT-Infrastruktur`,`Transformation zu modernen Arbeitsplätzen`,`Umstellung von 1.600 Windows Clients auf 600 Smartphones`]}},a=[`List`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+  args: {
+    items: ['Identifikation der IT Bedürfnisse aller Mitarbeiter', 'Entiwcklung IT Strategie', 'Homogenisierung standortübergreifender IT-Infrastruktur', 'Transformation zu modernen Arbeitsplätzen', 'Umstellung von 1.600 Windows Clients auf 600 Smartphones']
+  }
+}`,...i.parameters?.docs?.source}}}})))()}o();export{i as List,a as __namedExportsOrder,r as default};
