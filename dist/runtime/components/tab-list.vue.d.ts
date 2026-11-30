@@ -1,46 +1,49 @@
-declare namespace _default {
-    let tagName: string;
-    function data(): {
-        smallVariant: string;
-        showLeftArrow: boolean;
-        showRightArrow: boolean;
-        currentIndex: number;
-        currentTabId: string;
-    };
-    function mounted(): void;
-    namespace computed {
-        function leftValue(): boolean;
-        function columnClassList(): any[];
-        function variantClass(): any;
-        function classList(): (string | (() => any))[];
-        function listClassList(): string[];
-        function isSmall(): any;
-        function hideContainer(): boolean;
-    }
-    namespace methods {
-        function canScrollLeft(): any;
-        function canScrollRight(): any;
-        function tabClassList(index: any): string[];
-        function ariaSelected(index: any): any;
-        function boxClassList(tab: any): string[];
-        function isLink(tab: any): any;
-        function linkAttributes(tab: any, index: any): {};
-        function handleContentSwitch(id: any): void;
-        function handleClick(e: any): void;
-        function handleScroll(): void;
-        function getArrowOffset(): any;
-        function scrollToTab(index: any): void;
-        function scrollToNext(): void;
-        function scrollToPrevious(): void;
-    }
-    namespace props {
-        let list: ArrayConstructor;
-        let tabs: BooleanConstructor;
-        namespace left {
-            let _default: null;
-            export { _default as default };
-        }
-        let variant: StringConstructor;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    list: ArrayConstructor;
+    tabs: BooleanConstructor;
+    left: {
+        default: null;
+    };
+    variant: StringConstructor;
+}>, {}, {
+    smallVariant: string;
+    showLeftArrow: boolean;
+    showRightArrow: boolean;
+    currentIndex: number;
+    currentTabId: string;
+}, {
+    leftValue(): boolean;
+    columnClassList(): string[];
+    variantClass(): string;
+    classList(): string[];
+    listClassList(): string[];
+    isSmall(): boolean;
+    hideContainer(): boolean;
+}, {
+    canScrollLeft(): boolean | undefined;
+    canScrollRight(): boolean | undefined;
+    tabClassList(index: any): string[];
+    ariaSelected(index: any): boolean;
+    boxClassList(tab: any): string[];
+    isLink(tab: any): any;
+    linkAttributes(tab: any, index: any): {};
+    handleContentSwitch(id: any): void;
+    handleClick(e: any): void;
+    handleScroll(): void;
+    getArrowOffset(): any;
+    scrollToTab(index: any): void;
+    scrollToNext(): void;
+    scrollToPrevious(): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    list: ArrayConstructor;
+    tabs: BooleanConstructor;
+    left: {
+        default: null;
+    };
+    variant: StringConstructor;
+}>> & Readonly<{}>, {
+    left: null;
+    tabs: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

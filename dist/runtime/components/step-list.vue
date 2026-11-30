@@ -88,67 +88,65 @@
     </div>
   </div>
 </template>
-<script>
-import UtilityAnimation from '../utils/utility-animation.js';
 
+<script>
+import UtilityAnimation from "../utils/utility-animation.js";
 export default {
-  tagName: 'step-list',
+  tagName: "step-list",
   props: {
     background: {
       type: String,
-      default: 'var(--color-primary-accent)',
+      default: "var(--color-primary-accent)"
     },
     color: {
       type: String,
-      default: 'var(--color-copy-light)',
+      default: "var(--color-copy-light)"
     },
     accentColor: String,
     accentLightText: {
       type: Boolean,
-      default: false,
+      default: false
     },
     headline: {
       type: Object,
-      default: null,
+      default: null
     },
     subline: {
       type: String,
-      default: '',
+      default: ""
     },
     list: {
       type: Array,
-      required: true,
+      required: true
     },
     variant: {
       type: String,
-      default: null,
+      default: null
     },
     sticky: {
       type: Boolean,
-      default: false,
-    },
+      default: false
+    }
   },
   mounted() {
     if (!this.$refs.root) return;
-
     UtilityAnimation.init([this.$refs.root]);
-
     if (this.accentColor) {
-      this.$refs.root.style.setProperty('--color-step-list-highlight', this.accentColor);
+      this.$refs.root.style.setProperty("--color-step-list-highlight", this.accentColor);
     }
-
     this.$refs.root.style.setProperty(
-      '--color-step-list-highlight-copy',
-      this.accentLightText ? 'var(--color-copy-light)' : 'var(--color-step-list-override-copy, var(--color-copy))'
+      "--color-step-list-highlight-copy",
+      this.accentLightText ? "var(--color-copy-light)" : "var(--color-step-list-override-copy, var(--color-copy))"
     );
   },
   methods: {
     animationIndex(index, isIcon = false) {
       return index * 2 + (isIcon ? 2 : 1);
-    },
-  },
+    }
+  }
 };
 </script>
+
 <style>
 .step-list {
   padding: 6rem 0;

@@ -1,51 +1,66 @@
-declare namespace _default {
-    let tagName: string;
-    function data(): {
-        edited: boolean;
-        userValue: null;
-    };
-    namespace computed {
-        function classList(): (string | (() => "" | "mb-3" | "mb-8"))[];
-        function showInClasses(): any;
-        function groupClass(): "" | "mb-3" | "mb-8";
-        function errorId(): string;
-        function readonly(): any;
-        function required(): any;
-        function placeholder(): any;
-        function value(): any;
-    }
-    function mounted(): void;
-    namespace methods {
-        function getRequiredMsg(element: any): any;
-        function handleChange(e: any): void;
-        function handleChangeTextarea(e: any): void;
-        function handleReset(): void;
-        function handleFormFieldUpdate(e: any): void;
-    }
-    namespace props {
-        let options: ArrayConstructor;
-        let field: ObjectConstructor;
-        namespace id {
-            let _default: null;
-            export { _default as default };
-        }
-        namespace name {
-            let _default_1: null;
-            export { _default_1 as default };
-        }
-        namespace formId {
-            let _default_2: null;
-            export { _default_2 as default };
-        }
-        namespace replaceValue {
-            let _default_3: null;
-            export { _default_3 as default };
-        }
-        namespace hasAnimation {
-            let _default_4: null;
-            export { _default_4 as default };
-        }
-        let hasError: BooleanConstructor;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    options: ArrayConstructor;
+    field: ObjectConstructor;
+    id: {
+        default: null;
+    };
+    name: {
+        default: null;
+    };
+    formId: {
+        default: null;
+    };
+    replaceValue: {
+        default: null;
+    };
+    hasAnimation: {
+        default: null;
+    };
+    hasError: BooleanConstructor;
+}>, {}, {
+    edited: boolean;
+    userValue: null;
+}, {
+    classList(): string[];
+    showInClasses(): any;
+    groupClass(): "" | "mb-3" | "mb-8";
+    errorId(): string;
+    readonly(): "readonly" | null;
+    required(): "required" | null;
+    placeholder(): any;
+    value(): any;
+}, {
+    getRequiredMsg(element: any): any;
+    handleChange(e: any): void;
+    handleChangeTextarea(e: any): void;
+    handleReset(): void;
+    handleFormFieldUpdate(e: any): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    options: ArrayConstructor;
+    field: ObjectConstructor;
+    id: {
+        default: null;
+    };
+    name: {
+        default: null;
+    };
+    formId: {
+        default: null;
+    };
+    replaceValue: {
+        default: null;
+    };
+    hasAnimation: {
+        default: null;
+    };
+    hasError: BooleanConstructor;
+}>> & Readonly<{}>, {
+    name: null;
+    id: null;
+    hasAnimation: null;
+    hasError: boolean;
+    formId: null;
+    replaceValue: null;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

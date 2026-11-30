@@ -87,64 +87,57 @@
     </a>
   </li>
 </template>
-<script>
-import State from '../utils/state.js';
 
+<script>
+import State from "../utils/state.js";
 export default {
-  tagName: 'v-header-item',
+  tagName: "v-header-item",
   computed: {
     navigation() {
       if (this.lowerLang && this.activeNavigation) return this.activeNavigation;
-    },
+    }
   },
   methods: {
     headerItemClasses(item) {
       return [
-        'header__item',
-        item.languages && item.languages[this.lowerLang]?.active ? State.ACTIVE : '',
-        item.isMobile ? 'is--mobile' : '',
-        item.skin,
+        "header__item",
+        item.languages && item.languages[this.lowerLang]?.active ? State.ACTIVE : "",
+        item.isMobile ? "is--mobile" : "",
+        item.skin
       ];
     },
     headerLinkClasses(item, index) {
-      return this.getListClasses(item, index, ['header__link custom']);
+      return this.getListClasses(item, index, ["header__link custom"]);
     },
     getListClasses(item, index, classes) {
       const isLinkListHidden = this.isLinkListHidden(item, index);
-
-      return [...classes, isLinkListHidden ? '' : State.EXPANDED];
+      return [...classes, isLinkListHidden ? "" : State.EXPANDED];
     },
     isLinkListHidden(item, index) {
       const id = this.getId(item, index);
-
       return !this.linkLists[id] ? true : false;
     },
     isMenuButton(item) {
       return this.crawlableMenus && !!item.children;
     },
     isMenuOpen(item, index) {
-      // Open as a list in the mobile menu, or as the flyout on a large screen.
       return !this.isLinkListHidden(item, index) || this.openFlyout === index;
     },
     getMenuId(item, index, listIndex) {
       if (!this.crawlableMenus) return null;
-
       return `header-menu-${this.getIdToken(item, index)}-${listIndex}`;
     },
     getMenuControls(item, index) {
-      // The lists in the menu, then the flyout, which a large screen shows instead.
       const lists = item.children.map((_, listIndex) => this.getMenuId(item, index, listIndex));
-
-      return [...lists, this.getFlyoutId(item, index)].join(' ');
+      return [...lists, this.getFlyoutId(item, index)].join(" ");
     },
     navHighlightClasses(item, index) {
       const isHidden = this.isLinkListHidden(item, index);
-
-      return ['header__nav-highlight custom', isHidden ? 'is-hidden' : ''];
+      return ["header__nav-highlight custom", isHidden ? "is-hidden" : ""];
     },
     headerProductListClasses(item, index) {
-      return this.getListClasses(item, index, ['header__product-list', this.inTransition ? State.IN_TRANSITION : '']);
-    },
+      return this.getListClasses(item, index, ["header__product-list", this.inTransition ? State.IN_TRANSITION : ""]);
+    }
   },
   props: {
     lowerLang: String,
@@ -159,11 +152,11 @@ export default {
     getFlyoutId: Function,
     openFlyout: {
       type: Number,
-      default: null,
+      default: null
     },
     inTransition: Boolean,
     renderMegaMenu: Boolean,
-    crawlableMenus: Boolean,
-  },
+    crawlableMenus: Boolean
+  }
 };
 </script>

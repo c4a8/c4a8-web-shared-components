@@ -1,143 +1,145 @@
 <template>
-  <div :class="videoClass" :onclick="onClick" ref="root" data-utility-animation-ref="root">
-    <wrapper classes="row align-items-end no-gutters" :hideContainer="!isVariantRow">
-      <div
-        :class="videoPlayerClass"
-        :id="videoId"
-        data-utility-animation-step="1"
-        data-utility-animation-ref="video-player"
-      >
-        <template v-if="videoParsed.lightbox">
-          <lightbox
-            classes="video__lightbox-frame media-viewer"
-            :source="dataSrc"
-            :source-caption="dataCaption"
-            :cloudinary="cloudinary"
-            @click="handleLightboxClick"
-            @lightbox-close="handleLightboxClose"
-          >
-            <template #lightbox-content>
+  <div :style="style">
+    <div :class="videoClass" :onclick="onClick" ref="root" data-utility-animation-ref="root">
+      <wrapper classes="row align-items-end no-gutters" :hideContainer="!isVariantRow">
+        <div
+          :class="videoPlayerClass"
+          :id="videoId"
+          data-utility-animation-step="1"
+          data-utility-animation-ref="video-player"
+        >
+          <template v-if="videoParsed.lightbox">
+            <lightbox
+              classes="video__lightbox-frame media-viewer"
+              :source="dataSrc"
+              :source-caption="dataCaption"
+              :cloudinary="cloudinary"
+              @click="handleLightboxClick"
+              @lightbox-close="handleLightboxClose"
+            >
+              <template #lightbox-content>
+                <iframe
+                  class="video__iframe"
+                  v-if="isPlayed"
+                  frameborder="0"
+                  allowfullscreen="1"
+                  allow="autoplay; fullscreen"
+                  :src="embedSrc"
+                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"
+                  scrolling="no"
+                ></iframe>
+              </template>
+              <div class="img-fluid">
+                <v-img :img="videoParsed.thumb" :cloudinary="true" :alt="videoParsed.alt" :lazy="lazy" />
+              </div>
+              <span class="media-viewer-container">
+                <span class="video-player-icon">
+                  <i class="fas fa-play"></i>
+                </span>
+              </span>
+            </lightbox>
+
+            <a
+              class="js-video-button media-viewer video-player-btn"
+              href="javascript:;"
+              :data-src="dataSrc"
+              :data-caption="dataCaption"
+              :data-hs-fancybox-options="dataOptionsLightBox"
+              ref="lightbox"
+              @click="handleLightboxClick"
+              style="display: none"
+            >
+              <div class="img-fluid">
+                <v-img :img="videoParsed.thumb" :cloudinary="true" :alt="videoParsed.alt" :lazy="lazy" />
+              </div>
+              <span class="media-viewer-container">
+                <span class="video-player-icon">
+                  <i class="fas fa-play"></i>
+                </span>
+              </span>
+            </a>
+          </template>
+          <template v-else>
+            <div class="img-fluid video-player-preview">
+              <v-img :img="videoParsed.thumb" :cloudinary="true" :alt="videoParsed.alt" :lazy="lazy" />
+            </div>
+            <template v-if="videoParsed.id">
+              <a
+                class="js-inline-video-player video__player-btn video-player-btn video-player-centered"
+                href="javascript:;"
+                :data-hs-video-player-options="dataOptionsRegular"
+                ref="video-player"
+                @click="handleButtonClick"
+              >
+                <span class="video-player-icon video__player-icon">
+                  <i class="fas fa-play"></i>
+                </span>
+              </a>
+            </template>
+            <div class="embed-responsive embed-responsive-16by9" ref="iframeContainer">
               <iframe
                 class="video__iframe"
                 v-if="isPlayed"
                 frameborder="0"
                 allowfullscreen="1"
-                allow="autoplay; fullscreen"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                width="640"
+                height="360"
                 :src="embedSrc"
                 sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"
-                scrolling="no"
               ></iframe>
-            </template>
-            <div class="img-fluid">
-              <v-img :img="videoParsed.thumb" :cloudinary="true" :alt="videoParsed.alt" :lazy="lazy" />
             </div>
-            <span class="media-viewer-container">
-              <span class="video-player-icon">
-                <i class="fas fa-play"></i>
-              </span>
-            </span>
-          </lightbox>
-
-          <a
-            class="js-video-button media-viewer video-player-btn"
-            href="javascript:;"
-            :data-src="dataSrc"
-            :data-caption="dataCaption"
-            :data-hs-fancybox-options="dataOptionsLightBox"
-            ref="lightbox"
-            @click="handleLightboxClick"
-            style="display: none"
-          >
-            <div class="img-fluid">
-              <v-img :img="videoParsed.thumb" :cloudinary="true" :alt="videoParsed.alt" :lazy="lazy" />
-            </div>
-            <span class="media-viewer-container">
-              <span class="video-player-icon">
-                <i class="fas fa-play"></i>
-              </span>
-            </span>
-          </a>
-        </template>
-        <template v-else>
-          <div class="img-fluid video-player-preview">
-            <v-img :img="videoParsed.thumb" :cloudinary="true" :alt="videoParsed.alt" :lazy="lazy" />
-          </div>
-          <template v-if="videoParsed.id">
-            <a
-              class="js-inline-video-player video__player-btn video-player-btn video-player-centered"
-              href="javascript:;"
-              :data-hs-video-player-options="dataOptionsRegular"
-              ref="video-player"
-              @click="handleButtonClick"
-            >
-              <span class="video-player-icon video__player-icon">
-                <i class="fas fa-play"></i>
-              </span>
-            </a>
           </template>
-          <div class="embed-responsive embed-responsive-16by9" ref="iframeContainer">
-            <iframe
-              class="video__iframe"
-              v-if="isPlayed"
-              frameborder="0"
-              allowfullscreen="1"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              width="640"
-              height="360"
-              :src="embedSrc"
-              sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"
-            ></iframe>
-          </div>
-        </template>
-      </div>
-      <template v-if="videoParsed.headline">
-        <div
-          :class="videoContentClass"
-          :onclick="onClickVideoContent"
-          data-utility-animation-step="1"
-          data-utility-animation-ref="video-content"
-        >
-          <div class="row no-gutters d-flex flex-wrap">
-            <template v-if="videoParsed.logo">
-              <div class="video__logo col-lg-5 order-lg-2 pb-3 pb-lg-0">
-                <v-img :img="videoParsed.logo" :cloudinary="true" :alt="videoParsed.logoAlt" :lazy="lazy" />
+        </div>
+        <template v-if="videoParsed.headline">
+          <div
+            :class="videoContentClass"
+            :onclick="onClickVideoContent"
+            data-utility-animation-step="1"
+            data-utility-animation-ref="video-content"
+          >
+            <div class="row no-gutters d-flex flex-wrap">
+              <template v-if="videoParsed.logo">
+                <div class="video__logo col-lg-5 order-lg-2 pb-3 pb-lg-0">
+                  <v-img :img="videoParsed.logo" :cloudinary="true" :alt="videoParsed.logoAlt" :lazy="lazy" />
+                </div>
+                <div class="col-lg-7 order-lg-1">
+                  <headline :level="level" :text="videoParsed.headline" :classes="headlineClasses" />
+                </div>
+              </template>
+              <template v-else>
+                <div class="col-lg-12 order-lg-1">
+                  <headline :level="level" :text="videoParsed.headline" :classes="headlineClasses" />
+                </div>
+              </template>
+              <div :class="videoTextClasses" v-if="videoParsed.text" v-html="videoParsed.text"></div>
+              <div class="col-lg-12 pt-2 pt-lg-4 order-lg-3" v-if="videoParsed.date">
+                {{ videoParsed.date }}
               </div>
-              <div class="col-lg-7 order-lg-1">
-                <headline :level="level" :text="videoParsed.headline" :classes="headlineClasses" />
-              </div>
-            </template>
-            <template v-else>
-              <div class="col-lg-12 order-lg-1">
-                <headline :level="level" :text="videoParsed.headline" :classes="headlineClasses" />
-              </div>
-            </template>
-            <div :class="videoTextClasses" v-if="videoParsed.text" v-html="videoParsed.text"></div>
-            <div class="col-lg-12 pt-2 pt-lg-4 order-lg-3" v-if="videoParsed.date">
-              {{ videoParsed.date }}
+            </div>
+            <div class="pt-4 pt-lg-6 pb-6" v-if="videoParsed.ctaText">
+              <cta
+                :text="videoParsed?.ctaText"
+                :href="videoParsed?.ctaHref"
+                :link="videoParsed?.link"
+                :target="videoParsed?.target"
+                :type="videoParsed?.type"
+              />
             </div>
           </div>
-          <div class="pt-4 pt-lg-6 pb-6" v-if="videoParsed.ctaText">
-            <cta
-              :text="videoParsed?.ctaText"
-              :href="videoParsed?.ctaHref"
-              :link="videoParsed?.link"
-              :target="videoParsed?.target"
-              :type="videoParsed?.type"
-            />
-          </div>
-        </div>
-      </template>
-    </wrapper>
+        </template>
+      </wrapper>
+    </div>
   </div>
 </template>
-<script>
-import UtilityAnimation from '../utils/utility-animation.js';
-import YoutubePlayer from '../utils/youtube-player.js';
-import Tools from '../utils/tools.js';
-import Analytics from '../utils/data-an.js';
 
+<script>
+import UtilityAnimation from "../utils/utility-animation.js";
+import YoutubePlayer from "../utils/youtube-player.js";
+import Tools from "../utils/tools.js";
+import Analytics from "../utils/data-an.js";
 export default {
-  tagName: 'video-inner',
+  tagName: "video-inner",
   computed: {
     videoClass() {
       return [
@@ -149,47 +151,57 @@ export default {
         `${this.spacing ? this.spacing : 'space-bottom-1 space-bottom-lg-0'}`,
         `${!this.isReversed() ? 'h-100' : ''}`,
         `${this.variant ? 'video--' + this.variant : ''}`,
+        `${Tools.isTrue(this.left) ? 'video--left' : ''}`,
+        `${Tools.isTrue(this.light) ? 'video--light' : ''}`,
+        `${Tools.isTrue(this.titleBold) ? 'video--title-bold' : ''}`,
+        `${this.hasCustomLevel ? 'video--custom-level' : ''}`,
         this.elementClasses.root,
-        'vue-component',
+        "vue-component"
       ];
+    },
+    style() {
+      return this.bgColor ? { "background-color": this.bgColor } : null;
     },
     videoPlayerClass() {
       return [
-        'video__player',
-        this.noAnimation ? '' : 'fade-in-bottom',
+        "video__player",
+        this.noAnimation ? "" : "fade-in-bottom",
         `${this.variantClasses}`,
-        `${this.isPlayed ? 'video-player-played is-starting' : ''}`,
-        `${this.videoParsed.ctaText ? 'video__player--has-link' : ''}`,
-        this.elementClasses['video-player'],
-        'vue-component',
+        `${this.isPlayed ? "video-player-played is-starting" : ""}`,
+        `${this.videoParsed.ctaText ? "video__player--has-link" : ""}`,
+        this.elementClasses["video-player"],
+        "vue-component"
       ];
     },
     videoContentClass() {
-      const paddingHorizontal = this.isCompact ? 'pt-4' : 'py-4 px-3';
-      const padding = !this.isReversed() ? ` ${paddingHorizontal} p-lg-5` : 'pb-4';
-
+      const paddingHorizontal = this.isCompact ? "pt-4" : "py-4 px-3";
+      const padding = !this.isReversed() ? ` ${paddingHorizontal} p-lg-5` : "pb-4";
       return [
-        'video__content',
-        this.noAnimation ? '' : 'fade-in-bottom',
-        `${this.videoParsed.ctaText ? 'hover__parent' : ''}`,
-        `${this.isVariantRow ? 'col-md-6 ' : 'flex-grow-1 ' + padding}`,
-        this.elementClasses['video-content'],
+        "video__content",
+        this.noAnimation ? "" : "fade-in-bottom",
+        `${this.videoParsed.ctaText ? "hover__parent" : ""}`,
+        `${this.isVariantRow ? `col-md-6 ${Tools.isTrue(this.left) ? "order-md-2" : "order-md-1"} ` : "flex-grow-1 " + padding}`,
+        this.elementClasses["video-content"]
       ];
     },
     videoTextClasses() {
-      return ['video__text col-lg-12 order-lg-3', this.isCompact ? '' : 'pt-2 pt-lg-4'];
+      return ["video__text col-lg-12 order-lg-3", this.isCompact ? "" : "pt-2 pt-lg-4"];
     },
     isCompact() {
-      return this.variant === 'compact';
+      return this.variant === "compact";
+    },
+    hasCustomLevel() {
+      return this.level && this.level !== "h4";
     },
     variantClasses() {
-      return !this.variant ? 'bg-dark' : this.isVariantRow ? 'col-md-6 order-md-2' : '';
+      const order = Tools.isTrue(this.left) ? "order-md-1" : "order-md-2";
+      return !this.variant ? "bg-dark" : this.isVariantRow ? `col-md-6 ${order}` : "";
     },
     isVariantRow() {
-      return this.variant === 'row';
+      return this.variant === "row";
     },
     videoParsed() {
-      return typeof this.video !== 'object' ? JSON.parse(this.video) : this.video;
+      return typeof this.video !== "object" ? JSON.parse(this.video) : this.video;
     },
     onClickVideoContent() {
       return this.videoParsed.ctaText ? `this.querySelector('a').click()` : null;
@@ -198,58 +210,55 @@ export default {
       return this.videoParsed.ctaText && this.videoParsed.id ? `this.querySelector('a').click()` : null;
     },
     videoId() {
-      return 'video-id__' + this.videoParsed.id;
+      return "video-id__" + this.videoParsed.id;
     },
     videoFrameId() {
-      return this.videoId + '-frame';
+      return this.videoId + "-frame";
     },
     headlineClasses() {
-      const variantClasses = this.isVariantRow || this.isCompact ? 'mb-0' : '';
-      const headlineClasses = this.isCompact ? 'h5-font-size' : 'h4-font-size';
-
-      return `${headlineClasses} ${variantClasses}`;
+      const variantClasses = this.isVariantRow || this.isCompact ? "mb-0" : "";
+      const headlineClasses = this.isCompact ? "h5-font-size" : `${this.level}-font-size`;
+      return `${headlineClasses} ${variantClasses} font-weight-bold`;
     },
     dataOptionsLightBox() {
       const options = {
-        selector: '#' + `${this.videoId}` + ' .js-video-button',
+        selector: `#${this.videoId} .js-video-button`,
         speed: 700,
-        buttons: ['fullScreen', 'close'],
+        buttons: ["fullScreen", "close"],
         media: {
           youtube: {
-            url: 'https://www.youtube-nocookie.com/embed/$4',
+            url: "https://www.youtube-nocookie.com/embed/$4",
             params: {
-              autoplay: 1,
-            },
-          },
-        },
+              autoplay: 1
+            }
+          }
+        }
       };
-
       return JSON.stringify(options);
     },
     options() {
       return {
         videoId: this.videoParsed.id,
-        parentSelector: '#' + this.videoId,
-        targetSelector: '#' + this.videoFrameId,
-        isAutoplay: true,
+        parentSelector: "#" + this.videoId,
+        targetSelector: "#" + this.videoFrameId,
+        isAutoplay: true
       };
     },
     dataOptionsRegular() {
       return JSON.stringify(this.options);
     },
     dataSrc() {
-      return 'https://www.youtube-nocookie.com/' + this.videoParsed.id;
+      return "https://www.youtube-nocookie.com/" + this.videoParsed.id;
     },
     embedSrc() {
       return YoutubePlayer.getEmbedSrc(this.videoParsed.id, this.options.isAutoplay, this.playlist, this.subtitles);
     },
     dataCaption() {
       return this.videoParsed.headline;
-    },
+    }
   },
   mounted() {
     if (!this.$refs.root) return;
-
     UtilityAnimation.init([this.$refs.root], this);
   },
   beforeDestroy() {
@@ -258,11 +267,10 @@ export default {
   },
   methods: {
     isReversed() {
-      return this.variant === 'reversed';
+      return this.variant === "reversed";
     },
     handleButtonClick() {
       this.isPlayed = true;
-
       this.$nextTick(() => {
         if (!this._videoTracker) {
           this._videoTracker = Analytics.createVideoTracker(
@@ -281,12 +289,12 @@ export default {
     },
     handleClose() {
       this.isPlayed = false;
-    },
+    }
   },
   data() {
     return {
       isPlayed: false,
-      elementClasses: {},
+      elementClasses: {}
     };
   },
   props: {
@@ -294,28 +302,42 @@ export default {
     variant: String,
     spacing: String,
     overlapping: [String, Boolean],
+    bgColor: String,
+    left: {
+      type: [String, Boolean],
+      default: false
+    },
+    light: {
+      type: [String, Boolean],
+      default: false
+    },
+    titleBold: {
+      type: [String, Boolean],
+      default: false,
+    },
     level: {
-      default: 'h4',
+      default: "h4"
     },
     noAnimation: {
       type: Boolean,
-      default: false,
+      default: false
     },
     playlist: {
       type: Boolean,
-      default: false,
+      default: false
     },
     subtitles: {
       type: String,
-      default: null,
+      default: null
     },
     lazy: {
       type: Boolean,
-      default: false,
-    },
-  },
+      default: false
+    }
+  }
 };
 </script>
+
 <style>
 .video__player-btn:hover,
 .video__player.video__player--has-link:hover {
@@ -349,22 +371,6 @@ export default {
   padding-right: 0;
 }
 .video.video--row .headline {
-  font-size: 1.125rem;
-  line-height: 1.6667em;
-}
-@media (min-width: 992px) {
-  .video.video--row .headline {
-    font-size: 1.25rem;
-    line-height: 1.7em;
-  }
-}
-@media (min-width: 1200px) {
-  .video.video--row .headline {
-    font-size: 1.25rem;
-    line-height: 1.7em;
-  }
-}
-.video.video--row .headline {
   font-weight: 100 !important;
 }
 .video.video--row .headline strong {
@@ -379,6 +385,81 @@ export default {
     content: "";
     width: 60%;
   }
+}
+.video.video--row:not(.video--custom-level) .headline {
+  font-size: 1.125rem;
+  line-height: 1.6667em;
+}
+@media (min-width: 992px) {
+  .video.video--row:not(.video--custom-level) .headline {
+    font-size: 1.25rem;
+    line-height: 1.7em;
+  }
+}
+@media (min-width: 1200px) {
+  .video.video--row:not(.video--custom-level) .headline {
+    font-size: 1.25rem;
+    line-height: 1.7em;
+  }
+}
+.video.video--row:not(.video--custom-level) .headline {
+  font-weight: 100 !important;
+}
+.video.video--row:not(.video--custom-level) .headline strong {
+  font-weight: inherit;
+}
+.video.video--row .video__text {
+  padding-right: 0;
+  line-height: 1.6em;
+}
+.video.video--row .video__text {
+  font-weight: 100 !important;
+}
+.video.video--row .video__text strong {
+  font-weight: inherit;
+}
+@media (min-width: 768px) {
+  .video.video--row .video__text {
+    padding-right: 1.5rem;
+    text-align: right;
+  }
+  .video.video--row .video__text::before {
+    content: "";
+    width: 60%;
+    flex-shrink: 0;
+  }
+}
+@media (min-width: 768px) {
+  .video.video--row.video--left .headline {
+    padding-right: 0;
+    padding-left: 1.5rem;
+    text-align: left;
+  }
+  .video.video--row.video--left .headline::before {
+    content: none;
+  }
+  .video.video--row.video--left .headline::after {
+    content: "";
+    width: 60%;
+  }
+}
+@media (min-width: 768px) {
+  .video.video--row.video--left .video__text {
+    padding-right: 0;
+    padding-left: 1.5rem;
+    text-align: left;
+  }
+  .video.video--row.video--left .video__text::before {
+    content: none;
+  }
+  .video.video--row.video--left .video__text::after {
+    content: "";
+    width: 60%;
+    flex-shrink: 0;
+  }
+}
+.video.video--row.video--title-bold .headline {
+  font-weight: bold !important;
 }
 .video.video--is-overlapping {
   z-index: 90;
@@ -437,6 +518,10 @@ export default {
 }
 .video.video--compact .video__text strong {
   font-weight: inherit;
+}
+.video.video--light .video__content,
+.video.video--light .headline {
+  color: var(--color-gk-white);
 }
 
 .video__content {

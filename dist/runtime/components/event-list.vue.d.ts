@@ -1,40 +1,54 @@
-declare namespace _default {
-    let name: string;
-    namespace props {
-        namespace list {
-            let type: ArrayConstructor;
-            let required: boolean;
-        }
-        namespace overlap {
-            let type_1: BooleanConstructor;
-            export { type_1 as type };
-            let _default: boolean;
-            export { _default as default };
-        }
-        namespace settings {
-            let type_2: ArrayConstructor;
-            export { type_2 as type };
-            function _default_1(): never[];
-            export { _default_1 as default };
-        }
-        namespace sticky {
-            let type_3: BooleanConstructor;
-            export { type_3 as type };
-            let _default_2: boolean;
-            export { _default_2 as default };
-        }
-        namespace spacing {
-            let type_4: StringConstructor;
-            export { type_4 as type };
-            let _default_3: string;
-            export { _default_3 as default };
-        }
-    }
-    namespace computed {
-        function mergedTeasers(): any[];
-    }
-    namespace methods {
-        function getTeaserProps(teaserData: any, event: any, variant: any, forloopIndex: any): any;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    list: {
+        type: ArrayConstructor;
+        required: true;
+    };
+    overlap: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    settings: {
+        type: ArrayConstructor;
+        default: () => never[];
+    };
+    sticky: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    spacing: {
+        type: StringConstructor;
+        default: string;
+    };
+}>, {}, {}, {
+    mergedTeasers(): any[];
+}, {
+    getTeaserProps(teaserData: any, event: any, variant: any, forloopIndex: any): any;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    list: {
+        type: ArrayConstructor;
+        required: true;
+    };
+    overlap: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    settings: {
+        type: ArrayConstructor;
+        default: () => never[];
+    };
+    sticky: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    spacing: {
+        type: StringConstructor;
+        default: string;
+    };
+}>> & Readonly<{}>, {
+    sticky: boolean;
+    spacing: string;
+    overlap: boolean;
+    settings: unknown[];
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

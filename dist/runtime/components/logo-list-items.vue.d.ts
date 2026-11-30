@@ -1,15 +1,18 @@
-declare namespace _default {
-    let tagName: string;
-    let computed: {};
-    namespace methods {
-        function getItemComponent(item: any): "a" | "span";
-        function getDelay(index: any): string;
-        function getIndex(index: any): any;
-    }
-    namespace props {
-        let list: ArrayConstructor;
-        let isOverlapping: BooleanConstructor;
-        let isClone: BooleanConstructor;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    list: ArrayConstructor;
+    isOverlapping: BooleanConstructor;
+    isClone: BooleanConstructor;
+}>, {}, {}, {}, {
+    getItemComponent(item: any): "a" | "span";
+    getDelay(index: any): string;
+    getIndex(index: any): any;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    list: ArrayConstructor;
+    isOverlapping: BooleanConstructor;
+    isClone: BooleanConstructor;
+}>> & Readonly<{}>, {
+    isOverlapping: boolean;
+    isClone: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

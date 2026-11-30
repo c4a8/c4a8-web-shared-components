@@ -244,22 +244,23 @@ export default {
   },
   watch: {
     filesValue(newValue) {
-      if (newValue.length > 0) {
-        if ('requestIdleCallback' in window) {
-          window.requestIdleCallback(() => this.init());
-        } else {
-          this.$nextTick(() => setTimeout(() => this.init(), 50));
-        }
-      }
+      if (newValue.length > 0) this.scheduleInit();
     },
   },
   // the filesValue watcher can fire during hydration, before the template refs exist —
   // init() then bails on its ref guard and never retries, leaving the slider
   // uninitialized and the fade-in elements stuck at opacity 0
   mounted() {
-    this.$nextTick(() => this.init());
+    if (this.filesValue?.length > 0) this.$nextTick(() => this.init());
   },
   methods: {
+    scheduleInit() {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(() => this.init());
+      } else {
+        this.$nextTick(() => setTimeout(() => this.init(), 50));
+      }
+    },
     init() {
       if (this.initialized) return;
       if (!this.$refs.container || !this.$refs.root) return;

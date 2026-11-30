@@ -32,102 +32,98 @@ export function defaultOptions({ length, centerPadding }: {
         };
     })[];
 };
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function classList(): string[];
-        function jsonOptions(): any;
-        function getSpacing(): any;
-        function headlineLevelValue(): any;
-        function headlineClassesValue(): string;
-        function centerPaddingValue(): any;
-        function carouselOptions(): (() => any) | {
-            rows: number;
-            slidesToShow: number;
-            slidesToScroll: number;
-            prevArrow: string;
-            nextArrow: string;
-            dots: boolean;
-            centerMode: boolean;
-            dotsClass: string;
-            responsive: ({
-                breakpoint: number;
-                settings: {
-                    slidesToShow: number;
-                    slidesToScroll: number;
-                    centerMode?: undefined;
-                    infinite?: undefined;
-                    centerPadding?: undefined;
-                    dots?: undefined;
-                };
-            } | {
-                breakpoint: number;
-                settings: {
-                    centerMode: boolean;
-                    infinite: boolean;
-                    centerPadding: any;
-                    slidesToShow: number;
-                    slidesToScroll: number;
-                    dots: boolean;
-                };
-            })[];
-        } | null;
-        function childrenLength(): number;
-        function children(): any;
-        function subChilds(): any;
-        function hideBackgroundValue(): boolean;
-        function hideContainerValue(): boolean;
-        function backgroundClass(): string;
-        function backgroundColor(): any;
-        function style(): {
-            'background-color': () => any;
-        } | undefined;
-        function hasControls(): any;
-        function hasPagination(): any;
-        function v2Options(): any;
-    }
-    function mounted(): void;
-    function beforeUnmount(): void;
-    function data(): {
-        defaultBgColor: string;
-        instanceId: number;
-        swiperReady: boolean;
-    };
-    namespace props {
-        let headline: StringConstructor;
-        let headlineLevel: StringConstructor;
-        let headlineClasses: StringConstructor;
-        let spacing: StringConstructor;
-        let subline: StringConstructor;
-        namespace hideContainer {
-            let _default: boolean;
-            export { _default as default };
-        }
-        namespace hideBackground {
-            let _default_1: boolean;
-            export { _default_1 as default };
-        }
-        let overflow: BooleanConstructor;
-        let bgColor: StringConstructor;
-        let centerPadding: NumberConstructor;
-        let options: ObjectConstructor;
-        namespace wrapped {
-            export let type: BooleanConstructor;
-            let _default_2: boolean;
-            export { _default_2 as default };
-        }
-        namespace v2 {
-            let type_1: BooleanConstructor;
-            export { type_1 as type };
-            let _default_3: boolean;
-            export { _default_3 as default };
-        }
-        namespace fade {
-            let type_2: BooleanConstructor;
-            export { type_2 as type };
-            let _default_4: boolean;
-            export { _default_4 as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    headline: StringConstructor;
+    headlineLevel: StringConstructor;
+    headlineClasses: StringConstructor;
+    spacing: StringConstructor;
+    subline: StringConstructor;
+    hideContainer: {
+        default: boolean;
+    };
+    hideBackground: {
+        default: boolean;
+    };
+    overflow: BooleanConstructor;
+    bgColor: StringConstructor;
+    centerPadding: NumberConstructor;
+    options: ObjectConstructor;
+    wrapped: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    v2: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    fade: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>, {}, {
+    defaultBgColor: string;
+    instanceId: number;
+    swiperReady: boolean;
+}, {
+    classList(): string[];
+    jsonOptions(): any;
+    getSpacing(): string;
+    headlineLevelValue(): string;
+    headlineClassesValue(): string;
+    centerPaddingValue(): string | null;
+    carouselOptions(): any;
+    childrenLength(): number;
+    children(): import("vue").VNode<import("vue").RendererNode, import("vue").RendererElement, {
+        [key: string]: any;
+    }>[];
+    subChilds(): import("vue").VNodeNormalizedChildren;
+    hideBackgroundValue(): boolean;
+    hideContainerValue(): boolean;
+    backgroundClass(): string;
+    backgroundColor(): string;
+    style(): {
+        'background-color': string;
+    } | undefined;
+    hasControls(): boolean;
+    hasPagination(): boolean;
+    v2Options(): {
+        [x: string]: any;
+    };
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    headline: StringConstructor;
+    headlineLevel: StringConstructor;
+    headlineClasses: StringConstructor;
+    spacing: StringConstructor;
+    subline: StringConstructor;
+    hideContainer: {
+        default: boolean;
+    };
+    hideBackground: {
+        default: boolean;
+    };
+    overflow: BooleanConstructor;
+    bgColor: StringConstructor;
+    centerPadding: NumberConstructor;
+    options: ObjectConstructor;
+    wrapped: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    v2: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    fade: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>> & Readonly<{}>, {
+    fade: boolean;
+    hideContainer: boolean;
+    overflow: boolean;
+    hideBackground: boolean;
+    wrapped: boolean;
+    v2: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

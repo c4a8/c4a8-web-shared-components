@@ -1,37 +1,53 @@
-declare namespace _default {
-    let tagName: string;
-    function data(): {
-        follow: string;
-    };
-    namespace computed {
-        function classValue(): string[];
-        function iconClasses(): string[];
-        function socialItemClass(): (string | (() => string[]))[];
-        function getList(): any;
-    }
-    let methods: {};
-    namespace props {
-        namespace hideLabel {
-            export let type: BooleanConstructor;
-            let _default: boolean;
-            export { _default as default };
-        }
-        namespace author {
-            let _default_1: null;
-            export { _default_1 as default };
-        }
-        namespace vertical {
-            let _default_2: null;
-            export { _default_2 as default };
-        }
-        namespace expand {
-            let _default_3: null;
-            export { _default_3 as default };
-        }
-        namespace shareUrl {
-            let _default_4: null;
-            export { _default_4 as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    hideLabel: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    author: {
+        default: null;
+    };
+    vertical: {
+        default: null;
+    };
+    expand: {
+        default: null;
+    };
+    shareUrl: {
+        default: null;
+    };
+}>, {}, {
+    follow: string;
+}, {
+    classValue(): string[];
+    iconClasses(): string[];
+    socialItemClass(): (string | string[])[];
+    getList(): {
+        link: string;
+        icon: any;
+    }[];
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    hideLabel: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    author: {
+        default: null;
+    };
+    vertical: {
+        default: null;
+    };
+    expand: {
+        default: null;
+    };
+    shareUrl: {
+        default: null;
+    };
+}>> & Readonly<{}>, {
+    author: null;
+    expand: null;
+    shareUrl: null;
+    hideLabel: boolean;
+    vertical: null;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;
