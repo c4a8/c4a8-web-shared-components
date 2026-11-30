@@ -120,22 +120,8 @@ export default {
         entry.isInvisible = false;
       });
     },
-    loadJobData() {
-      const url = `${this.api.jobDataUrl}jobs.json`;
-      return fetch(url, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json"
-        }
-      }).then((response) => response.json()).then((data) => {
-        this.jobData = data;
-      }).catch((error) => {
-        console.error("Job-list Local Job Data Error:", error);
-      });
-    },
     loadJob(multiple) {
       const method = !multiple ? "getOpening" : "getAll";
-      this.promises.push(this.loadJobData());
       this.api[method]().then((response) => response.json()).then((data) => {
         this.handleJobs(data);
       }).catch((error) => {
@@ -157,12 +143,8 @@ export default {
         }
         this.data = localData;
         if (!this.data.meta) return this.loading.off();
-        Promise.all(this.promises).then(() => {
-          const orderedList = this.api.getOrderedList(localData.objects);
-          this.filterJobs(data, orderedList);
-        }).catch((error) => {
-          console.error("Job-List Promises.all ~ error", error);
-        });
+        const orderedList = this.api.getOrderedList(localData.objects);
+        this.filterJobs(data, orderedList);
       });
     },
     filterJobs(data, orderedList) {
@@ -256,8 +238,6 @@ export default {
       hasExpand: false,
       isExpandVisible: false,
       entries: [],
-      jobData: {},
-      promises: [],
       isEmpty: false
     };
   },

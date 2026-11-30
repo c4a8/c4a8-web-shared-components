@@ -134,7 +134,11 @@ export default {
       });
       const lang = this.lang || this.locale;
       this.api.setLang(lang);
-      const jobId = this.api.getJobId() || this.jobId;
+      const jobId = this.api.getJobId(this.$route?.hash) || this.jobId;
+      if (!jobId) {
+        if (this.backUrl) window.location.replace(this.backUrl);
+        return;
+      }
       this.jobIdValue = jobId;
       this.showBackButton();
       const hasLanguageLoader = window.i18n?.loader;
