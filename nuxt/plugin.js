@@ -1,6 +1,6 @@
 import { defineNuxtPlugin, addRouteMiddleware, useAsyncData, useHead, useRuntimeConfig } from '#app';
 import Events from './utils/events.js';
-import { version } from '../../package.json';
+import { version } from '#build/shared-components/version.mjs';
 
 // Global UI translations (locales/global.js) are no longer merged here: the
 // module contributes them to nuxt-i18n-micro as a layer at build time, so $t
