@@ -8,11 +8,25 @@
     ".": {
       "types": "./dist/types.d.mts",
       "import": "./dist/module.mjs"
-    }
+    },
+    "./layer": "./layer/nuxt.config.ts"
   },
   "main": "./dist/module.mjs",
   "files": [
-    "dist"
+    "dist",
+    "layer",
+    "nuxt/components",
+    "nuxt/composables",
+    "nuxt/utils",
+    "nuxt/stores",
+    "nuxt/locales",
+    "nuxt/pages",
+    "nuxt/plugin.js",
+    "nuxt/postcss.config.cjs",
+    "nuxt/src/setup.ts",
+    "nuxt/src/layer-module.ts",
+    "nuxt/src/build-styles.mjs",
+    "nuxt/src/assets"
   ],
   "keywords": [
     "vue",
@@ -42,9 +56,9 @@
     "@nuxtjs/turnstile": "^1.1.3",
     "@types/jquery": "^3.5.32",
     "@vue-leaflet/vue-leaflet": "^0.10.1",
-    "autoprefixer": "^10.4.20",
+    "autoprefixer": "10.7.0",
     "bootstrap": "^4.5.3",
-    "cssnano": "^7.0.6",
+    "cssnano": "7.1.9",
     "cssnano-preset-advanced": "^7.0.6",
     "gsap": "^3.13.0",
     "ion-rangeslider": "^2.3.1",
@@ -52,8 +66,11 @@
     "node-html-parser": "^6.1.13",
     "nuxt-schema-org": "^6.4.3",
     "nuxt-seo-utils": "^8.6.1",
+    "postcss": "^8.5.6",
     "postcss-merge-rules": "^7.0.4",
     "postcss-nested": "^6.2.0",
+    "postcss-url": "10.1.4",
+    "sass": "1.77.6",
     "sitemap": "^8.0.0",
     "slick-carousel": "^1.8.1",
     "swiper": "^12.0.1",
