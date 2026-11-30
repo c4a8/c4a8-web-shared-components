@@ -17,6 +17,15 @@ class PersonioPosition {
   }
 
   get description() {
+    // const jobDescription = this.position.jobDescriptions?.jobDescription;
+    //
+    // return jobDescription
+    //   ? []
+    //       .concat(jobDescription)
+    //       .map((desc, index) => this.getEnhanchedDescription(index, desc.name, desc.value['#cdata-section']))
+    //       .join('\n')
+    //   : null;
+
     return this.position.jobDescriptions &&
       this.position.jobDescriptions.jobDescription &&
       this.position.jobDescriptions.jobDescription.map
@@ -166,7 +175,7 @@ class PersonioPosition {
   }
 
   get order() {
-    const orderTag = this.tags.find((tag) => tag.includes('ORDER_'));
+    const orderTag = this.tags.find((tag) => tag.toUpperCase().includes('ORDER_'));
 
     if (!orderTag) return null;
 

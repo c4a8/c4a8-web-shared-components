@@ -1,5 +1,13 @@
 # Releases
 
+# Release 0.6.1
+
+- Fixes the job detail page on Nuxt 4.7: a prerendered page hydrates without its hash, so every job opened the first position of the Personio feed and requested `undefined.json`; the page now reads the job id from the route and redirects to its `backUrl` when there is none
+- The application modal resolves the job id when the form is submitted, so applications carry the `job_position_id` again
+- Accordion deep links, the blog tag filter and the anchor scroll read the hash from the route again
+- The job list no longer requests the unused `jobs.json`; the order comes from the `ORDER_` keywords in Personio, now regardless of case
+- Positions with a single job description, like the Initiativbewerbung, stay out of the lists; the fix is in `personioPosition.js`, commented out until the position carries a `hidden` keyword
+
 # Release 0.6.0
 
 - Adds a Nuxt layer: a site on Nuxt 4 can use the components straight from the source with `extends: ["shared-components/layer"]` and the `sharedComponents` options instead of the module entry, without the `dist/` build; with the layer from a local checkout, component changes show up in the site through hot reload

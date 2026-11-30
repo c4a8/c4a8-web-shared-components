@@ -46,8 +46,6 @@ class Modal {
         mockApplyUrl: this.mockApplyUrl,
         mockDocumentsUrl: this.mockDocumentsUrl,
       });
-
-      this.api.options.jobId = this.api.getJobId() || this.jobId;
     }
 
     this.bindEvents();
@@ -108,6 +106,9 @@ class Modal {
 
     const base64 = this.form.querySelector(FormAttachments.base64Selector);
     const base64Value = base64?.value;
+
+    this.api.options.jobId = this.api.getJobId() || this.root.dataset.jobId;
+
     let fields = this.api.getFormData(this.form);
 
     let fileData;
