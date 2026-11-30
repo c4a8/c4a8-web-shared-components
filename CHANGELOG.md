@@ -1,5 +1,10 @@
 # Releases
 
+# Release 0.5.2
+
+- Adds a `titleBold` prop to the video inner component that shows its title in bold; it reached master with release/0.5.1, which kept the version at 0.5.0
+- Moves the Nuxt peer dependency in the root lockfile from 3.21.11 to 4.7.0, which clears the Dependabot alerts on that lockfile
+
 # Release 0.5.0
 
 - Moves the module, its build and the Storybook to Nuxt 4.7 and Vite 8; sites on Nuxt 3.17 or newer keep working with it, a Nuxt 3.21 site builds the same pages as with 0.4.143

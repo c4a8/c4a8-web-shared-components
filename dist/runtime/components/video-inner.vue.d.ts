@@ -14,6 +14,10 @@ declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractP
         type: (BooleanConstructor | StringConstructor)[];
         default: boolean;
     };
+    titleBold: {
+        type: (BooleanConstructor | StringConstructor)[];
+        default: boolean;
+    };
     level: {
         default: string;
     };
@@ -85,6 +89,10 @@ declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractP
         type: (BooleanConstructor | StringConstructor)[];
         default: boolean;
     };
+    titleBold: {
+        type: (BooleanConstructor | StringConstructor)[];
+        default: boolean;
+    };
     level: {
         default: string;
     };
@@ -112,4 +120,5 @@ declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractP
     noAnimation: boolean;
     playlist: boolean;
     subtitles: string;
+    titleBold: string | boolean;
 }, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;
