@@ -1,55 +1,93 @@
-declare namespace _default {
-    namespace props {
-        let id: StringConstructor;
-        let json: ObjectConstructor;
-        let headline: StringConstructor;
-        let content: StringConstructor;
-        let moment: StringConstructor;
-        let time: StringConstructor;
-        let shapes: ArrayConstructor;
-        let author: ArrayConstructor;
-        let image: ObjectConstructor;
-        let teaserImage: ObjectConstructor;
-        let badge: ObjectConstructor;
-        let price: StringConstructor;
-        let cta: ObjectConstructor;
-        namespace variant {
-            export let type: NumberConstructor;
-            let _default: number;
-            export { _default as default };
-        }
-        let webcast: BooleanConstructor;
-        let teaser: BooleanConstructor;
-        let url: StringConstructor;
-        let index: NumberConstructor;
-        let textShadow: BooleanConstructor;
-        let bgColorRgb: StringConstructor;
-        namespace lang {
-            let type_1: StringConstructor;
-            export { type_1 as type };
-            let _default_1: string;
-            export { _default_1 as default };
-        }
-    }
-    namespace computed {
-        function authorNames(): string;
-        function imgSrcSets(): any;
-        function computedStyles(): any;
-        function eventTeaserImageFullWidth(): any;
-        function ctaHref(): any;
-    }
-    function mounted(): void;
-    namespace methods {
-        function getShapeSettings(index: any, webcast: any): {
-            peak: string;
-            height: string;
-            width: string;
-            obliquity: undefined;
-        };
-        function clickHandler(event: any): void;
-        function shapePeak(index: any): "right" | "left";
-        function shapeHeight(index: any): 10 | 12;
-        function shapeWidth(index: any): 237 | 80;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    id: StringConstructor;
+    json: ObjectConstructor;
+    headline: StringConstructor;
+    content: StringConstructor;
+    moment: StringConstructor;
+    time: StringConstructor;
+    shapes: ArrayConstructor;
+    author: ArrayConstructor;
+    image: ObjectConstructor;
+    teaserImage: ObjectConstructor;
+    badge: ObjectConstructor;
+    price: StringConstructor;
+    cta: ObjectConstructor;
+    variant: {
+        type: NumberConstructor;
+        default: number;
+    };
+    webcast: BooleanConstructor;
+    teaser: BooleanConstructor;
+    url: StringConstructor;
+    index: NumberConstructor;
+    textShadow: BooleanConstructor;
+    bgColorRgb: StringConstructor;
+    lang: {
+        type: StringConstructor;
+        default: string;
+    };
+}>, {}, {}, {
+    authorNames(): string;
+    imgSrcSets(): {
+        srcSets: ({
+            params: string;
+            media: string;
+        } | {
+            params: string;
+            media?: undefined;
+        })[];
+    } | null;
+    computedStyles(): {
+        '--utility-animation-index': number | undefined;
+        '--event-teaser-background-color-rgb': string | undefined;
+    };
+    eventTeaserImageFullWidth(): "" | "event-teaser--image-full-width";
+    ctaHref(): any;
+}, {
+    getShapeSettings(index: any, webcast: any): {
+        peak: string;
+        height: string;
+        width: string;
+        obliquity: undefined;
+    };
+    clickHandler(event: any): void;
+    shapePeak(index: any): "left" | "right";
+    shapeHeight(index: any): 10 | 12;
+    shapeWidth(index: any): 80 | 237;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    id: StringConstructor;
+    json: ObjectConstructor;
+    headline: StringConstructor;
+    content: StringConstructor;
+    moment: StringConstructor;
+    time: StringConstructor;
+    shapes: ArrayConstructor;
+    author: ArrayConstructor;
+    image: ObjectConstructor;
+    teaserImage: ObjectConstructor;
+    badge: ObjectConstructor;
+    price: StringConstructor;
+    cta: ObjectConstructor;
+    variant: {
+        type: NumberConstructor;
+        default: number;
+    };
+    webcast: BooleanConstructor;
+    teaser: BooleanConstructor;
+    url: StringConstructor;
+    index: NumberConstructor;
+    textShadow: BooleanConstructor;
+    bgColorRgb: StringConstructor;
+    lang: {
+        type: StringConstructor;
+        default: string;
+    };
+}>> & Readonly<{}>, {
+    lang: string;
+    webcast: boolean;
+    variant: number;
+    teaser: boolean;
+    textShadow: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

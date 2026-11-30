@@ -28,30 +28,27 @@
     </div>
   </div>
 </template>
+
 <script>
-import Tools from '../utils/tools.js';
-import UtilityAnimation from '../utils/utility-animation.js';
-
-// TODO replace outer container with wrapper when feature "wrapper-background" is finished
-
+import Tools from "../utils/tools.js";
+import UtilityAnimation from "../utils/utility-animation.js";
 export default {
-  tagName: 'grid',
+  tagName: "grid",
   computed: {
     headlineLevelValue() {
-      return this.headlineLevel ? this.headlineLevel : 'h2';
+      return this.headlineLevel ? this.headlineLevel : "h2";
     },
     headlineClassesValue() {
-      return `grid__headline ${this.headlineClasses ? this.headlineClasses : 'h3-font-size'}`;
+      return `grid__headline ${this.headlineClasses ? this.headlineClasses : "h3-font-size"}`;
     },
     style() {
-      const copyColor = Tools.isTrue(this.light) ? 'var(--color-copy-light)' : null;
-
+      const copyColor = Tools.isTrue(this.light) ? "var(--color-copy-light)" : null;
       return {
         backgroundColor: this.bgColor,
-        '--color-copy': copyColor,
-        '--color-headlines': copyColor,
+        "--color-copy": copyColor,
+        "--color-headlines": copyColor
       };
-    },
+    }
   },
   mounted() {
     UtilityAnimation.init([this.$refs.root]);
@@ -59,23 +56,24 @@ export default {
   methods: {
     getItemStyle(index) {
       return UtilityAnimation.getIndexStyle(index);
-    },
+    }
   },
   props: {
     items: {
       type: Array,
-      default: () => [],
+      default: () => []
     },
     headline: String,
     headlineLevel: String,
     headlineClasses: String,
     light: {
-      default: false,
+      default: false
     },
-    bgColor: String,
-  },
+    bgColor: String
+  }
 };
 </script>
+
 <style>
 .grid {
   --grid-spacing: 7.5rem;

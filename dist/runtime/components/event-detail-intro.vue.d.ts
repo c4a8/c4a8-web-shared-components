@@ -1,69 +1,100 @@
-declare namespace _default {
-    let name: string;
-    function setup(props: any): {
-        formattedMoment: import("vue").ComputedRef<any>;
-    };
-    namespace props {
-        export namespace badge {
-            export let type: ObjectConstructor;
-            let _default: null;
-            export { _default as default };
-        }
-        export let showBadge: BooleanConstructor;
-        export namespace image {
-            let type_1: ObjectConstructor;
-            export { type_1 as type };
-            let _default_1: null;
-            export { _default_1 as default };
-        }
-        export namespace teaserImage {
-            let type_2: ObjectConstructor;
-            export { type_2 as type };
-            let _default_2: null;
-            export { _default_2 as default };
-        }
-        export namespace moment {
-            let type_3: StringConstructor;
-            export { type_3 as type };
-            let _default_3: null;
-            export { _default_3 as default };
-        }
-        export namespace time {
-            let type_4: StringConstructor;
-            export { type_4 as type };
-            let _default_4: null;
-            export { _default_4 as default };
-        }
-        export namespace headlineText {
-            let type_5: StringConstructor;
-            export { type_5 as type };
-            export let required: boolean;
-        }
-        export namespace headlineLevel {
-            let type_6: StringConstructor;
-            export { type_6 as type };
-            let _default_5: string;
-            export { _default_5 as default };
-        }
-        export namespace headlineClasses {
-            let type_7: StringConstructor;
-            export { type_7 as type };
-            let _default_6: string;
-            export { _default_6 as default };
-        }
-        export namespace name_1 {
-            let type_8: ArrayConstructor;
-            export { type_8 as type };
-            let _default_7: null;
-            export { _default_7 as default };
-        }
-        export { name_1 as name };
-        export namespace price {
-            let type_9: StringConstructor;
-            export { type_9 as type };
-            let _default_8: null;
-            export { _default_8 as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    badge: {
+        type: ObjectConstructor;
+        default: null;
+    };
+    showBadge: BooleanConstructor;
+    image: {
+        type: ObjectConstructor;
+        default: null;
+    };
+    teaserImage: {
+        type: ObjectConstructor;
+        default: null;
+    };
+    moment: {
+        type: StringConstructor;
+        default: null;
+    };
+    time: {
+        type: StringConstructor;
+        default: null;
+    };
+    headlineText: {
+        type: StringConstructor;
+        required: true;
+    };
+    headlineLevel: {
+        type: StringConstructor;
+        default: string;
+    };
+    headlineClasses: {
+        type: StringConstructor;
+        default: string;
+    };
+    name: {
+        type: ArrayConstructor;
+        default: null;
+    };
+    price: {
+        type: StringConstructor;
+        default: null;
+    };
+}>, {
+    formattedMoment: import("vue").ComputedRef<any>;
+}, {}, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    badge: {
+        type: ObjectConstructor;
+        default: null;
+    };
+    showBadge: BooleanConstructor;
+    image: {
+        type: ObjectConstructor;
+        default: null;
+    };
+    teaserImage: {
+        type: ObjectConstructor;
+        default: null;
+    };
+    moment: {
+        type: StringConstructor;
+        default: null;
+    };
+    time: {
+        type: StringConstructor;
+        default: null;
+    };
+    headlineText: {
+        type: StringConstructor;
+        required: true;
+    };
+    headlineLevel: {
+        type: StringConstructor;
+        default: string;
+    };
+    headlineClasses: {
+        type: StringConstructor;
+        default: string;
+    };
+    name: {
+        type: ArrayConstructor;
+        default: null;
+    };
+    price: {
+        type: StringConstructor;
+        default: null;
+    };
+}>> & Readonly<{}>, {
+    name: unknown[];
+    time: string;
+    moment: string;
+    image: Record<string, any>;
+    headlineClasses: string;
+    badge: Record<string, any>;
+    headlineLevel: string;
+    showBadge: boolean;
+    teaserImage: Record<string, any>;
+    price: string;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

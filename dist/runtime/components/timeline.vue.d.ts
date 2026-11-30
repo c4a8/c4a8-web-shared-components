@@ -1,63 +1,75 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function classList(): any[];
-        function copyColor(): any;
-        function backgroundColor(): any;
-        function style(): string;
-        function headlineClasses(): string;
-        function lineEndStyle(): string;
-        function simpleValue(): boolean;
-        function iconName(): string;
-    }
-    function mounted(): void;
-    function data(): {
-        lastIndex: null;
-        isReady: boolean;
-        startDelay: number;
-        isVisible: boolean;
-        percentageInViewport: number;
-        minPercentage: number;
-        maxPercentage: number;
-        entryContainerStates: never[];
-        entryContainerStyles: never[];
-    };
-    namespace methods {
-        function bindEvents(): void;
-        function startAnimation(): void;
-        function getEntryLineStyle(index: any): string;
-        function handleScroll(): void;
-        function updateAnimation(): void;
-        function setAnimationStart(): void;
-        function setAnimationEnd(): void;
-        function showEntryByPercent(percentage: any): void;
-        function updateNextStep(index: any, percentage: any, stepSize: any): void;
-        function getEntryContainerClasses(index: any): any[];
-        function getEntryContainerStyle(index: any): string;
-        function getScrollPercentage(): number | undefined;
-        function isInViewport(): void;
-    }
-    namespace props {
-        let headline: ObjectConstructor;
-        namespace bgColor {
-            let _default: null;
-            export { _default as default };
-        }
-        namespace color {
-            let _default_1: null;
-            export { _default_1 as default };
-        }
-        let entries: ArrayConstructor;
-        namespace expanded {
-            let _default_2: null;
-            export { _default_2 as default };
-        }
-        let spacing: StringConstructor;
-        namespace simple {
-            let _default_3: null;
-            export { _default_3 as default };
-        }
-        let subline: StringConstructor;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    headline: ObjectConstructor;
+    bgColor: {
+        default: null;
+    };
+    color: {
+        default: null;
+    };
+    entries: ArrayConstructor;
+    expanded: {
+        default: null;
+    };
+    spacing: StringConstructor;
+    simple: {
+        default: null;
+    };
+    subline: StringConstructor;
+}>, {}, {
+    lastIndex: null;
+    isReady: boolean;
+    startDelay: number;
+    isVisible: boolean;
+    percentageInViewport: number;
+    minPercentage: number;
+    maxPercentage: number;
+    entryContainerStates: never[];
+    entryContainerStyles: never[];
+}, {
+    classList(): (string | undefined)[];
+    copyColor(): "var(--color-copy-light)";
+    backgroundColor(): "var(--color-gk-dark-blue)";
+    style(): string;
+    headlineClasses(): string;
+    lineEndStyle(): string;
+    simpleValue(): boolean;
+    iconName(): "strategy-split";
+}, {
+    bindEvents(): void;
+    startAnimation(): void;
+    getEntryLineStyle(index: any): string;
+    handleScroll(): void;
+    updateAnimation(): void;
+    setAnimationStart(): void;
+    setAnimationEnd(): void;
+    showEntryByPercent(percentage: any): void;
+    updateNextStep(index: any, percentage: any, stepSize: any): void;
+    getEntryContainerClasses(index: any): (string | undefined)[];
+    getEntryContainerStyle(index: any): string;
+    getScrollPercentage(): number | undefined;
+    isInViewport(): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    headline: ObjectConstructor;
+    bgColor: {
+        default: null;
+    };
+    color: {
+        default: null;
+    };
+    entries: ArrayConstructor;
+    expanded: {
+        default: null;
+    };
+    spacing: StringConstructor;
+    simple: {
+        default: null;
+    };
+    subline: StringConstructor;
+}>> & Readonly<{}>, {
+    color: null;
+    expanded: null;
+    bgColor: null;
+    simple: null;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

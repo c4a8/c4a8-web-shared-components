@@ -1,21 +1,32 @@
-declare namespace _default {
-    let name: string;
-    namespace props {
-        let headline: StringConstructor;
-        let intro: StringConstructor;
-        let paragraphs: ArrayConstructor;
-        let bulletpoints: ArrayConstructor;
-        namespace headlineLevel {
-            export let type: StringConstructor;
-            let _default: string;
-            export { _default as default };
-        }
-        namespace headlineClasses {
-            let type_1: StringConstructor;
-            export { type_1 as type };
-            let _default_1: string;
-            export { _default_1 as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    headline: StringConstructor;
+    intro: StringConstructor;
+    paragraphs: ArrayConstructor;
+    bulletpoints: ArrayConstructor;
+    headlineLevel: {
+        type: StringConstructor;
+        default: string;
+    };
+    headlineClasses: {
+        type: StringConstructor;
+        default: string;
+    };
+}>, {}, {}, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    headline: StringConstructor;
+    intro: StringConstructor;
+    paragraphs: ArrayConstructor;
+    bulletpoints: ArrayConstructor;
+    headlineLevel: {
+        type: StringConstructor;
+        default: string;
+    };
+    headlineClasses: {
+        type: StringConstructor;
+        default: string;
+    };
+}>> & Readonly<{}>, {
+    headlineClasses: string;
+    headlineLevel: string;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

@@ -1,29 +1,37 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        namespace images {
-            let type: ArrayConstructor;
-            let required: boolean;
-        }
-        let classes: StringConstructor;
-        let source: StringConstructor;
-        let alt: StringConstructor;
-        namespace cloudinary {
-            let type_1: BooleanConstructor;
-            export { type_1 as type };
-            let _default: boolean;
-            export { _default as default };
-        }
-        let sourceCaption: StringConstructor;
-    }
-    function data(): {
-        isOpen: boolean;
-        isMounted: boolean;
-    };
-    function mounted(): void;
-    namespace methods {
-        function open(): void;
-        function close(): void;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    images: {
+        type: ArrayConstructor;
+        required: true;
+    };
+    classes: StringConstructor;
+    source: StringConstructor;
+    alt: StringConstructor;
+    cloudinary: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    sourceCaption: StringConstructor;
+}>, {}, {
+    isOpen: boolean;
+    isMounted: boolean;
+}, {}, {
+    open(): void;
+    close(): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    images: {
+        type: ArrayConstructor;
+        required: true;
+    };
+    classes: StringConstructor;
+    source: StringConstructor;
+    alt: StringConstructor;
+    cloudinary: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    sourceCaption: StringConstructor;
+}>> & Readonly<{}>, {
+    cloudinary: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

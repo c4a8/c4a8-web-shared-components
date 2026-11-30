@@ -1,49 +1,54 @@
-declare namespace _default {
-    namespace props {
-        namespace toggleSwitch {
-            export let type: ObjectConstructor;
-            function _default(): {};
-            export { _default as default };
-        }
-        namespace toggleSwitchHasAnimation {
-            let type_1: BooleanConstructor;
-            export { type_1 as type };
-            let _default_1: boolean;
-            export { _default_1 as default };
-        }
-        namespace products {
-            let type_2: ObjectConstructor;
-            export { type_2 as type };
-        }
-        namespace pricing {
-            let type_3: ObjectConstructor;
-            export { type_3 as type };
-            let _default_2: null;
-            export { _default_2 as default };
-        }
-    }
-    function mounted(): void;
-    namespace watch {
-        namespace pricingDataAttribute {
-            function handler(): void;
-            let flush: string;
-        }
-    }
-    namespace computed {
-        function toggleSwitchTextLeft(): any;
-        function toggleSwitchTextRight(): any;
-        function toggleSwitchHint(): any;
-        function toggleSwitchHintText(): any;
-        function toggleSwitchHintBgColor(): any;
-        function toggleSwitchHintColor(): any;
-        function toggleSwitchId(): any;
-        function toggleSwitchTargetSelector(): any;
-        function toggleSwitchLimit(): any;
-        function defaultPlan(): any;
-        function pricingDataAttribute(): string | null;
-        function toggleSwitchActive(): any;
-        function toggleSwitchLimitLeftClass(): "" | "toggle-switch__text--right";
-        function toggleSwitchClasses(): string[];
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    toggleSwitch: {
+        type: ObjectConstructor;
+        default: () => {};
+    };
+    toggleSwitchHasAnimation: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    products: {
+        type: ObjectConstructor;
+    };
+    pricing: {
+        type: ObjectConstructor;
+        default: null;
+    };
+}>, {}, {}, {
+    toggleSwitchTextLeft(): any;
+    toggleSwitchTextRight(): any;
+    toggleSwitchHint(): any;
+    toggleSwitchHintText(): any;
+    toggleSwitchHintBgColor(): any;
+    toggleSwitchHintColor(): any;
+    toggleSwitchId(): any;
+    toggleSwitchTargetSelector(): any;
+    toggleSwitchLimit(): any;
+    defaultPlan(): any;
+    pricingDataAttribute(): string | null;
+    toggleSwitchActive(): any;
+    toggleSwitchLimitLeftClass(): "" | "toggle-switch__text--right";
+    toggleSwitchClasses(): string[];
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    toggleSwitch: {
+        type: ObjectConstructor;
+        default: () => {};
+    };
+    toggleSwitchHasAnimation: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    products: {
+        type: ObjectConstructor;
+    };
+    pricing: {
+        type: ObjectConstructor;
+        default: null;
+    };
+}>> & Readonly<{}>, {
+    pricing: Record<string, any>;
+    toggleSwitch: Record<string, any>;
+    toggleSwitchHasAnimation: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

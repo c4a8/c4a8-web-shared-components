@@ -1,60 +1,73 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function classList(): string[];
-        function headlineClassList(): string;
-        function headlineLevelValue(): any;
-        function style(): string;
-        function color(): any;
-        function getUuid(): string;
-    }
-    function setup(): {
-        locale: string;
-    };
-    function mounted(): void;
-    function data(): {
-        loadingDelay: number;
-        sleepDelay: number;
-        loading: {};
-        hasLoading: boolean;
-        hasLoader: boolean;
-        hideLoading: boolean;
-        api: {};
-        hasBack: boolean;
-        entryData: {};
-        personQuote: null;
-        videoInner: null;
-        jobIdValue: null;
-    };
-    namespace methods {
-        function init(): void;
-        function showBackButton(): void;
-        function loadJob(): void;
-        function handleCta(): void;
-        function handleJob(entry: any): void;
-        function stopLoading(): void;
-        function update(entryData: any): void;
-        function loadLocalJobData(): any;
-        function addCustomStyle(): void;
-    }
-    namespace props {
-        let detailColor: StringConstructor;
-        let clientName: StringConstructor;
-        let jobId: StringConstructor;
-        let backUrl: StringConstructor;
-        let apiUrl: StringConstructor;
-        let headlineLevel: StringConstructor;
-        let headlineClasses: StringConstructor;
-        let ctaText: StringConstructor;
-        let ctaButton: BooleanConstructor;
-        let form: ObjectConstructor;
-        let googleMaps: ObjectConstructor;
-        let modalSuccess: ObjectConstructor;
-        let modalError: ObjectConstructor;
-        let apiKey: StringConstructor;
-        let mockApplyUrl: StringConstructor;
-        let mockDocumentsUrl: StringConstructor;
-        let lang: StringConstructor;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    detailColor: StringConstructor;
+    clientName: StringConstructor;
+    jobId: StringConstructor;
+    backUrl: StringConstructor;
+    apiUrl: StringConstructor;
+    headlineLevel: StringConstructor;
+    headlineClasses: StringConstructor;
+    ctaText: StringConstructor;
+    ctaButton: BooleanConstructor;
+    form: ObjectConstructor;
+    googleMaps: ObjectConstructor;
+    modalSuccess: ObjectConstructor;
+    modalError: ObjectConstructor;
+    apiKey: StringConstructor;
+    mockApplyUrl: StringConstructor;
+    mockDocumentsUrl: StringConstructor;
+    lang: StringConstructor;
+}>, {
+    locale: string;
+}, {
+    loadingDelay: number;
+    sleepDelay: number;
+    loading: {};
+    hasLoading: boolean;
+    hasLoader: boolean;
+    hideLoading: boolean;
+    api: {};
+    hasBack: boolean;
+    entryData: {};
+    personQuote: null;
+    videoInner: null;
+    jobIdValue: null;
+}, {
+    classList(): string[];
+    headlineClassList(): string;
+    headlineLevelValue(): string;
+    style(): string;
+    color(): string;
+    getUuid(): "job-list-detail-style";
+}, {
+    init(): void;
+    showBackButton(): void;
+    loadJob(): void;
+    handleCta(): void;
+    handleJob(entry: any): void;
+    stopLoading(): void;
+    update(entryData: any): void;
+    loadLocalJobData(): Promise<any>;
+    addCustomStyle(): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    detailColor: StringConstructor;
+    clientName: StringConstructor;
+    jobId: StringConstructor;
+    backUrl: StringConstructor;
+    apiUrl: StringConstructor;
+    headlineLevel: StringConstructor;
+    headlineClasses: StringConstructor;
+    ctaText: StringConstructor;
+    ctaButton: BooleanConstructor;
+    form: ObjectConstructor;
+    googleMaps: ObjectConstructor;
+    modalSuccess: ObjectConstructor;
+    modalError: ObjectConstructor;
+    apiKey: StringConstructor;
+    mockApplyUrl: StringConstructor;
+    mockDocumentsUrl: StringConstructor;
+    lang: StringConstructor;
+}>> & Readonly<{}>, {
+    ctaButton: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

@@ -1,39 +1,51 @@
-declare namespace _default {
-    let tagName: string;
-    function data(): {
-        hasMultipleDays: boolean;
-    };
-    namespace computed {
-        function style(): string;
-        function textWithAmpersand(): any;
-        function normalizedDate(): any;
-        function normalizedText(): any;
-        function validDate(): Date | null;
-        function dateDay(): any;
-        function dateMonth(): any;
-        function dateWeekDay(): any;
-        function imageValue(): any;
-        function cloudinary(): any;
-        function timeValue(): any;
-    }
-    namespace methods {
-        function handleClick(): Window | null | undefined;
-    }
-    namespace props {
-        let title: StringConstructor;
-        let date: StringConstructor;
-        let moment: StringConstructor;
-        let category: StringConstructor;
-        let text: StringConstructor;
-        let excerpt: StringConstructor;
-        let image: ObjectConstructor;
-        let bgColor: StringConstructor;
-        let color: StringConstructor;
-        let time: StringConstructor;
-        let timeColor: StringConstructor;
-        let classes: StringConstructor;
-        let url: StringConstructor;
-        let external: BooleanConstructor;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    title: StringConstructor;
+    date: StringConstructor;
+    moment: StringConstructor;
+    category: StringConstructor;
+    text: StringConstructor;
+    excerpt: StringConstructor;
+    image: ObjectConstructor;
+    bgColor: StringConstructor;
+    color: StringConstructor;
+    time: StringConstructor;
+    timeColor: StringConstructor;
+    classes: StringConstructor;
+    url: StringConstructor;
+    external: BooleanConstructor;
+}>, {}, {
+    hasMultipleDays: boolean;
+}, {
+    style(): string;
+    textWithAmpersand(): string | undefined;
+    normalizedDate(): string | undefined;
+    normalizedText(): string | undefined;
+    validDate(): Date | null;
+    dateDay(): string | number | undefined;
+    dateMonth(): string | undefined;
+    dateWeekDay(): string | undefined;
+    imageValue(): any;
+    cloudinary(): any;
+    timeValue(): any;
+}, {
+    handleClick(): Window | null | undefined;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    title: StringConstructor;
+    date: StringConstructor;
+    moment: StringConstructor;
+    category: StringConstructor;
+    text: StringConstructor;
+    excerpt: StringConstructor;
+    image: ObjectConstructor;
+    bgColor: StringConstructor;
+    color: StringConstructor;
+    time: StringConstructor;
+    timeColor: StringConstructor;
+    classes: StringConstructor;
+    url: StringConstructor;
+    external: BooleanConstructor;
+}>> & Readonly<{}>, {
+    external: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

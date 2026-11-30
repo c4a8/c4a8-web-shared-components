@@ -1,49 +1,52 @@
-declare namespace _default {
-    let name: string;
-    namespace props {
-        namespace targetDate {
-            let type: (DateConstructor | StringConstructor)[];
-            let required: boolean;
-        }
-        namespace bgColor {
-            let type_1: StringConstructor;
-            export { type_1 as type };
-            let required_1: boolean;
-            export { required_1 as required };
-            let _default: string;
-            export { _default as default };
-        }
-        namespace fontColor {
-            let type_2: StringConstructor;
-            export { type_2 as type };
-            let required_2: boolean;
-            export { required_2 as required };
-            let _default_1: string;
-            export { _default_1 as default };
-        }
-    }
-    function data(): {
-        timeLeft: {
-            days: number;
-            hours: number;
-            minutes: number;
-            seconds: number;
-        };
-        intervalId: null;
-    };
-    namespace methods {
-        function calculateTimeLeft(target: any): {
-            days: number;
-            hours: number;
-            minutes: number;
-            seconds: number;
-        };
-        function updateCountdown(): void;
-    }
-    function mounted(): void;
-    function beforeUnmount(): void;
-    namespace watch {
-        function targetDate(): void;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    targetDate: {
+        type: (DateConstructor | StringConstructor)[];
+        required: true;
+    };
+    bgColor: {
+        type: StringConstructor;
+        required: false;
+        default: string;
+    };
+    fontColor: {
+        type: StringConstructor;
+        required: false;
+        default: string;
+    };
+}>, {}, {
+    timeLeft: {
+        days: number;
+        hours: number;
+        minutes: number;
+        seconds: number;
+    };
+    intervalId: null;
+}, {}, {
+    calculateTimeLeft(target: any): {
+        days: number;
+        hours: number;
+        minutes: number;
+        seconds: number;
+    };
+    updateCountdown(): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    targetDate: {
+        type: (DateConstructor | StringConstructor)[];
+        required: true;
+    };
+    bgColor: {
+        type: StringConstructor;
+        required: false;
+        default: string;
+    };
+    fontColor: {
+        type: StringConstructor;
+        required: false;
+        default: string;
+    };
+}>> & Readonly<{}>, {
+    bgColor: string;
+    fontColor: string;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

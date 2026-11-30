@@ -1,39 +1,51 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        namespace items {
-            let type: ArrayConstructor;
-            let required: boolean;
-        }
-        namespace level {
-            let type_1: StringConstructor;
-            export { type_1 as type };
-            let _default: string;
-            export { _default as default };
-        }
-        namespace headline {
-            let type_2: StringConstructor;
-            export { type_2 as type };
-            let required_1: boolean;
-            export { required_1 as required };
-        }
-        namespace subline {
-            let type_3: StringConstructor;
-            export { type_3 as type };
-            let _default_1: null;
-            export { _default_1 as default };
-        }
-        namespace sticky {
-            let type_4: BooleanConstructor;
-            export { type_4 as type };
-            let _default_2: boolean;
-            export { _default_2 as default };
-        }
-    }
-    namespace computed {
-        function jsonItems(): string;
-    }
-    function mounted(): void;
-    function beforeUnmount(): void;
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    items: {
+        type: ArrayConstructor;
+        required: true;
+    };
+    level: {
+        type: StringConstructor;
+        default: string;
+    };
+    headline: {
+        type: StringConstructor;
+        required: true;
+    };
+    subline: {
+        type: StringConstructor;
+        default: null;
+    };
+    sticky: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>, {}, {}, {
+    jsonItems(): string;
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    items: {
+        type: ArrayConstructor;
+        required: true;
+    };
+    level: {
+        type: StringConstructor;
+        default: string;
+    };
+    headline: {
+        type: StringConstructor;
+        required: true;
+    };
+    subline: {
+        type: StringConstructor;
+        default: null;
+    };
+    sticky: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>> & Readonly<{}>, {
+    sticky: boolean;
+    subline: string;
+    level: string;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

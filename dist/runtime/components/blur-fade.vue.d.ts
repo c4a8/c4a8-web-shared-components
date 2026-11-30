@@ -1,35 +1,57 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function stepCount(): number;
-        function gradientDirection(): any;
-        function layers(): any[];
-        function tintStyle(): any;
-    }
-    namespace props {
-        namespace direction {
-            export let type: StringConstructor;
-            let _default: string;
-            export { _default as default };
-        }
-        namespace maxBlur {
-            let type_1: (StringConstructor | NumberConstructor)[];
-            export { type_1 as type };
-            let _default_1: number;
-            export { _default_1 as default };
-        }
-        namespace steps {
-            let type_2: (StringConstructor | NumberConstructor)[];
-            export { type_2 as type };
-            let _default_2: number;
-            export { _default_2 as default };
-        }
-        namespace tint {
-            let type_3: StringConstructor;
-            export { type_3 as type };
-            let _default_3: string;
-            export { _default_3 as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    direction: {
+        type: StringConstructor;
+        default: string;
+    };
+    maxBlur: {
+        type: (StringConstructor | NumberConstructor)[];
+        default: number;
+    };
+    steps: {
+        type: (StringConstructor | NumberConstructor)[];
+        default: number;
+    };
+    tint: {
+        type: StringConstructor;
+        default: string;
+    };
+}>, {}, {}, {
+    stepCount(): number;
+    gradientDirection(): any;
+    layers(): {
+        index: number;
+        style: {
+            backdropFilter: string;
+            WebkitBackdropFilter: string;
+            maskImage: string;
+            WebkitMaskImage: string;
+        };
+    }[];
+    tintStyle(): {
+        backgroundImage: string;
+    } | null;
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    direction: {
+        type: StringConstructor;
+        default: string;
+    };
+    maxBlur: {
+        type: (StringConstructor | NumberConstructor)[];
+        default: number;
+    };
+    steps: {
+        type: (StringConstructor | NumberConstructor)[];
+        default: number;
+    };
+    tint: {
+        type: StringConstructor;
+        default: string;
+    };
+}>> & Readonly<{}>, {
+    direction: string;
+    maxBlur: string | number;
+    steps: string | number;
+    tint: string;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;
