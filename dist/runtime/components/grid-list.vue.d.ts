@@ -1,29 +1,27 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function classList(): string[];
-        function hasProductTiles(): any;
-        function columnClassList(): string[];
-        function isList(): any;
-        function isRow(): boolean;
-    }
-    namespace watch {
-        function view(): void;
-        function items(): void;
-    }
-    function updated(): void;
-    namespace methods {
-        function getBlogTitlepic(item: any): any;
-        function resetUtilityAnimation(): void;
-        function reinitUtilityAnimation(): void;
-        function blogImgUrl(url: any): any;
-        function handleCardTagClicked(event: any): void;
-    }
-    namespace props {
-        let items: ArrayConstructor;
-        let view: StringConstructor;
-        let dataAuthors: ObjectConstructor;
-        let hasNoAspectRatio: BooleanConstructor;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    items: ArrayConstructor;
+    view: StringConstructor;
+    dataAuthors: ObjectConstructor;
+    hasNoAspectRatio: BooleanConstructor;
+}>, {}, {}, {
+    classList(): string[];
+    hasProductTiles(): boolean | undefined;
+    columnClassList(): string[];
+    isList(): boolean;
+    isRow(): boolean;
+}, {
+    getBlogTitlepic(item: any): any;
+    resetUtilityAnimation(): void;
+    reinitUtilityAnimation(): void;
+    blogImgUrl(url: any): any;
+    handleCardTagClicked(event: any): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    items: ArrayConstructor;
+    view: StringConstructor;
+    dataAuthors: ObjectConstructor;
+    hasNoAspectRatio: BooleanConstructor;
+}>> & Readonly<{}>, {
+    hasNoAspectRatio: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

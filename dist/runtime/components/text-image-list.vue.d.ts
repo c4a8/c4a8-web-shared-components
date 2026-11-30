@@ -1,27 +1,38 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        let textImages: ArrayConstructor;
-        let classes: StringConstructor;
-        let headline: StringConstructor;
-        namespace level {
-            export let type: StringConstructor;
-            let _default: string;
-            export { _default as default };
-        }
-        let headlineColor: StringConstructor;
-        let headlineSticky: BooleanConstructor;
-        namespace bgColor {
-            let type_1: StringConstructor;
-            export { type_1 as type };
-        }
-        let spacing: StringConstructor;
-    }
-    namespace methods {
-        function isLeft(index: any): boolean;
-    }
-    namespace computed {
-        function textImageListSize(): any;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    textImages: ArrayConstructor;
+    classes: StringConstructor;
+    headline: StringConstructor;
+    level: {
+        type: StringConstructor;
+        default: string;
+    };
+    headlineColor: StringConstructor;
+    headlineSticky: BooleanConstructor;
+    bgColor: {
+        type: StringConstructor;
+    };
+    spacing: StringConstructor;
+}>, {}, {}, {
+    textImageListSize(): number;
+}, {
+    isLeft(index: any): boolean;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    textImages: ArrayConstructor;
+    classes: StringConstructor;
+    headline: StringConstructor;
+    level: {
+        type: StringConstructor;
+        default: string;
+    };
+    headlineColor: StringConstructor;
+    headlineSticky: BooleanConstructor;
+    bgColor: {
+        type: StringConstructor;
+    };
+    spacing: StringConstructor;
+}>> & Readonly<{}>, {
+    level: string;
+    headlineSticky: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

@@ -1,11 +1,15 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        namespace classes {
-            export let type: StringConstructor;
-            let _default: null;
-            export { _default as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    classes: {
+        type: StringConstructor;
+        default: null;
+    };
+}>, {}, {}, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    classes: {
+        type: StringConstructor;
+        default: null;
+    };
+}>> & Readonly<{}>, {
+    classes: string;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

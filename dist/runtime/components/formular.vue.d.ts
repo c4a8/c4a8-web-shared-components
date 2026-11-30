@@ -1,137 +1,181 @@
-declare namespace _default {
-    let emits: string[];
-    let tagName: string;
-    function data(): {
-        originalAction: string;
-        formAction: string;
-        formInstance: null;
-        novalidateValue: null;
-        errors: never[];
-        siteKey: null;
-        loadingDelay: number;
-        sleepDelay: number;
-        loading: {};
-        hasLoading: boolean;
-        hasLoader: boolean;
-        turnstileReady: boolean;
-        hasAjaxError: boolean;
-        isSubmitted: boolean;
-    };
-    function setup(): {
-        config: {};
-        formId: string;
-    };
-    namespace computed {
-        function turnstileEnabled(): any;
-        function loaderClasses(): string[];
-        function classList(): string[];
-        function hasSuccessSlot(): boolean;
-        function reCaptchaField(): any;
-        function novalidate(): any;
-        function hasAnimationValue(): boolean;
-        function rowClassList(): string[];
-        function wrapperClassList(): string[];
-        function headlineClassList(): string[];
-        function sublineClassList(): string[];
-        function formClassList(): string[];
-        function positionValue(): any;
-        function method(): any;
-        function preparedBlocks(): any[];
-    }
-    function mounted(): void;
-    function beforeUnmount(): void;
-    namespace methods {
-        function startLoading(): void;
-        function stopLoading(): void;
-        function handleAjaxSuccess(): void;
-        function animateHeight(element: any, startHeight: any): void;
-        function handleAjaxError(error: any): void;
-        function getTranslatedText(text: any): any;
-        function hasError(field: any): any;
-        function getOptions(field: any): any;
-        function getBlockClassList(block: any): string[];
-        function getFieldClassList(field: any): string[];
-        function getFieldId(field: any): any;
-        function getId(field: any): any;
-        function getName(field: any): any;
-        function updateAction(newAction: any): void;
-        function handleSubmit(e: any): void;
-        function handleFormFieldUpdate(e: any): void;
-        function validateField(field: any): boolean;
-        function addFieldValid(field: any): void;
-        function removeFieldError(field: any): void;
-        function addFieldError(field: any): void;
-        function validate(): boolean;
-    }
-    namespace props {
-        let form: ObjectConstructor;
-        namespace bottomNote {
-            export let type: ObjectConstructor;
-            let _default: null;
-            export { _default as default };
-        }
-        namespace light {
-            let _default_1: null;
-            export { _default_1 as default };
-        }
-        namespace analytics {
-            let _default_2: null;
-            export { _default_2 as default };
-        }
-        let space: StringConstructor;
-        namespace container {
-            let _default_3: null;
-            export { _default_3 as default };
-        }
-        namespace ajax {
-            let _default_4: null;
-            export { _default_4 as default };
-        }
-        namespace uncentered {
-            let _default_5: null;
-            export { _default_5 as default };
-        }
-        namespace replaceValue {
-            let _default_6: null;
-            export { _default_6 as default };
-        }
-        namespace customValidation {
-            let _default_7: null;
-            export { _default_7 as default };
-        }
-        let options: ObjectConstructor;
-        namespace hasUuid {
-            let _default_8: null;
-            export { _default_8 as default };
-        }
-        namespace hasAnimation {
-            let _default_9: null;
-            export { _default_9 as default };
-        }
-        namespace useTranslation {
-            let type_1: BooleanConstructor;
-            export { type_1 as type };
-            let _default_10: boolean;
-            export { _default_10 as default };
-        }
-        namespace hasRecaptcha {
-            let type_2: BooleanConstructor;
-            export { type_2 as type };
-            let _default_11: boolean;
-            export { _default_11 as default };
-        }
-        namespace odoo {
-            let type_3: BooleanConstructor;
-            export { type_3 as type };
-            let _default_12: boolean;
-            export { _default_12 as default };
-        }
-        namespace showLoader {
-            let type_4: BooleanConstructor;
-            export { type_4 as type };
-            let _default_13: boolean;
-            export { _default_13 as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    form: ObjectConstructor;
+    bottomNote: {
+        type: ObjectConstructor;
+        default: null;
+    };
+    light: {
+        default: null;
+    };
+    analytics: {
+        default: null;
+    };
+    space: StringConstructor;
+    container: {
+        default: null;
+    };
+    ajax: {
+        default: null;
+    };
+    uncentered: {
+        default: null;
+    };
+    replaceValue: {
+        default: null;
+    };
+    customValidation: {
+        default: null;
+    };
+    options: ObjectConstructor;
+    hasUuid: {
+        default: null;
+    };
+    hasAnimation: {
+        default: null;
+    };
+    useTranslation: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    hasRecaptcha: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    odoo: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    showLoader: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>, {
+    config: {};
+    formId: string;
+}, {
+    originalAction: string;
+    formAction: string;
+    formInstance: null;
+    novalidateValue: null;
+    errors: never[];
+    siteKey: null;
+    loadingDelay: number;
+    sleepDelay: number;
+    loading: {};
+    hasLoading: boolean;
+    hasLoader: boolean;
+    turnstileReady: boolean;
+    hasAjaxError: boolean;
+    isSubmitted: boolean;
+}, {
+    turnstileEnabled(): boolean;
+    loaderClasses(): string[];
+    classList(): string[];
+    hasSuccessSlot(): boolean;
+    reCaptchaField(): any;
+    novalidate(): null;
+    hasAnimationValue(): boolean;
+    rowClassList(): string[];
+    wrapperClassList(): string[];
+    headlineClassList(): string[];
+    sublineClassList(): string[];
+    formClassList(): string[];
+    positionValue(): any;
+    method(): any;
+    preparedBlocks(): any[];
+}, {
+    startLoading(): void;
+    stopLoading(): void;
+    handleAjaxSuccess(): void;
+    animateHeight(element: any, startHeight: any): void;
+    handleAjaxError(error: any): void;
+    getTranslatedText(text: any): any;
+    hasError(field: any): undefined;
+    getOptions(field: any): any;
+    getBlockClassList(block: any): string[];
+    getFieldClassList(field: any): string[];
+    getFieldId(field: any): any;
+    getId(field: any): any;
+    getName(field: any): any;
+    updateAction(newAction: any): void;
+    handleSubmit(e: any): void;
+    handleFormFieldUpdate(e: any): void;
+    validateField(field: any): boolean;
+    addFieldValid(field: any): void;
+    removeFieldError(field: any): void;
+    addFieldError(field: any): void;
+    validate(): boolean;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, ("error" | "submit" | "field-action" | "success")[], "error" | "submit" | "field-action" | "success", import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    form: ObjectConstructor;
+    bottomNote: {
+        type: ObjectConstructor;
+        default: null;
+    };
+    light: {
+        default: null;
+    };
+    analytics: {
+        default: null;
+    };
+    space: StringConstructor;
+    container: {
+        default: null;
+    };
+    ajax: {
+        default: null;
+    };
+    uncentered: {
+        default: null;
+    };
+    replaceValue: {
+        default: null;
+    };
+    customValidation: {
+        default: null;
+    };
+    options: ObjectConstructor;
+    hasUuid: {
+        default: null;
+    };
+    hasAnimation: {
+        default: null;
+    };
+    useTranslation: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    hasRecaptcha: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    odoo: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    showLoader: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>> & Readonly<{
+    onSubmit?: ((...args: any[]) => any) | undefined;
+    onError?: ((...args: any[]) => any) | undefined;
+    "onField-action"?: ((...args: any[]) => any) | undefined;
+    onSuccess?: ((...args: any[]) => any) | undefined;
+}>, {
+    container: null;
+    hasAnimation: null;
+    ajax: null;
+    light: null;
+    analytics: null;
+    replaceValue: null;
+    bottomNote: Record<string, any>;
+    uncentered: null;
+    customValidation: null;
+    hasUuid: null;
+    useTranslation: boolean;
+    hasRecaptcha: boolean;
+    odoo: boolean;
+    showLoader: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

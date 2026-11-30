@@ -1,62 +1,74 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function classList(): string[];
-        function expandClassList(): string[];
-        function headlineClassValue(): string;
-        function headlineLevelValue(): string;
-        function tagList(): any;
-    }
-    function mounted(): void;
-    namespace methods {
-        function init(): void;
-        function handleExpand(): void;
-        function showJobs(): void;
-        function loadJobData(): any;
-        function loadJob(multiple: any): void;
-        function loadJobs(): void;
-        function handleJobs(data: any): void;
-        function filterJobs(data: any, orderedList: any): void;
-        function showExpandButton(): void;
-        function isAvailableEntry(data: any): boolean;
-        function stopLoading(): void;
-        function handleEntryClick(e: any): void;
-        function getData(element: any): any;
-        function getDetailUrl(data: any): any;
-    }
-    function data(): {
-        translationData: null;
-        loadingDelay: number;
-        sleepDelay: number;
-        loading: {};
-        hasLoading: boolean;
-        hasLoader: boolean;
-        api: {};
-        hasExpand: boolean;
-        isExpandVisible: boolean;
-        entries: never[];
-        jobData: {};
-        promises: never[];
-        isEmpty: boolean;
-    };
-    namespace props {
-        let clientName: StringConstructor;
-        let maxItems: StringConstructor;
-        let detailUrl: ObjectConstructor;
-        let jobId: StringConstructor;
-        let tags: StringConstructor;
-        let lang: StringConstructor;
-        let team: StringConstructor;
-        let apiUrl: StringConstructor;
-        let headlineClasses: StringConstructor;
-        let headlineLevel: StringConstructor;
-        let headlineText: StringConstructor;
-        let expandText: StringConstructor;
-        let sublineText: StringConstructor;
-        namespace sticky {
-            let _default: null;
-            export { _default as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    clientName: StringConstructor;
+    maxItems: StringConstructor;
+    detailUrl: ObjectConstructor;
+    jobId: StringConstructor;
+    tags: StringConstructor;
+    lang: StringConstructor;
+    team: StringConstructor;
+    apiUrl: StringConstructor;
+    headlineClasses: StringConstructor;
+    headlineLevel: StringConstructor;
+    headlineText: StringConstructor;
+    expandText: StringConstructor;
+    sublineText: StringConstructor;
+    sticky: {
+        default: null;
+    };
+}>, {}, {
+    translationData: null;
+    loadingDelay: number;
+    sleepDelay: number;
+    loading: {};
+    hasLoading: boolean;
+    hasLoader: boolean;
+    api: {};
+    hasExpand: boolean;
+    isExpandVisible: boolean;
+    entries: never[];
+    jobData: {};
+    promises: never[];
+    isEmpty: boolean;
+}, {
+    classList(): string[];
+    expandClassList(): string[];
+    headlineClassValue(): string;
+    headlineLevelValue(): string;
+    tagList(): string[] | undefined;
+}, {
+    init(): void;
+    handleExpand(): void;
+    showJobs(): void;
+    loadJobData(): Promise<void>;
+    loadJob(multiple: any): void;
+    loadJobs(): void;
+    handleJobs(data: any): void;
+    filterJobs(data: any, orderedList: any): void;
+    showExpandButton(): void;
+    isAvailableEntry(data: any): boolean;
+    stopLoading(): void;
+    handleEntryClick(e: any): void;
+    getData(element: any): any;
+    getDetailUrl(data: any): any;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    clientName: StringConstructor;
+    maxItems: StringConstructor;
+    detailUrl: ObjectConstructor;
+    jobId: StringConstructor;
+    tags: StringConstructor;
+    lang: StringConstructor;
+    team: StringConstructor;
+    apiUrl: StringConstructor;
+    headlineClasses: StringConstructor;
+    headlineLevel: StringConstructor;
+    headlineText: StringConstructor;
+    expandText: StringConstructor;
+    sublineText: StringConstructor;
+    sticky: {
+        default: null;
+    };
+}>> & Readonly<{}>, {
+    sticky: null;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

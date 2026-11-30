@@ -1,47 +1,62 @@
-declare namespace _default {
-    let tagName: string;
-    function data(): {
-        translationData: null;
-        defaultLimit: number;
-        maxLimitDefault: number;
-        showMore: boolean;
-        filesValue: never[];
-    };
-    namespace computed {
-        function classList(): (string | null)[];
-        function lastIndex(): number;
-        function limitValue(): any;
-        function maxLimitValue(): any;
-        function eventsValue(): any;
-        function hasMore(): any;
-        function query(): {
-            where: any;
-            path: string;
-        };
-        function sort(): any;
-        function hideItemsValue(): ((item: any) => boolean) | null;
-    }
-    function mounted(): void;
-    namespace methods {
-        function updatedEvent(event: any): any;
-        function isVisible(index: any): any;
-        function handleShowMore(): void;
-        function updateFiles(files: any): true | undefined;
-    }
-    namespace props {
-        let events: ArrayConstructor;
-        let headline: StringConstructor;
-        let headlineLevel: StringConstructor;
-        let overlap: BooleanConstructor;
-        let hidePast: BooleanConstructor;
-        let limit: NumberConstructor;
-        let maxLimit: NumberConstructor;
-        let moreUrl: StringConstructor;
-        let order: ArrayConstructor;
-        let sortBy: ObjectConstructor;
-        let bgColor: StringConstructor;
-        let color: StringConstructor;
-        let timeColor: StringConstructor;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    events: ArrayConstructor;
+    headline: StringConstructor;
+    headlineLevel: StringConstructor;
+    overlap: BooleanConstructor;
+    hidePast: BooleanConstructor;
+    limit: NumberConstructor;
+    maxLimit: NumberConstructor;
+    moreUrl: StringConstructor;
+    order: ArrayConstructor;
+    sortBy: ObjectConstructor;
+    bgColor: StringConstructor;
+    color: StringConstructor;
+    timeColor: StringConstructor;
+}>, {}, {
+    translationData: null;
+    defaultLimit: number;
+    maxLimitDefault: number;
+    showMore: boolean;
+    filesValue: never[];
+}, {
+    classList(): (string | null)[];
+    lastIndex(): number;
+    limitValue(): number;
+    maxLimitValue(): number | undefined;
+    eventsValue(): unknown[];
+    hasMore(): boolean;
+    query(): {
+        where: {
+            eventid: {
+                IN: unknown[];
+            };
+        };
+        path: string;
+    };
+    sort(): Record<string, any>;
+    hideItemsValue(): ((item: any) => boolean) | null;
+}, {
+    updatedEvent(event: any): any;
+    isVisible(index: any): boolean;
+    handleShowMore(): void;
+    updateFiles(files: any): true | undefined;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    events: ArrayConstructor;
+    headline: StringConstructor;
+    headlineLevel: StringConstructor;
+    overlap: BooleanConstructor;
+    hidePast: BooleanConstructor;
+    limit: NumberConstructor;
+    maxLimit: NumberConstructor;
+    moreUrl: StringConstructor;
+    order: ArrayConstructor;
+    sortBy: ObjectConstructor;
+    bgColor: StringConstructor;
+    color: StringConstructor;
+    timeColor: StringConstructor;
+}>> & Readonly<{}>, {
+    overlap: boolean;
+    hidePast: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

@@ -1,27 +1,35 @@
-declare namespace _default {
-    let tagName: string;
-    namespace methods {
-        function getRadioId(radio: any): any;
-    }
-    namespace computed {
-        function otherId(): string;
-        function required(): any;
-        function message(): any;
-    }
-    namespace props {
-        let field: ObjectConstructor;
-        namespace id {
-            let _default: null;
-            export { _default as default };
-        }
-        namespace name {
-            let _default_1: null;
-            export { _default_1 as default };
-        }
-        namespace formId {
-            let _default_2: null;
-            export { _default_2 as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    field: ObjectConstructor;
+    id: {
+        default: null;
+    };
+    name: {
+        default: null;
+    };
+    formId: {
+        default: null;
+    };
+}>, {}, {}, {
+    otherId(): string;
+    required(): "required" | null;
+    message(): any;
+}, {
+    getRadioId(radio: any): any;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    field: ObjectConstructor;
+    id: {
+        default: null;
+    };
+    name: {
+        default: null;
+    };
+    formId: {
+        default: null;
+    };
+}>> & Readonly<{}>, {
+    name: null;
+    id: null;
+    formId: null;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

@@ -1,17 +1,16 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function classList(): any[];
-        function ctaList(): any;
-    }
-    namespace methods {
-        function text(cta: any): any;
-        function href(cta: any): any;
-        function type(cta: any): any;
-    }
-    namespace props {
-        let list: ArrayConstructor;
-        let classes: StringConstructor;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    list: ArrayConstructor;
+    classes: StringConstructor;
+}>, {}, {}, {
+    classList(): string[];
+    ctaList(): any;
+}, {
+    text(cta: any): any;
+    href(cta: any): any;
+    type(cta: any): any;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    list: ArrayConstructor;
+    classes: StringConstructor;
+}>> & Readonly<{}>, {}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

@@ -1,31 +1,41 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        let products: ObjectConstructor;
-        let headline: StringConstructor;
-        let description: StringConstructor;
-        namespace bgColor {
-            export let type: StringConstructor;
-            let _default: string;
-            export { _default as default };
-        }
-        let toggleSwitch: ObjectConstructor;
-        let visibleTabs: ArrayConstructor;
-        namespace lang {
-            let type_1: StringConstructor;
-            export { type_1 as type };
-            let _default_1: string;
-            export { _default_1 as default };
-        }
-    }
-    function mounted(): void;
-    namespace computed {
-        function pricingDetailTargetSelector(): any;
-        function langData(): any;
-        function vatInfo(): any;
-        function list(): any;
-        function pricing(): any;
-        function selectedPlan(): any;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    products: ObjectConstructor;
+    headline: StringConstructor;
+    description: StringConstructor;
+    bgColor: {
+        type: StringConstructor;
+        default: string;
+    };
+    toggleSwitch: ObjectConstructor;
+    visibleTabs: ArrayConstructor;
+    lang: {
+        type: StringConstructor;
+        default: string;
+    };
+}>, {}, {}, {
+    pricingDetailTargetSelector(): any;
+    langData(): any;
+    vatInfo(): any;
+    list(): any;
+    pricing(): any;
+    selectedPlan(): any;
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    products: ObjectConstructor;
+    headline: StringConstructor;
+    description: StringConstructor;
+    bgColor: {
+        type: StringConstructor;
+        default: string;
+    };
+    toggleSwitch: ObjectConstructor;
+    visibleTabs: ArrayConstructor;
+    lang: {
+        type: StringConstructor;
+        default: string;
+    };
+}>> & Readonly<{}>, {
+    lang: string;
+    bgColor: string;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

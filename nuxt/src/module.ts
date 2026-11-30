@@ -27,12 +27,13 @@ export default defineNuxtModule({
     name: 'shared-components',
     configKey: 'sharedComponents',
     compatibility: {
-      nuxt: '>=3.16.1',
+      nuxt: '^3.17.0 || ^4.0.0',
     },
   },
   defaults: {
     // TODO add prefix and rename components
     // prefix: 'shared'
+    disablePreloadLinks: true,
   },
   async setup(_options, _nuxt) {
     const { resolve } = createResolver(import.meta.url);
@@ -93,22 +94,57 @@ export default defineNuxtModule({
     await installModule('@nuxtjs/sitemap');
     await installModule('nuxt-schema-org');
 
+    if (sitemapOptions.autoI18n === false) {
+      _nuxt.hook('nitro:init', (nitro) => {
+        nitro.hooks.hook('prerender:generate', (route: any) => addSitemapAlternatives(route));
+      });
+    }
+
+    if (_options.disablePreloadLinks) {
+      _nuxt.hook('build:manifest', (manifest) => {
+        for (const entry of Object.values(manifest)) {
+          entry.preload = false;
+        }
+      });
+    }
+
+    if (!_nuxt.options.dev && nuxtSecurityRemovesLoggers(_nuxt)) {
+      _nuxt.hook('vite:extendConfig', (config: any, { isClient }: any) => {
+        if (!isClient) return;
+
+        config.build ||= {};
+        config.build.rolldownOptions ||= {};
+        config.build.rolldownOptions.output ||= {};
+
+        for (const output of [config.build.rolldownOptions.output].flat()) {
+          output.minify = {
+            compress: { dropConsole: true, dropDebugger: true },
+            mangle: true,
+            codegen: true,
+          };
+        }
+      });
+    }
+
     _nuxt.options.vue ||= {};
     _nuxt.options.vue.compilerOptions ||= {};
     const prevIsCustomElement = _nuxt.options.vue.compilerOptions.isCustomElement;
     _nuxt.options.vue.compilerOptions.isCustomElement = (tag) =>
       tag.startsWith('swiper-') || prevIsCustomElement?.(tag) || false;
 
-    const runtimeDir = resolve(__dirname, './runtime');
-
-    const optimizeDeps = [runtimeDir, 'jquery', 'slick-carousel'];
+    const runtimeDir = resolve('./runtime');
 
     _nuxt.options.build.transpile = _nuxt.options.build.transpile || [];
-    _nuxt.options.build.transpile.push(...optimizeDeps);
+    _nuxt.options.build.transpile.push(runtimeDir);
 
     _nuxt.options.vite.optimizeDeps ||= {};
     _nuxt.options.vite.optimizeDeps.include ||= [];
-    _nuxt.options.vite.optimizeDeps.include.push(...optimizeDeps);
+    _nuxt.options.vite.optimizeDeps.include.push(
+      'jquery',
+      'slick-carousel',
+      'bootstrap/dist/js/bootstrap.bundle.min.js',
+      'ion-rangeslider',
+    );
 
     _nuxt.options.css.push(resolve('./styles/index.min.css'));
 
@@ -255,6 +291,34 @@ async function registerSharedI18n(_nuxt: any, resolve: (p: string) => string) {
     cwd: layerDir,
     config: { ...base.config, rootDir: layerDir, srcDir: layerDir },
   });
+}
+
+function nuxtSecurityRemovesLoggers(_nuxt: any) {
+  const installed = _nuxt.options.modules.some((entry: any) => (Array.isArray(entry) ? entry[0] : entry) === 'nuxt-security');
+  const security = _nuxt.options.security || {};
+
+  if (!installed || security.enabled === false) return false;
+  if (_nuxt.options.vite?.build?.minify === 'terser') return false;
+
+  return (security.removeLoggers ?? true) === true;
+}
+
+function addSitemapAlternatives(route: any) {
+  if (!route._sitemap || typeof route._sitemap !== 'object') return;
+  if (!route.fileName?.endsWith('.html') || !route.contents) return;
+
+  const head = route.contents.split('</head>')[0];
+  const alternatives = [];
+
+  for (const [tag] of head.matchAll(/<link\b[^>]*>/g)) {
+    const attrs = Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, name, value]) => [name, value]));
+
+    if (attrs.rel !== 'alternate' || !attrs.hreflang || !attrs.href) continue;
+
+    alternatives.push({ hreflang: attrs.hreflang, href: attrs.href.replace(/&amp;/g, '&') });
+  }
+
+  if (alternatives.length) route._sitemap.alternatives = alternatives;
 }
 
 // The header's language switch links every language's version of the page. A content page

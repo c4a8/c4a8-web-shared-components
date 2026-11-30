@@ -1,36 +1,52 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function classValue(): string[];
-        function authorHasSocials(): any;
-        function itemsList(): any;
-    }
-    let methods: {};
-    namespace props {
-        namespace items {
-            let _default: null;
-            export { _default as default };
-        }
-        namespace title {
-            let _default_1: null;
-            export { _default_1 as default };
-        }
-        namespace label {
-            let _default_2: null;
-            export { _default_2 as default };
-        }
-        namespace value {
-            let _default_3: null;
-            export { _default_3 as default };
-        }
-        namespace author {
-            let _default_4: null;
-            export { _default_4 as default };
-        }
-        namespace shareUrl {
-            let _default_5: null;
-            export { _default_5 as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    items: {
+        default: null;
+    };
+    title: {
+        default: null;
+    };
+    label: {
+        default: null;
+    };
+    value: {
+        default: null;
+    };
+    author: {
+        default: null;
+    };
+    shareUrl: {
+        default: null;
+    };
+}>, {}, {}, {
+    classValue(): string[];
+    authorHasSocials(): boolean;
+    itemsList(): any;
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    items: {
+        default: null;
+    };
+    title: {
+        default: null;
+    };
+    label: {
+        default: null;
+    };
+    value: {
+        default: null;
+    };
+    author: {
+        default: null;
+    };
+    shareUrl: {
+        default: null;
+    };
+}>> & Readonly<{}>, {
+    label: null;
+    title: null;
+    author: null;
+    value: null;
+    items: null;
+    shareUrl: null;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;
