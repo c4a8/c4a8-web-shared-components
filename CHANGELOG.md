@@ -1,5 +1,11 @@
 # Releases
 
+# Release 0.6.0
+
+- Adds a Nuxt layer: a site on Nuxt 4 can use the components straight from the source with `extends: ["shared-components/layer"]` and the `sharedComponents` options instead of the module entry, without the `dist/` build; with the layer from a local checkout, component changes show up in the site through hot reload
+- The layer compiles the global styles for the site's theme when the site builds and brings its own `sass`, so the sites need no Sass setup
+- Nothing changes for sites that keep the module; `dist/` stays until every site uses the layer
+
 # Release 0.5.2
 
 - Adds a `titleBold` prop to the video inner component that shows its title in bold; it reached master with release/0.5.1, which kept the version at 0.5.0
