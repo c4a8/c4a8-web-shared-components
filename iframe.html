@@ -6,17 +6,17 @@
     <title>Storybook</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <style>@font-face{font-display:swap;font-family:Nunito Sans;font-style:normal;font-weight:400;src:url(sb-common-assets/nunito-sans-regular.woff2) format("woff2")}@font-face{font-display:swap;font-family:Nunito Sans;font-style:italic;font-weight:400;src:url(sb-common-assets/nunito-sans-italic.woff2) format("woff2")}@font-face{font-display:swap;font-family:Nunito Sans;font-style:normal;font-weight:700;src:url(sb-common-assets/nunito-sans-bold.woff2) format("woff2")}@font-face{font-display:swap;font-family:Nunito Sans;font-style:italic;font-weight:700;src:url(sb-common-assets/nunito-sans-bold-italic.woff2) format("woff2")}</style>
+    <style>@font-face{font-display:swap;font-family:Nunito Sans;font-style:normal;font-weight:400;src:url(sb-common-assets/nunito-sans-regular.woff2)format("woff2")}@font-face{font-display:swap;font-family:Nunito Sans;font-style:italic;font-weight:400;src:url(sb-common-assets/nunito-sans-italic.woff2)format("woff2")}@font-face{font-display:swap;font-family:Nunito Sans;font-style:normal;font-weight:700;src:url(sb-common-assets/nunito-sans-bold.woff2)format("woff2")}@font-face{font-display:swap;font-family:Nunito Sans;font-style:italic;font-weight:700;src:url(sb-common-assets/nunito-sans-bold-italic.woff2)format("woff2")}</style>
 
     <script>
       window.CONFIG_TYPE = 'PRODUCTION';
       window.LOGLEVEL = 'info';
       window.FRAMEWORK_OPTIONS = {};
       window.CHANNEL_OPTIONS = {};
-      window.FEATURES = {"argTypeTargetsV7":true,"legacyDecoratorFileOrder":false,"disallowImplicitActionsInRenderV8":true,"viewport":true,"highlight":true,"controls":true,"interactions":true,"actions":true,"backgrounds":true,"outline":true,"measure":true};
+      window.FEATURES = {"actions":true,"argTypeTargetsV7":true,"babelRemoveBugfixes":false,"backgrounds":true,"changeDetection":true,"componentsManifest":false,"controls":true,"disallowImplicitActionsInRenderV8":true,"highlight":true,"interactions":true,"legacyDecoratorFileOrder":false,"measure":true,"outline":true,"menuOnboardingChecklist":true,"sidebarOnboardingChecklist":true,"viewport":true};
       window.STORIES = [{"titlePrefix":"","directory":"./stories","files":"**/*.stories.@(js|jsx|ts|tsx|mdx)","importPathMatcher":"^\\.[\\\\/](?:stories(?:\\/(?!\\.)(?:(?:(?!(?:^|\\/)\\.).)*?)\\/|\\/|$)(?!\\.)(?=.)[^/]*?\\.stories\\.(js|jsx|ts|tsx|mdx))$"}];
       window.DOCS_OPTIONS = {"defaultName":"Docs"};
-      window.TAGS_OPTIONS = {"dev-only":{"excludeFromDocsStories":true},"docs-only":{"excludeFromSidebar":true},"test-only":{"excludeFromSidebar":true,"excludeFromDocsStories":true}};
+      window.TAGS_OPTIONS = {};
 
       
 
@@ -137,7 +137,13 @@
     margin: auto;
     padding: 30px;
     border-radius: 10px;
-    background: rgba(0, 0, 0, 0.03);
+    background: rgb(247, 247, 247);
+    color: rgb(46, 52, 56);
+  }
+
+  .sb-nopreview_main * {
+    background: rgb(247, 247, 247);
+    color: rgb(46, 52, 56);
   }
 
   .sb-nopreview_heading {
@@ -151,49 +157,6 @@
     width: 100vw;
     min-height: 100vh;
     box-sizing: border-box;
-
-    & ol {
-      padding-left: 18px;
-      margin: 0;
-    }
-
-    & h1 {
-      font-family: Nunito Sans;
-      font-size: 22px;
-      font-weight: 400;
-      line-height: 30px;
-      font-weight: normal;
-      margin: 0;
-
-      &::before {
-        content: '';
-        display: inline-block;
-        width: 12px;
-        height: 12px;
-        background: #ff4400;
-        border-radius: 50%;
-        margin-right: 8px;
-      }
-    }
-
-    & p,
-    & ol {
-      font-family: Nunito Sans;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 19px;
-      margin: 0;
-    }
-
-    & li + li {
-      margin: 0;
-      padding: 0;
-      padding-top: 12px;
-    }
-
-    & a {
-      color: currentColor;
-    }
   }
 
   .sb-errordisplay_main {
@@ -207,12 +170,68 @@
     width: 100%;
     border-radius: 6px;
     background: white;
+    color: black;
     border: 1px solid #ff0000;
     box-shadow: 0 0 64px rgba(0, 0, 0, 0.1);
     gap: 24px;
   }
 
-  .sb-errordisplay_code {
+  .sb-errordisplay_main ol {
+    padding-left: 18px;
+    margin: 0;
+  }
+
+  /* Redefine colors to ensure readability regardless of user-provided * selectors. */
+  .sb-errordisplay_main * {
+    background: white;
+    color: black;
+  }
+
+  /* Exclude error code block from the universal reset to preserve ANSI colors and dark theme */
+  .sb-errordisplay_main .sb-errordisplay_code,
+  .sb-errordisplay_main .sb-errordisplay_code * {
+    background: #242424;
+    color: #c6c6c6;
+  }
+
+  .sb-errordisplay_main h1 {
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 30px;
+    margin: 0;
+  }
+
+  .sb-errordisplay_main h1::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background: #ff4400;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+
+  .sb-errordisplay_main p,
+  .sb-errordisplay_main ol {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 19px;
+    margin: 0;
+  }
+
+  .sb-errordisplay_main li + li {
+    margin: 0;
+    padding: 0;
+    padding-top: 12px;
+  }
+
+  .sb-errordisplay_main a {
+    color: currentColor;
+  }
+
+  .sb-errordisplay_main .sb-errordisplay_code {
     padding: 10px;
     flex: 1;
     background: #242424;
@@ -231,9 +250,13 @@
     overflow: auto;
   }
 
-  .sb-errordisplay pre {
+  .sb-errordisplay_main .sb-errordisplay_code code {
+    background-color: inherit;
+    color: inherit;
+  }
+
+  .sb-errordisplay_main .sb-errordisplay_code {
     white-space: pre-wrap;
-    white-space: revert;
   }
 
   @-webkit-keyframes sb-rotate360 {
@@ -588,9 +611,34 @@
   };
 </script>
 
-    <script type="module" crossorigin src="./_nuxt/5GwMDVLb.js"></script>
-    <link rel="modulepreload" crossorigin href="./_nuxt/Dp1pzeXC.js">
-    <link rel="stylesheet" crossorigin href="./_nuxt/iframe.CyZvQ0ia.css">
+    <script type="module" crossorigin src="./_nuxt/CHy1cESQ.js"></script>
+    <link rel="modulepreload" crossorigin href="./_nuxt/B_0XZfqm.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/BPXotTSY.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/CNKRw9XA.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/CZxDU2Yx.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/YXsjhfDh.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/CTyid2q9.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/G2bNVBQg.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/Do-N122t.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/Cf4MfbK_.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/BALNSdR7.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/Cgw-kq4l.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/BUgiQcAn.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/Du4GDQPg.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/C45Ps8d_.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/D64h04Vl.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/BUstnicl.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/BBJXSZnF.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/JAmthInx.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/9G5oQnYH.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/BlktTywD.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/nfXQ0-Pi.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/CuWR1CMx.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/3xqyhQaC.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/OIP-1whl.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/CXUQIYT_.js">
+    <link rel="modulepreload" crossorigin href="./_nuxt/Dz4LTGy-.js">
+    <link rel="stylesheet" crossorigin href="./_nuxt/iframe.COG8-UOM.css">
   </head>
 
   <body>
@@ -722,10 +770,10 @@
         if (hostname !== 'localhost' && globalThis.CONFIG_TYPE === 'DEVELOPMENT') {
           const message = `Failed to load the Storybook preview file 'vite-app.js':
 
-It looks like you're visiting the Storybook development server on another hostname than localhost: '${hostname}', but you haven't configured the necessary security features to support this.
-Please re-run your Storybook development server with the '--host ${hostname}' flag, or manually configure your Vite allowedHosts configuration with viteFinal.
+      It looks like you're visiting the Storybook development server on another hostname than localhost: '${hostname}', but you haven't configured the necessary security features to support this.
+      Please re-run your Storybook development server with the '--host ${hostname}' flag, or manually configure your Vite allowedHosts configuration with viteFinal.
 
-See:`;
+      See:`;
           const docs = [
             'https://storybook.js.org/docs/api/cli-options#dev',
             'https://storybook.js.org/docs/api/main-config/main-config-vite-final',
@@ -737,7 +785,7 @@ See:`;
             `<p style="color: red; max-width: 70ch">${message.replaceAll(
               '\n',
               '<br/>'
-            )}<ul>${docs.map((doc) => `<li><a href='${doc}' target='_blank'>${doc}</a></li>`).join('')}<ul></p>`;
+            )}<ul>${docs.map((doc) => `<li><a href='${doc}' target='_blank'>${doc}</a></li>`).join('')}</ul></p>`;
           return;
         }
       }

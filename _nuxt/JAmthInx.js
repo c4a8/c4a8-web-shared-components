@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{n as e}from"./B_0XZfqm.js";import{l as t,o as n}from"./G2bNVBQg.js";function r(){let e={};return typeof t==`function`&&(e={...t()}),e}function i(){return(i=e((()=>{n()})))()}export{r as n,i as t};

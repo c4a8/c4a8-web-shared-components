@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{n as e}from"./B_0XZfqm.js";import{n as t,t as n}from"./C45Ps8d_.js";var r;function i(){return(i=e((()=>{n(),r=()=>t(`dynamicPageMeta`,()=>({}))})))()}export{r as n,i as t};

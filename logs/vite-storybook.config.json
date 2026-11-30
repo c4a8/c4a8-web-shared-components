@@ -3,6 +3,12 @@
   "build": {
     "emptyOutDir": false,
     "outDir": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/storybook-static",
+    "rolldownOptions": {
+      "external": [
+        {
+        }
+      ]
+    },
     "rollupOptions": {
       "external": [
         {
@@ -10,56 +16,33 @@
       ]
     }
   },
-  "cacheDir": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/storybook/default/sb-vite",
   "configFile": false,
-  "envPrefix": [
-    "VITE_",
-    "STORYBOOK_"
-  ],
   "plugins": [
     {
       "enforce": "pre",
-      "name": "storybook:code-generator-plugin"
+      "name": "storybook:project-annotations-plugin"
     },
     {
       "enforce": "pre",
-      "name": "plugin-csf",
-      "rollup": {
-        "name": "plugin-csf"
-      },
-      "vite": {
-        "enforce": "pre",
-        "name": "plugin-csf"
-      }
-    },
-    {
-      "enforce": "post",
-      "name": "storybook:inject-export-order-plugin"
-    },
-    {
-      "enforce": "post",
-      "name": "storybook:strip-hmr-boundary-plugin"
+      "name": "storybook:config-plugin"
     },
     {
       "enforce": "post",
       "name": "storybook:allow-storybook-dir"
     },
     {
-      "enforce": "post",
-      "name": "storybook:external-globals-plugin"
+      "name": "storybook:optimize-deps-plugin"
     },
     {
-      "enforce": "post",
-      "name": "storybook:rollup-plugin-webpack-stats"
+      "name": "storybook:env-plugin"
     },
     {
+      "enforce": "pre",
       "name": "vite:storybook-inject-mocker-runtime",
       "resolveId": {
         "filter": {
-          "id": [
-            {
-            }
-          ]
+          "id": {
+          }
         }
       }
     },
@@ -74,25 +57,69 @@
         }
       },
       {
-        "name": "storybook:mock-loader-preview"
+        "name": "storybook:mock-loader-preview",
+        "transform": {
+          "filter": {
+            "id": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.storybook/preview.ts"
+          }
+        }
       }
     ],
+    {
+      "enforce": "post",
+      "name": "storybook:external-globals-plugin",
+      "transform": {
+        "filter": {
+          "code": {
+          }
+        }
+      }
+    },
+    {
+      "enforce": "pre",
+      "name": "storybook:code-generator-plugin"
+    },
+    {
+      "enforce": "post",
+      "name": "storybook:inject-export-order-plugin",
+      "transform": {
+        "filter": {
+          "id": [
+            {
+            },
+            {
+            }
+          ]
+        }
+      }
+    },
+    {
+      "enforce": "post",
+      "name": "storybook:strip-hmr-boundary-plugin",
+      "transform": {
+        "filter": {
+          "id": {
+          }
+        }
+      }
+    },
+    {
+      "enforce": "post",
+      "name": "storybook:rollup-plugin-webpack-stats"
+    },
     {
       "name": "storybook:vue-template-compilation"
     },
     {
-      "name": "storybook:vue-docgen-plugin"
+      "name": "storybook:vue-docgen-plugin",
+      "transform": {
+        "filter": {
+          "id": {
+          }
+        },
+        "order": "post"
+      }
     }
   ],
-  "resolve": {
-    "conditions": [
-      "storybook",
-      "stories",
-      "test",
-      "module",
-      "browser",
-      "development|production"
-    ]
-  },
   "root": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt"
 }

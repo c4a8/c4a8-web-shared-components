@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{n as e}from"./B_0XZfqm.js";function t(e,t,n=`100% 0px`){let r=new IntersectionObserver(([e])=>{e.isIntersecting&&(r.disconnect(),t())},{rootMargin:n});return r.observe(e),r}function n(){return(n=e((()=>{})))()}export{t as n,n as t};

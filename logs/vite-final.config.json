@@ -7,6 +7,18 @@
     "emptyOutDir": false,
     "manifest": "manifest.json",
     "outDir": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/storybook-static",
+    "reportCompressedSize": false,
+    "rolldownOptions": {
+      "external": [
+        {
+        }
+      ],
+      "input": {
+        "entry": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/nuxt/dist/app/entry.js"
+      },
+      "output": {
+      }
+    },
     "rollupOptions": {
       "external": [
         {
@@ -20,7 +32,7 @@
     },
     "sourcemap": false
   },
-  "cacheDir": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/storybook/default/sb-vite",
+  "cacheDir": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/vite/client",
   "clearScreen": true,
   "configFile": false,
   "css": {
@@ -122,7 +134,7 @@
               "postcssPlugin": "cssnano-util-raw-cache"
             }
           ],
-          "version": "8.5.32"
+          "version": "8.5.33"
         }
       ]
     },
@@ -136,12 +148,16 @@
   },
   "define": {
     "__NUXT_ASYNC_CONTEXT__": false,
-    "__NUXT_VERSION__": "\"3.21.11\"",
+    "__NUXT_SCRIPTS_DEBUG__": "false",
+    "__NUXT_SCRIPTS_UNHEAD_SOURCELESS__": "true",
+    "__NUXT_VERSION__": "\"4.7.0\"",
+    "__VUE_OPTIONS_API__": true,
     "__VUE_PROD_DEVTOOLS__": false,
     "__VUE_PROD_HYDRATION_MISMATCH_DETAILS__": false,
     "import.meta.browser": true,
     "import.meta.client": "true",
     "import.meta.dev": false,
+    "import.meta.envName": "\"production\"",
     "import.meta.nitro": false,
     "import.meta.prerender": false,
     "import.meta.server": false,
@@ -157,32 +173,16 @@
     "process.test": false
   },
   "envPrefix": [
-    "VITE_",
-    "STORYBOOK_",
     "NUXT_"
   ],
-  "esbuild": {
-    "jsxFactory": "h",
-    "jsxFragment": "Fragment",
-    "target": "esnext",
-    "tsconfigRaw": {
-    }
-  },
   "experimental": {
   },
-  "logLevel": "info",
+  "logLevel": "warn",
   "mode": "production",
   "optimizeDeps": {
     "entries": [
       "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/nuxt/dist/app/entry.js"
     ],
-    "esbuildOptions": {
-      "jsxFactory": "h",
-      "jsxFragment": "Fragment",
-      "target": "esnext",
-      "tsconfigRaw": {
-      }
-    },
     "exclude": [
       "vue-demi",
       "@sqlite.org/sqlite-wasm",
@@ -234,11 +234,12 @@
       "@nuxtjs/turnstile/dist/runtime",
       "@nuxt/scripts",
       "@nuxtjs/turnstile",
+      "nuxt-schema-org/dist/vendor/schema-org-v3",
       "site-config-stack",
       "nuxt-site-config",
       "nuxt-schema-org",
       "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt",
-      "@nuxt/devtools",
+      "@nuxt/devtools-onboard",
       "@unhead/vue",
       "@nuxt/telemetry",
       "yaml",
@@ -251,6 +252,10 @@
       "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/@storybook-vue/nuxt/dist/runtime/components/nuxt-link"
     ],
     "include": [
+      "jquery",
+      "slick-carousel",
+      "bootstrap/dist/js/bootstrap.bundle.min.js",
+      "ion-rangeslider",
       "@nuxt/content > slugify",
       "@nuxtjs/mdc > remark-gfm",
       "@nuxtjs/mdc > remark-emoji",
@@ -263,26 +268,52 @@
       "@nuxtjs/mdc > debug",
       "@nuxtjs/mdc > extend",
       "@nuxtjs/storybook > @storybook-vue/nuxt > @storybook/vue3 > lodash/kebabCase",
-      "storybook > @storybook/core > jsdoc-type-pratt-parser"
-    ]
+      "storybook > @storybook/core > jsdoc-type-pratt-parser",
+      "react/jsx-runtime",
+      "react",
+      "react-dom/client"
+    ],
+    "noDiscovery": true
   },
   "plugins": [
     {
       "api": {
+        "include": {
+        },
         "options": {
           "compiler": null,
           "cssDevSourcemap": false,
           "customElement": {
           },
-          "include": {
-          },
           "isProduction": true,
           "root": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt",
           "sourceMap": true
         },
-        "version": "5.2.3"
+        "version": "6.0.7"
       },
-      "name": "vite:vue"
+      "load": {
+        "filter": {
+          "id": [
+            {
+            },
+            {
+            }
+          ]
+        }
+      },
+      "name": "vite:vue",
+      "resolveId": {
+        "filter": {
+          "id": [
+            {
+            },
+            {
+            }
+          ]
+        }
+      },
+      "transform": {
+      }
     },
     {
       "load": {
@@ -309,14 +340,25 @@
     },
     {
       "enforce": "pre",
-      "name": "nuxt:components-loader-pre",
-      "transform": {
+      "load": {
         "filter": {
-          "code": {
-            "include": {
-            }
+          "id": {
           }
         }
+      },
+      "name": "nuxt:import-protection:impound"
+    },
+    {
+      "buildApp": {
+        "order": "pre"
+      },
+      "enforce": "pre",
+      "name": "nuxt:perf"
+    },
+    {
+      "name": "nuxt:build-report",
+      "writeBundle": {
+        "order": "post"
       }
     },
     {
@@ -326,12 +368,6 @@
         "filter": {
           "id": {
             "exclude": [
-              {
-              },
-              {
-              },
-              {
-              },
               {
               },
               {
@@ -345,9 +381,40 @@
       "enforce": "pre",
       "name": "nuxt:resolve-externals"
     },
+    {
+      "name": "nuxt:decorators",
+      "transform": {
+        "filter": {
+          "code": {
+          },
+          "id": {
+            "exclude": {
+            },
+            "include": [
+              {
+              },
+              {
+              },
+              {
+              },
+              {
+              }
+            ]
+          }
+        }
+      }
+    },
     [
       {
-        "name": "nuxt:vite-public-dir-resolution-dev"
+        "name": "nuxt:vite-public-dir-resolution-dev",
+        "transform": {
+          "filter": {
+            "code": {
+            },
+            "id": {
+            }
+          }
+        }
       },
       {
         "load": {
@@ -358,6 +425,12 @@
           "order": "pre"
         },
         "name": "nuxt:vite-public-dir-resolution",
+        "renderChunk": {
+          "filter": {
+            "code": {
+            }
+          }
+        },
         "resolveId": {
           "filter": {
             "id": {
@@ -379,16 +452,38 @@
       "enforce": "post",
       "name": "nuxt:replace"
     },
-    null,
+    {
+      "apply": "serve",
+      "enforce": "post",
+      "name": "nuxt:optimize-deps",
+      "resolveId": {
+        "filter": {
+          "id": {
+          }
+        },
+        "order": "pre"
+      }
+    },
     {
       "name": "ssr-styles"
+    },
+    {
+      "name": "nuxt:server-entry"
     },
     {
       "enforce": "pre",
       "name": "nuxt:environments"
     },
     {
-      "name": "nuxt:remove-plugin-metadata"
+      "enforce": "pre",
+      "name": "nuxt:vue-packages",
+      "resolveId": {
+        "filter": {
+          "id": {
+          }
+        },
+        "order": "pre"
+      }
     },
     {
       "name": "nuxt:prehydrate-transform",
@@ -397,6 +492,20 @@
           "code": {
             "include": {
             }
+          },
+          "id": {
+            "exclude": {
+            },
+            "include": [
+              {
+              },
+              {
+              },
+              {
+              },
+              {
+              }
+            ]
           }
         }
       }
@@ -416,6 +525,10 @@
           "code": {
             "include": {
             }
+          },
+          "id": {
+            "include": [
+            ]
           }
         }
       },
@@ -437,6 +550,16 @@
           "code": {
             "include": {
             }
+          },
+          "id": {
+            "include": [
+              {
+              },
+              {
+              },
+              {
+              }
+            ]
           }
         }
       }
@@ -453,13 +576,37 @@
           "code": {
             "include": {
             }
+          },
+          "id": {
+            "exclude": [
+              {
+              },
+              {
+              },
+              {
+              },
+              {
+              },
+              {
+              }
+            ],
+            "include": [
+              {
+              },
+              {
+              },
+              {
+              },
+              {
+              }
+            ]
           }
         }
       }
     },
     {
-      "enforce": "post",
-      "name": "nuxt:lazy-hydration-macro",
+      "enforce": "pre",
+      "name": "nuxt:head:app-component-head",
       "transform": {
         "filter": {
           "code": {
@@ -471,25 +618,90 @@
     },
     {
       "enforce": "post",
-      "name": "nuxt:imports-transform"
-    },
-    {
-      "enforce": "post",
-      "name": "unctx:transform",
+      "name": "nuxt:component-name-plugin",
       "transform": {
         "filter": {
-          "code": {
-            "exclude": {
-            }
+          "id": {
+            "include": [
+              {
+              },
+              {
+              }
+            ]
           }
         }
       }
     },
     {
-      "name": "nuxt-scripts:check-scripts"
+      "name": "nuxt:components:vitest-cache-key"
     },
     {
-      "name": "nuxt:scripts:bundler-transformer"
+      "enforce": "post",
+      "name": "nuxt:lazy-hydration-macro",
+      "transform": {
+        "filter": {
+          "code": {
+            "include": {
+            }
+          },
+          "id": {
+            "exclude": [
+            ],
+            "include": [
+              {
+              },
+              {
+              },
+              {
+              },
+              {
+              },
+              {
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "enforce": "post",
+      "hotUpdate": {
+        "order": "pre"
+      },
+      "name": "nuxt:imports-transform",
+      "vite": {
+        "hotUpdate": {
+          "order": "pre"
+        }
+      }
+    },
+    {
+      "name": "nuxt-scripts:check-scripts",
+      "transform": {
+        "filter": {
+          "id": {
+          }
+        }
+      }
+    },
+    {
+      "name": "nuxt:scripts:bundler-transformer",
+      "transform": {
+        "filter": {
+          "id": {
+            "exclude": [
+              {
+              }
+            ],
+            "include": [
+              {
+              },
+              {
+              }
+            ]
+          }
+        }
+      }
     },
     {
       "enforce": "post",
@@ -528,6 +740,36 @@
       }
     },
     {
+      "name": "nuxt:nitro:ssr-conditions"
+    },
+    {
+      "name": "nuxt:nitro:vue-feature-flags"
+    },
+    {
+      "enforce": "post",
+      "name": "nuxt:compiler:keyed-function-factories",
+      "transform": {
+        "filter": {
+          "code": {
+            "include": {
+            }
+          },
+          "id": {
+            "exclude": [
+              {
+              },
+              {
+              },
+              {
+              }
+            ],
+            "include": {
+            }
+          }
+        }
+      }
+    },
+    {
       "enforce": "post",
       "name": "nuxt:compiler:keyed-functions",
       "transform": {
@@ -549,13 +791,9 @@
             }
           }
         }
+      },
+      "vite": {
       }
-    },
-    {
-      "name": "nuxt:nitro:ssr-conditions"
-    },
-    {
-      "name": "nuxt:nitro:vue-feature-flags"
     },
     {
       "apply": "serve",
@@ -564,24 +802,64 @@
     },
     {
       "enforce": "post",
-      "name": "nuxt:runtime-paths-dep"
+      "name": "nuxt:runtime-paths-dep",
+      "transform": {
+        "filter": {
+          "code": {
+          },
+          "id": {
+            "exclude": [
+              {
+              },
+              {
+              }
+            ]
+          }
+        }
+      }
     },
     null,
     {
-      "name": "nuxt:type-check"
+      "name": "nuxt:module-preload-polyfill",
+      "transform": {
+        "filter": {
+          "id": {
+          }
+        }
+      }
     },
     {
-      "name": "nuxt:module-preload-polyfill"
-    },
-    {
+      "generateBundle": {
+        "order": "pre"
+      },
       "name": "nuxt:stable-entry"
     },
     {
+      "enforce": "post",
+      "generateBundle": {
+        "order": "post"
+      },
+      "name": "nuxt:compile-hints"
     },
     {
-      "name": "nuxt:dev-server"
+      "name": "nuxt:client-chunks"
     },
     {
+    },
+    {
+      "name": "nuxt:template-hmr"
+    },
+    {
+    },
+    {
+      "apply": "serve",
+      "name": "nuxt:optimize-deps-hint",
+      "resolveId": {
+        "order": "pre"
+      }
+    },
+    {
+      "name": "nuxt:capture-client-build"
     },
     {
       "load": {
@@ -593,25 +871,41 @@
       "name": "nuxt:virtual",
       "resolveId": {
         "filter": {
-          "id": [
-            {
-            },
-            {
-            },
-            {
-            },
-            {
-            },
-            {
-            }
-          ]
+          "id": {
+          }
         },
         "order": "pre"
       },
       "vite": {
         "resolveId": {
           "filter": {
-            "id": [
+            "id": {
+            }
+          },
+          "order": "pre"
+        }
+      }
+    },
+    {
+      "name": "nuxt:remove-plugin-metadata:client",
+      "transform": {
+        "filter": {
+          "id": {
+          }
+        }
+      }
+    },
+    {
+      "enforce": "post",
+      "name": "nuxt:fetch-global",
+      "transform": {
+        "filter": {
+          "code": {
+            "include": {
+            }
+          },
+          "id": {
+            "include": [
               {
               },
               {
@@ -623,8 +917,7 @@
               {
               }
             ]
-          },
-          "order": "pre"
+          }
         }
       }
     },
@@ -640,6 +933,79 @@
             ],
             "include": {
             }
+          },
+          "id": {
+            "include": [
+              {
+              },
+              {
+              },
+              {
+              },
+              {
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "enforce": "post",
+      "name": "nuxt:head:remove-server-composables",
+      "transform": {
+        "filter": {
+          "code": {
+            "include": {
+            }
+          },
+          "id": {
+            "exclude": [
+              {
+              }
+            ],
+            "include": [
+              {
+              },
+              {
+              },
+              {
+              },
+              {
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "nuxt:head:client-eager",
+      "transform": {
+        "filter": {
+          "code": {
+            "include": {
+            }
+          },
+          "id": {
+            "exclude": [
+              {
+              },
+              {
+              },
+              {
+              },
+              {
+              }
+            ],
+            "include": [
+              {
+              },
+              {
+              },
+              {
+              },
+              {
+              }
+            ]
           }
         }
       }
@@ -666,7 +1032,75 @@
     },
     {
       "enforce": "post",
-      "name": "nuxt:components-loader"
+      "name": "nuxt:nuxt-link-client",
+      "transform": {
+        "filter": {
+          "code": {
+            "include": {
+            }
+          },
+          "id": {
+            "include": {
+            }
+          }
+        }
+      }
+    },
+    {
+      "enforce": "post",
+      "hotUpdate": {
+        "order": "pre"
+      },
+      "name": "nuxt:components-loader",
+      "transform": {
+        "filter": {
+          "id": {
+            "exclude": [
+            ],
+            "include": [
+              {
+              },
+              {
+              },
+              {
+              },
+              {
+              },
+              {
+              }
+            ]
+          }
+        }
+      },
+      "vite": {
+        "hotUpdate": {
+          "order": "pre"
+        }
+      }
+    },
+    {
+      "enforce": "pre",
+      "hotUpdate": {
+        "order": "pre"
+      },
+      "load": {
+        "filter": {
+          "id": {
+          }
+        }
+      },
+      "name": "nuxt:component-wrappers",
+      "resolveId": {
+        "filter": {
+          "id": {
+          }
+        }
+      },
+      "vite": {
+        "hotUpdate": {
+          "order": "pre"
+        }
+      }
     },
     {
       "name": "nuxt-server-component-hmr"
@@ -679,73 +1113,53 @@
           "code": {
             "include": {
             }
+          },
+          "id": {
+            "exclude": [
+              {
+              },
+              {
+              }
+            ],
+            "include": [
+              {
+              },
+              {
+              },
+              {
+              },
+              {
+              }
+            ]
           }
         }
       }
     },
     {
       "enforce": "pre",
-      "load": {
-        "filter": {
-          "id": {
-          }
-        }
-      },
-      "name": "impound"
+      "name": "storybook:project-annotations-plugin"
     },
     {
       "enforce": "pre",
-      "load": {
-        "filter": {
-          "id": {
-          }
-        }
-      },
-      "name": "nuxt:import-protection"
-    },
-    {
-      "enforce": "pre",
-      "name": "storybook:code-generator-plugin"
-    },
-    {
-      "enforce": "pre",
-      "name": "plugin-csf",
-      "rollup": {
-        "name": "plugin-csf"
-      },
-      "vite": {
-        "enforce": "pre",
-        "name": "plugin-csf"
-      }
-    },
-    {
-      "enforce": "post",
-      "name": "storybook:inject-export-order-plugin"
-    },
-    {
-      "enforce": "post",
-      "name": "storybook:strip-hmr-boundary-plugin"
+      "name": "storybook:config-plugin"
     },
     {
       "enforce": "post",
       "name": "storybook:allow-storybook-dir"
     },
     {
-      "enforce": "post",
-      "name": "storybook:external-globals-plugin"
+      "name": "storybook:optimize-deps-plugin"
     },
     {
-      "enforce": "post",
-      "name": "storybook:rollup-plugin-webpack-stats"
+      "name": "storybook:env-plugin"
     },
     {
+      "enforce": "pre",
       "name": "vite:storybook-inject-mocker-runtime",
       "resolveId": {
         "filter": {
-          "id": [
-            {
-            }
-          ]
+          "id": {
+          }
         }
       }
     },
@@ -760,63 +1174,116 @@
         }
       },
       {
-        "name": "storybook:mock-loader-preview"
+        "name": "storybook:mock-loader-preview",
+        "transform": {
+          "filter": {
+            "id": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.storybook/preview.ts"
+          }
+        }
       }
     ],
+    {
+      "enforce": "post",
+      "name": "storybook:external-globals-plugin",
+      "transform": {
+        "filter": {
+          "code": {
+          }
+        }
+      }
+    },
+    {
+      "enforce": "pre",
+      "name": "storybook:code-generator-plugin"
+    },
+    {
+      "enforce": "post",
+      "name": "storybook:inject-export-order-plugin",
+      "transform": {
+        "filter": {
+          "id": [
+            {
+            },
+            {
+            }
+          ]
+        }
+      }
+    },
+    {
+      "enforce": "post",
+      "name": "storybook:strip-hmr-boundary-plugin",
+      "transform": {
+        "filter": {
+          "id": {
+          }
+        }
+      }
+    },
+    {
+      "enforce": "post",
+      "name": "storybook:rollup-plugin-webpack-stats"
+    },
     {
       "name": "storybook:vue-template-compilation"
     },
     {
-      "name": "storybook:vue-docgen-plugin"
+      "name": "storybook:vue-docgen-plugin",
+      "transform": {
+        "filter": {
+          "id": {
+          }
+        },
+        "order": "post"
+      }
     },
     {
       "name": "replace"
     },
     {
       "name": "nuxt-runtime-config"
+    },
+    {
+      "enforce": "post",
+      "name": "nuxt-storybook:vue-bundler-alias"
     }
   ],
   "publicDir": false,
   "resolve": {
     "alias": {
       "#app": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/nuxt/dist/app/",
-      "#app-manifest": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/manifest/meta/storybook.json",
-      "#build": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/",
+      "#app-manifest": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/mocked-exports/lib/proxy.mjs",
+      "#build": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/",
       "#content-runtime-app": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/@nuxt/content/dist/runtime/client",
-      "#content/components": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/content/components.ts",
-      "#content/manifest": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/content/manifest.ts",
-      "#imports": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/imports",
-      "#internal/nuxt/paths": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/paths.mjs",
-      "#mdc-configs": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/mdc-configs.mjs",
-      "#mdc-highlighter": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/mdc-highlighter.mjs",
-      "#mdc-imports": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/mdc-imports.mjs",
+      "#content/components": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/content/components.ts",
+      "#content/manifest": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/content/manifest.ts",
+      "#imports": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/imports",
+      "#internal/nuxt/paths": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/paths.mjs",
+      "#mdc-configs": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/mdc-configs.mjs",
+      "#mdc-highlighter": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/mdc-highlighter.mjs",
+      "#mdc-imports": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/mdc-imports.mjs",
       "#nuxt-scripts": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/@nuxt/scripts/dist/runtime",
-      "#nuxt-scripts-validator": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/@nuxt/scripts/dist/runtime/validation/mock.js",
+      "#nuxt-scripts/h3": "h3",
+      "#nuxt-scripts/network-dispatcher": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/@nuxt/scripts/dist/runtime/server/utils/network-dispatcher.node.js",
       "#schema-org": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/nuxt-schema-org/dist/runtime",
       "#server": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/server/",
       "#shared": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/shared/",
       "#site-config": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/nuxt-site-config/dist/runtime",
-      "#unhead/composables": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/nuxt/dist/head/runtime/composables/v3",
+      "#unhead/composables": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/nuxt/dist/head/runtime/composables",
       "#vue-router": "vue-router",
       "@": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/",
       "@@": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/",
+      "@unhead/schema-org": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/nuxt-schema-org/dist/vendor/schema-org-v3/index.mjs",
+      "@unhead/schema-org/vue": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/nuxt-schema-org/dist/vendor/schema-org-v3/vue.mjs",
       "@vue/composition-api": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/nuxt/dist/app/compat/capi",
       "abort-controller": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/mocked-exports/lib/empty.mjs",
-      "assets": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/assets/",
-      "public": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/public/",
+      "assets": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/assets",
+      "nuxt/app": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/nuxt/dist/app/",
       "vue-demi": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/nuxt/dist/app/compat/vue-demi",
       "web-streams-polyfill/ponyfill/es2018": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/mocked-exports/lib/empty.mjs",
       "~": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/",
       "~~": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/"
     },
-    "conditions": [
-      "storybook",
-      "stories",
-      "test",
-      "module",
-      "browser",
-      "development|production"
-    ],
     "dedupe": [
       "vue",
       "vue-router"
@@ -824,20 +1291,25 @@
     "extensions": [
       ".mjs",
       ".js",
+      ".cjs",
+      ".mts",
       ".ts",
-      ".jsx",
+      ".cts",
       ".tsx",
-      ".json",
-      ".vue"
+      ".jsx",
+      ".vue",
+      ".json"
     ]
   },
   "root": "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt",
   "server": {
+    "allowedHosts": [
+    ],
     "cors": true,
     "fs": {
       "allow": [
         "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components",
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt",
         "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt",
         "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components",
         "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt",
@@ -847,48 +1319,210 @@
         "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/@storybook-vue/nuxt/dist/runtime/components"
       ]
     },
-    "middlewareMode": true,
-    "proxy": {
-      "/__storybook_preview__": {
-        "changeOrigin": false,
-        "secure": false,
-        "target": "/",
-        "ws": true
-      },
-      "^/(_nuxt|_ipx|api/_nuxt_icon|__nuxt_devtools__|__nuxt_island)": {
-        "changeOrigin": true,
-        "secure": false,
-        "target": "http://localhost:3000",
-        "ws": true
-      }
+    "hmr": {
     },
-    "warmup": {
-      "clientFiles": [
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/nuxt/dist/app/entry.js"
-      ]
+    "proxy": {
+    },
+    "ws": {
     }
   },
   "vue": {
+    "compiler": {
+      "__esModule": true,
+      "errorMessages": {
+        "0": "Illegal comment.",
+        "1": "CDATA section is allowed only in XML context.",
+        "10": "Incorrectly closed comment.",
+        "11": "Incorrectly opened comment.",
+        "12": "Illegal tag name. Use '&lt;' to print '<'.",
+        "13": "Attribute value was expected.",
+        "14": "End tag name was expected.",
+        "15": "Whitespace was expected.",
+        "16": "Unexpected '<!--' in comment.",
+        "17": "Attribute name cannot contain U+0022 (\"), U+0027 ('), and U+003C (<).",
+        "18": "Unquoted attribute value cannot contain U+0022 (\"), U+0027 ('), U+003C (<), U+003D (=), and U+0060 (`).",
+        "19": "Attribute name cannot start with '='.",
+        "2": "Duplicate attribute.",
+        "20": "Unexpected null character.",
+        "21": "'<?' is allowed only in XML context.",
+        "22": "Illegal '/' in tags.",
+        "23": "Invalid end tag.",
+        "24": "Element is missing end tag.",
+        "25": "Interpolation end sign was not found.",
+        "26": "Legal directive name was expected.",
+        "27": "End bracket for dynamic directive argument was not found. Note that dynamic directive argument cannot contain spaces.",
+        "28": "v-if/v-else-if is missing expression.",
+        "29": "v-if/else branches must use unique keys.",
+        "3": "End tag cannot have attributes.",
+        "30": "v-else/v-else-if has no adjacent v-if or v-else-if.",
+        "31": "v-for is missing expression.",
+        "32": "v-for has invalid expression.",
+        "33": "<template v-for> key should be placed on the <template> tag.",
+        "34": "v-bind is missing expression.",
+        "35": "v-on is missing expression.",
+        "36": "Unexpected custom directive on <slot> outlet.",
+        "37": "Mixed v-slot usage on both the component and nested <template>. When there are multiple named slots, all slots should use <template> syntax to avoid scope ambiguity.",
+        "38": "Duplicate slot names found. ",
+        "39": "Extraneous children found when component already has explicitly named default slot. These children will be ignored.",
+        "4": "Illegal '/' in tags.",
+        "40": "v-slot can only be used on components or <template> tags.",
+        "41": "v-model is missing expression.",
+        "42": "v-model value must be a valid JavaScript member expression.",
+        "43": "v-model cannot be used on v-for or v-slot scope variables because they are not writable.",
+        "44": "v-model cannot be used on a prop, because local prop bindings are not writable.\nUse a v-bind binding combined with a v-on listener that emits update:x event instead.\nFor props declared with defineModel(), assign the returned ref to a variable and use v-model on that variable.",
+        "45": "v-model cannot be used on a const binding because it is not writable.",
+        "46": "Error parsing JavaScript expression: ",
+        "47": "<KeepAlive> expects exactly one child component.",
+        "48": "\"prefixIdentifiers\" option is not supported in this build of compiler.",
+        "49": "ES module mode is not supported in this build of compiler.",
+        "5": "Unexpected EOF in tag.",
+        "50": "\"cacheHandlers\" option is only supported when the \"prefixIdentifiers\" option is enabled.",
+        "51": "\"scopeId\" option is only supported in module mode.",
+        "52": "@vnode-* hooks in templates are no longer supported. Use the vue: prefix instead. For example, @vnode-mounted should be changed to @vue:mounted. @vnode-* hooks support has been removed in 3.4.",
+        "53": "v-bind with same-name shorthand only allows static argument.",
+        "54": "v-html is missing expression.",
+        "55": "v-html will override element children.",
+        "56": "v-text is missing expression.",
+        "57": "v-text will override element children.",
+        "58": "v-model can only be used on <input>, <textarea> and <select> elements.",
+        "59": "v-model argument is not supported on plain elements.",
+        "6": "Unexpected EOF in CDATA section.",
+        "60": "v-model cannot be used on file inputs since they are read-only. Use a v-on:change listener instead.",
+        "61": "Unnecessary value binding used alongside v-model. It will interfere with v-model's behavior.",
+        "62": "v-show is missing expression.",
+        "63": "<Transition> expects exactly one child element or component.",
+        "64": "Tags with side effect (<script> and <style>) are ignored in client component templates.",
+        "7": "Unexpected EOF in comment.",
+        "8": "Unexpected EOF in script.",
+        "9": "Unexpected EOF in tag."
+      },
+      "module.exports": {
+        "errorMessages": {
+          "0": "Illegal comment.",
+          "1": "CDATA section is allowed only in XML context.",
+          "10": "Incorrectly closed comment.",
+          "11": "Incorrectly opened comment.",
+          "12": "Illegal tag name. Use '&lt;' to print '<'.",
+          "13": "Attribute value was expected.",
+          "14": "End tag name was expected.",
+          "15": "Whitespace was expected.",
+          "16": "Unexpected '<!--' in comment.",
+          "17": "Attribute name cannot contain U+0022 (\"), U+0027 ('), and U+003C (<).",
+          "18": "Unquoted attribute value cannot contain U+0022 (\"), U+0027 ('), U+003C (<), U+003D (=), and U+0060 (`).",
+          "19": "Attribute name cannot start with '='.",
+          "2": "Duplicate attribute.",
+          "20": "Unexpected null character.",
+          "21": "'<?' is allowed only in XML context.",
+          "22": "Illegal '/' in tags.",
+          "23": "Invalid end tag.",
+          "24": "Element is missing end tag.",
+          "25": "Interpolation end sign was not found.",
+          "26": "Legal directive name was expected.",
+          "27": "End bracket for dynamic directive argument was not found. Note that dynamic directive argument cannot contain spaces.",
+          "28": "v-if/v-else-if is missing expression.",
+          "29": "v-if/else branches must use unique keys.",
+          "3": "End tag cannot have attributes.",
+          "30": "v-else/v-else-if has no adjacent v-if or v-else-if.",
+          "31": "v-for is missing expression.",
+          "32": "v-for has invalid expression.",
+          "33": "<template v-for> key should be placed on the <template> tag.",
+          "34": "v-bind is missing expression.",
+          "35": "v-on is missing expression.",
+          "36": "Unexpected custom directive on <slot> outlet.",
+          "37": "Mixed v-slot usage on both the component and nested <template>. When there are multiple named slots, all slots should use <template> syntax to avoid scope ambiguity.",
+          "38": "Duplicate slot names found. ",
+          "39": "Extraneous children found when component already has explicitly named default slot. These children will be ignored.",
+          "4": "Illegal '/' in tags.",
+          "40": "v-slot can only be used on components or <template> tags.",
+          "41": "v-model is missing expression.",
+          "42": "v-model value must be a valid JavaScript member expression.",
+          "43": "v-model cannot be used on v-for or v-slot scope variables because they are not writable.",
+          "44": "v-model cannot be used on a prop, because local prop bindings are not writable.\nUse a v-bind binding combined with a v-on listener that emits update:x event instead.\nFor props declared with defineModel(), assign the returned ref to a variable and use v-model on that variable.",
+          "45": "v-model cannot be used on a const binding because it is not writable.",
+          "46": "Error parsing JavaScript expression: ",
+          "47": "<KeepAlive> expects exactly one child component.",
+          "48": "\"prefixIdentifiers\" option is not supported in this build of compiler.",
+          "49": "ES module mode is not supported in this build of compiler.",
+          "5": "Unexpected EOF in tag.",
+          "50": "\"cacheHandlers\" option is only supported when the \"prefixIdentifiers\" option is enabled.",
+          "51": "\"scopeId\" option is only supported in module mode.",
+          "52": "@vnode-* hooks in templates are no longer supported. Use the vue: prefix instead. For example, @vnode-mounted should be changed to @vue:mounted. @vnode-* hooks support has been removed in 3.4.",
+          "53": "v-bind with same-name shorthand only allows static argument.",
+          "54": "v-html is missing expression.",
+          "55": "v-html will override element children.",
+          "56": "v-text is missing expression.",
+          "57": "v-text will override element children.",
+          "58": "v-model can only be used on <input>, <textarea> and <select> elements.",
+          "59": "v-model argument is not supported on plain elements.",
+          "6": "Unexpected EOF in CDATA section.",
+          "60": "v-model cannot be used on file inputs since they are read-only. Use a v-on:change listener instead.",
+          "61": "Unnecessary value binding used alongside v-model. It will interfere with v-model's behavior.",
+          "62": "v-show is missing expression.",
+          "63": "<Transition> expects exactly one child element or component.",
+          "64": "Tags with side effect (<script> and <style>) are ignored in client component templates.",
+          "7": "Unexpected EOF in comment.",
+          "8": "Unexpected EOF in script.",
+          "9": "Unexpected EOF in tag."
+        },
+        "parseCache": {
+          "allowStale": false,
+          "allowStaleOnFetchAbort": false,
+          "allowStaleOnFetchRejection": false,
+          "ignoreFetchAbort": false,
+          "maxEntrySize": 0,
+          "noDeleteOnFetchRejection": false,
+          "noDeleteOnStaleGet": false,
+          "noDisposeOnSet": false,
+          "noUpdateTTL": false,
+          "ttl": 0,
+          "ttlAutopurge": false,
+          "ttlResolution": 1,
+          "updateAgeOnGet": false,
+          "updateAgeOnHas": false
+        },
+        "version": "3.5.46"
+      },
+      "parseCache": {
+        "allowStale": false,
+        "allowStaleOnFetchAbort": false,
+        "allowStaleOnFetchRejection": false,
+        "ignoreFetchAbort": false,
+        "maxEntrySize": 0,
+        "noDeleteOnFetchRejection": false,
+        "noDeleteOnStaleGet": false,
+        "noDisposeOnSet": false,
+        "noUpdateTTL": false,
+        "ttl": 0,
+        "ttlAutopurge": false,
+        "ttlResolution": 1,
+        "updateAgeOnGet": false,
+        "updateAgeOnHas": false
+      },
+      "version": "3.5.46"
+    },
     "features": {
       "propsDestructure": true
     },
     "isProduction": true,
     "script": {
       "globalTypeFiles": [
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/types/nitro-layouts.d.ts",
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/types/builder-env.d.ts",
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/content/types.d.ts",
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/types/i18n-plugin.d.ts",
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/types/h3.d.ts",
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/types/i18n-internal.d.ts",
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/module/nuxt-site-config.d.ts",
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/types/layouts.d.ts",
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/types/middleware.d.ts",
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/types/nitro-middleware.d.ts",
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/types/components.d.ts",
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/imports.d.ts",
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/types/imports.d.ts",
-        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/.nuxt/module/nuxt-scripts.d.ts"
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/types/nitro-layouts.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/types/builder-env.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/content/types.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/types/i18n-plugin.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/types/h3.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/types/i18n-internal.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/types/nuxt-scripts-nitro.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/types/nuxtseo-nitro.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/module/nuxt-site-config.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/types/layouts.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/types/middleware.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/types/nitro-middleware.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/types/components.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/imports.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/types/imports.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/types/nuxt-scripts-augments.d.ts",
+        "/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/node_modules/.cache/nuxt/.nuxt/types/nitro-internal-api.d.ts"
       ],
       "hoistStatic": {
       }
@@ -896,6 +1530,8 @@
     "template": {
       "compilerOptions": {
         "nodeTransforms": [
+          null,
+          null,
           null
         ]
       },
@@ -926,5 +1562,11 @@
       "defineComponent",
       "defineNuxtComponent"
     ]
+  },
+  "worker": {
+    "rolldownOptions": {
+      "output": {
+      }
+    }
   }
 }

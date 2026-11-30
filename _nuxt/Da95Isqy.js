@@ -1,0 +1,1 @@
+import{n as e}from"./B_0XZfqm.js";var t;function n(){return(n=e((()=>{t={control:{type:`text`},type:{summary:`The Analytics Code for tracking`,detail:`For instance: AW-1234123312...`}}})))()}export{n,t};

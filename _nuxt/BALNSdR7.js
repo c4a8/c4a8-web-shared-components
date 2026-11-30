@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{n as e}from"./B_0XZfqm.js";import{c as t,d as n}from"./Do-N122t.js";var r;function i(){return(i=e((()=>{r=()=>window?.__NUXT__?.config||window?.useNuxtApp?.().payload?.config})))()}var a,o,s,c,l,u;function d(){return(d=e((()=>{t(),i(),a=()=>r().app,o=()=>a().baseURL,s=()=>a().buildAssetsDir,c=(...e)=>n(u(),s(),...e),l=c,u=(...e)=>{let t=a(),r=t.cdnURL||t.baseURL;return e.length?n(r,...e):r},globalThis.__buildAssetsURL=l,globalThis.__publicAssetsURL=u})))()}export{l as n,d as r,o as t};
