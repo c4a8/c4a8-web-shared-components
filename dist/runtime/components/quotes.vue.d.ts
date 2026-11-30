@@ -1,38 +1,66 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        namespace quotes {
-            let type: ObjectConstructor;
-            let required: boolean;
-        }
-        namespace spacing {
-            let type_1: StringConstructor;
-            export { type_1 as type };
-            let _default: string;
-            export { _default as default };
-        }
-        namespace noFullscreen {
-            let type_2: BooleanConstructor;
-            export { type_2 as type };
-            let _default_1: boolean;
-            export { _default_1 as default };
-        }
-        namespace overlapping {
-            let type_3: BooleanConstructor;
-            export { type_3 as type };
-            let _default_2: boolean;
-            export { _default_2 as default };
-        }
-    }
-    function mounted(): void;
-    namespace computed {
-        function quotesSpacing(): any;
-        function quotesNoFullscreen(): any;
-        function quotesImagesCount(): any;
-        function quotesImage(): any;
-        function quotesSlidesToShow(): 1 | 1.05;
-        function quotesColSize(): number;
-        function slickOptions(): any;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    quotes: {
+        type: ObjectConstructor;
+        required: true;
+    };
+    spacing: {
+        type: StringConstructor;
+        default: string;
+    };
+    noFullscreen: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    overlapping: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>, {}, {}, {
+    quotesSpacing(): string;
+    quotesNoFullscreen(): boolean;
+    quotesImagesCount(): any;
+    quotesImage(): boolean;
+    quotesSlidesToShow(): 1 | 1.05;
+    quotesColSize(): number;
+    slickOptions(): {
+        rows: number;
+        centerMode: boolean;
+        centerPadding: string;
+        prevArrow: string;
+        nextArrow: string;
+        dots: boolean;
+        dotsClass: string;
+        slidesToShow: number;
+        slidesToScroll: number;
+        infinite: boolean;
+        responsive: {
+            breakpoint: number;
+            settings: {
+                slidesToShow: number;
+            };
+        }[];
+    };
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    quotes: {
+        type: ObjectConstructor;
+        required: true;
+    };
+    spacing: {
+        type: StringConstructor;
+        default: string;
+    };
+    noFullscreen: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    overlapping: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>> & Readonly<{}>, {
+    spacing: string;
+    overlapping: boolean;
+    noFullscreen: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

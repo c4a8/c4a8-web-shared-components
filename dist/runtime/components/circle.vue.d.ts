@@ -1,16 +1,23 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        let circleContent: StringConstructor;
-        let circleIcon: StringConstructor;
-        namespace color {
-            export let type: StringConstructor;
-            let _default: string;
-            export { _default as default };
-        }
-    }
-    namespace computed {
-        function circleStyle(): any;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    circleContent: StringConstructor;
+    circleIcon: StringConstructor;
+    color: {
+        type: StringConstructor;
+        default: string;
+    };
+}>, {}, {}, {
+    circleStyle(): {
+        backgroundColor: string;
+    };
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    circleContent: StringConstructor;
+    circleIcon: StringConstructor;
+    color: {
+        type: StringConstructor;
+        default: string;
+    };
+}>> & Readonly<{}>, {
+    color: string;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

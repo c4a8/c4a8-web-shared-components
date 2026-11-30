@@ -1,75 +1,84 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function hasNoAspectRatio(): true | undefined;
-        function flatSelections(): any;
-        function storedItems(): never[];
-        function normalizedItems(): any;
-        function filteredItems(): any;
-        function authors(): any;
-        function topics(): any;
-        function tags(): any;
-        function dropdownCollection(): (() => any)[];
-    }
-    function setup(): {
-        locale: string;
-    };
-    function created(): void;
-    function mounted(): void;
-    function beforeDestroy(): void;
-    namespace methods {
-        function selectTagFromHash(): void;
-        function addTagToSelection(tag: any, index: any): void;
-        function getMaxItems(items: any): any;
-        function handleResize(): void;
-        function extractPropertyCounts(property: any): any;
-        function updatePropertyCount(accumulator: any, propertyValue: any): void;
-        function handleView(view: any): void;
-        function toggleIconClasses(view: any): string[];
-        function isArrayEmpty(array: any): boolean;
-        function isArrayEmptyRecursive(array: any): boolean;
-        function handleCardTagClicked(event: any): void;
-        function getTagByName(tagName: any): void;
-        function handleDropdownChange(selection: any, index: any): void;
-        function handleDropdownOpened(openedDropdown: any): void;
-        function clearAllSelections(): void;
-        function removeSelection(e: any, selection: any): void;
-        function updateDropdownSelection(selection: any, index: any): void;
-    }
-    function data(): {
-        activeView: any;
-        views: string[];
-        filterDropdowns: never[];
-        selections: never[];
-        itemStartPoint: number;
-        hasClickedOnTag: boolean;
-    };
-    namespace props {
-        let spacing: StringConstructor;
-        let items: ArrayConstructor;
-        let maxBlogPosts: NumberConstructor;
-        let dataAuthors: ObjectConstructor;
-        namespace defaultView {
-            export let type: StringConstructor;
-            let _default: string;
-            export { _default as default };
-        }
-        namespace onlyView {
-            let type_1: StringConstructor;
-            export { type_1 as type };
-        }
-        namespace hasHighlight {
-            let type_2: BooleanConstructor;
-            export { type_2 as type };
-            let _default_1: boolean;
-            export { _default_1 as default };
-        }
-        namespace enabledDropdowns {
-            let type_3: ArrayConstructor;
-            export { type_3 as type };
-            function _default_2(): string[];
-            export { _default_2 as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    spacing: StringConstructor;
+    items: ArrayConstructor;
+    maxBlogPosts: NumberConstructor;
+    dataAuthors: ObjectConstructor;
+    defaultView: {
+        type: StringConstructor;
+        default: string;
+    };
+    onlyView: {
+        type: StringConstructor;
+    };
+    hasHighlight: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    enabledDropdowns: {
+        type: ArrayConstructor;
+        default: () => string[];
+    };
+}>, {
+    locale: string;
+}, {
+    activeView: string;
+    views: string[];
+    filterDropdowns: never[];
+    selections: never[];
+    itemStartPoint: number;
+    hasClickedOnTag: boolean;
+}, {
+    hasNoAspectRatio(): true | undefined;
+    flatSelections(): never[];
+    storedItems(): never[];
+    normalizedItems(): any[];
+    filteredItems(): any;
+    authors(): any;
+    topics(): any;
+    tags(): any;
+    dropdownCollection(): any[];
+}, {
+    selectTagFromHash(): void;
+    addTagToSelection(tag: any, index: any): void;
+    getMaxItems(items: any): any;
+    handleResize(): void;
+    extractPropertyCounts(property: any): any;
+    updatePropertyCount(accumulator: any, propertyValue: any): void;
+    handleView(view: any): void;
+    toggleIconClasses(view: any): string[];
+    isArrayEmpty(array: any): boolean;
+    isArrayEmptyRecursive(array: any): boolean;
+    handleCardTagClicked(event: any): void;
+    getTagByName(tagName: any): void;
+    handleDropdownChange(selection: any, index: any): void;
+    handleDropdownOpened(openedDropdown: any): void;
+    clearAllSelections(): void;
+    removeSelection(e: any, selection: any): void;
+    updateDropdownSelection(selection: any, index: any): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    spacing: StringConstructor;
+    items: ArrayConstructor;
+    maxBlogPosts: NumberConstructor;
+    dataAuthors: ObjectConstructor;
+    defaultView: {
+        type: StringConstructor;
+        default: string;
+    };
+    onlyView: {
+        type: StringConstructor;
+    };
+    hasHighlight: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    enabledDropdowns: {
+        type: ArrayConstructor;
+        default: () => string[];
+    };
+}>> & Readonly<{}>, {
+    hasHighlight: boolean;
+    defaultView: string;
+    enabledDropdowns: unknown[];
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;
