@@ -166,7 +166,7 @@ class PersonioPosition {
   }
 
   get order() {
-    const orderTag = this.tags.find((tag) => tag.includes('ORDER_'));
+    const orderTag = this.tags.find((tag) => tag.toUpperCase().includes('ORDER_'));
 
     if (!orderTag) return null;
 
