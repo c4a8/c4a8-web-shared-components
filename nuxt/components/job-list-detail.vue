@@ -143,7 +143,13 @@ export default {
 
       this.api.setLang(lang);
 
-      const jobId = this.api.getJobId() || this.jobId;
+      const jobId = this.api.getJobId(this.$route?.hash) || this.jobId;
+
+      if (!jobId) {
+        if (this.backUrl) window.location.replace(this.backUrl);
+
+        return;
+      }
 
       this.jobIdValue = jobId;
 

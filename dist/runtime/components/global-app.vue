@@ -13,7 +13,7 @@ import State from "../utils/state.js";
 export default {
   tagName: "global-app",
   mounted() {
-    new Anchor();
+    new Anchor(this.$route?.hash);
     document.querySelectorAll(".modal").forEach((node) => new Modal(node));
     window.addEventListener("resize", () => {
       this.triggerResizeEvent();

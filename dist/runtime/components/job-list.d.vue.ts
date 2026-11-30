@@ -28,8 +28,6 @@ declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractP
     hasExpand: boolean;
     isExpandVisible: boolean;
     entries: never[];
-    jobData: {};
-    promises: never[];
     isEmpty: boolean;
 }, {
     classList(): string[];
@@ -41,7 +39,6 @@ declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractP
     init(): void;
     handleExpand(): void;
     showJobs(): void;
-    loadJobData(): Promise<void>;
     loadJob(multiple: any): void;
     loadJobs(): void;
     handleJobs(data: any): void;

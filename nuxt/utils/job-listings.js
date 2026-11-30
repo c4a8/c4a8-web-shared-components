@@ -40,10 +40,8 @@ class JobListings {
     return entry.lang || null;
   }
 
-  getJobId() {
+  getJobId(hash = window.location.hash) {
     let jobId = '';
-
-    const hash = window.location.hash;
 
     if (hash) {
       if (hash.indexOf('-') !== -1) {
