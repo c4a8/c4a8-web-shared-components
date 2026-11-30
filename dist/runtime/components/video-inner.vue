@@ -143,18 +143,18 @@ export default {
   computed: {
     videoClass() {
       return [
-        'video',
-        this.noAnimation ? '' : 'utility-animation',
-        `${this.videoParsed.id ? 'video--has-video' : 'hover__parent'}`,
-        `${this.isVariantRow ? 'container' : 'd-flex flex-column'}`,
-        `${Tools.isTrue(this.overlapping) ? 'video--is-overlapping' : ''}`,
-        `${this.spacing ? this.spacing : 'space-bottom-1 space-bottom-lg-0'}`,
-        `${!this.isReversed() ? 'h-100' : ''}`,
-        `${this.variant ? 'video--' + this.variant : ''}`,
-        `${Tools.isTrue(this.left) ? 'video--left' : ''}`,
-        `${Tools.isTrue(this.light) ? 'video--light' : ''}`,
-        `${Tools.isTrue(this.titleBold) ? 'video--title-bold' : ''}`,
-        `${this.hasCustomLevel ? 'video--custom-level' : ''}`,
+        "video",
+        this.noAnimation ? "" : "utility-animation",
+        `${this.videoParsed.id ? "video--has-video" : "hover__parent"}`,
+        `${this.isVariantRow ? "container" : "d-flex flex-column"}`,
+        `${Tools.isTrue(this.overlapping) ? "video--is-overlapping" : ""}`,
+        `${this.spacing ? this.spacing : "space-bottom-1 space-bottom-lg-0"}`,
+        `${!this.isReversed() ? "h-100" : ""}`,
+        `${this.variant ? "video--" + this.variant : ""}`,
+        `${Tools.isTrue(this.left) ? "video--left" : ""}`,
+        `${Tools.isTrue(this.light) ? "video--light" : ""}`,
+        `${Tools.isTrue(this.titleBold) ? "video--title-bold" : ""}`,
+        `${this.hasCustomLevel ? "video--custom-level" : ""}`,
         this.elementClasses.root,
         "vue-component"
       ];
@@ -313,7 +313,7 @@ export default {
     },
     titleBold: {
       type: [String, Boolean],
-      default: false,
+      default: false
     },
     level: {
       default: "h4"
