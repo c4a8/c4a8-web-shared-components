@@ -151,7 +151,7 @@ export default {
       }
     },
     showBackButton() {
-      if (document.referrer.indexOf(document.location.host) !== -1) {
+      if (document.referrer.indexOf(document.location.host) !== -1 || this.backUrl) {
         this.hasBack = true;
       }
     },
