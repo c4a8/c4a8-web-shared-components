@@ -1,5 +1,9 @@
 # Releases
 
+# Release 0.6.2
+
+- Fixes the layout of job detail pages on a direct load: with a `backUrl` the back button shows without a same-host referrer, and the page now also gets the room for it instead of putting the headline right under the navigation and the button behind it
+
 # Release 0.6.1
 
 - Fixes the job detail page on Nuxt 4.7: a prerendered page hydrates without its hash, so every job opened the first position of the Personio feed and requested `undefined.json`; the page now reads the job id from the route and redirects to its `backUrl` when there is none
