@@ -244,6 +244,66 @@ export const Overview = {
   }),
 };
 
+// The corp surface color concept (Figma: Corp Library, "Overview glueckkanja
+// Corp Buttons on different Surfaces" and "… Corp Stage on different
+// Surfaces") — buttons, links and text resolve their colors from the
+// surface-<name> class on the section, no onSurface prop needed.
+const surfaceNames = ['light-blue', 'dark-blue', 'yellow', 'green', 'orange', 'red', 'purple', 'petrol'];
+
+const surfaceVariants = [
+  { ...ctaBase, text: 'Primary', skin: 'primary', button: true },
+  { ...ctaBase, text: 'Primary external', skin: 'primary', button: true, external: true },
+  { ...ctaBase, text: 'Secondary', skin: 'secondary', button: true },
+  { ...ctaBase, text: 'Secondary external', skin: 'secondary', button: true, external: true },
+];
+
+const surfaceLinkVariants = [
+  { ...ctaBase, text: 'Link', link: true },
+  { ...ctaBase, text: 'External Link', link: true, external: true },
+];
+
+export const SurfaceOverview = {
+  parameters: {
+    controls: { disable: true },
+  },
+  render: () => ({
+    components: { CtaComponent },
+    setup() {
+      return { surfaceNames, surfaceVariants, surfaceLinkVariants };
+    },
+    template: `
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <section
+          v-for="name in surfaceNames"
+          :key="name"
+          :class="'surface-' + name"
+          style="padding: 2rem;"
+        >
+          <div style="font-size: 0.75rem; margin-bottom: 0.5rem; color: #fff; text-shadow: 0 0 3px rgba(0, 0, 0, 0.6);">surface-{{ name }}</div>
+          <div style="margin-bottom: 0.75rem;">
+            <span class="highlight-underline">Lorem ipsum dolor sit amet consetetur</span>
+          </div>
+          <h3 style="color: var(--color-headlines); margin-bottom: 0.75rem;">Lorem ipsum dolor</h3>
+          <p style="margin-bottom: 1.25rem;">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna.</p>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;">
+            <cta-component
+              v-for="(variant, index) in surfaceVariants"
+              :key="index"
+              v-bind="variant"
+            />
+            <cta-component
+              v-for="(variant, index) in surfaceLinkVariants"
+              :key="'link-' + index"
+              v-bind="variant"
+            />
+            <a href="javascript:void(0)" class="link">Anker Link</a>
+          </div>
+        </section>
+      </div>
+    `,
+  }),
+};
+
 export const PrimaryButtonCutoff = {
   args: {
     text: 'Primary Button Cutoff',

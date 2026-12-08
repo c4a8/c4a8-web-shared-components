@@ -337,6 +337,32 @@
       }
     }
   },
+  "--color-highlight-1": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8196078538894653,
+        0.6941176652908325,
+        0.9450980424880981
+      ],
+      "alpha": 1,
+      "hex": "#D1B1F1"
+    },
+    "$extensions": {
+      "com.figma.variableId": "VariableID:4345:6907",
+      "com.figma.hiddenFromPublishing": true,
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.aliasData": {
+        "targetVariableId": "VariableID:22743d369c69dfe77a00d483375f79a3b74a0df2/-1:-1",
+        "targetVariableName": "products/tp-light-purple",
+        "targetVariableSetId": "VariableCollectionId:9c9a156ff1d34f478788346a6e832e7238514668/-1:-1",
+        "targetVariableSetName": "Base"
+      }
+    }
+  },
   "--color-highlight-second": {
     "$type": "color",
     "$value": {
@@ -721,7 +747,7 @@
       ],
       "com.figma.aliasData": {
         "targetVariableId": "VariableID:a6870839be95e2d820924758c5c73528ce9c94f3/-1:-1",
-        "targetVariableName": "corp/gk-violet",
+        "targetVariableName": "corp/gk-purple",
         "targetVariableSetId": "VariableCollectionId:9c9a156ff1d34f478788346a6e832e7238514668/-1:-1",
         "targetVariableSetName": "Base"
       }
@@ -931,6 +957,25 @@
         "ALL_SCOPES"
       ],
       "com.figma.type": "boolean"
+    }
+  },
+  "Color": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        1,
+        1
+      ],
+      "alpha": 1,
+      "hex": "#FFFFFF"
+    },
+    "$extensions": {
+      "com.figma.variableId": "VariableID:3300:1368",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ]
     }
   },
   "$extensions": {

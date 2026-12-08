@@ -278,7 +278,7 @@ export default {
   position: absolute;
   right: -0.5rem;
   top: 0;
-  background-color: var(--color-gk-violet);
+  background-color: var(--color-gk-purple);
   z-index: 2;
 }
 

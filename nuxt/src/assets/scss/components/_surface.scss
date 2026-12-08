@@ -1,0 +1,171 @@
+// Surface color concept (corp) — Figma: Corp Library "Overview glueckkanja Corp
+// Buttons on different Surfaces" and "… Corp Stage on different Surfaces"
+// (node 2470-2).
+//
+// A section declares its background color once via `surface-<name>`. Everything
+// inside inherits the remapped semantic tokens, so buttons, links, headlines,
+// copy and text highlights resolve their colors per surface without passing
+// `on-surface` down to each call site. For exceptions a single button can be
+// forced onto a surface with `on-<name>` directly on the cta element —
+// custom properties set on the element itself always win over inherited ones.
+//
+// gk-blue (--color-gk-mid-blue) is deliberately not available as a surface.
+//
+// Note: nesting different surfaces inside each other resolves by source order
+// of this file, not by DOM proximity — avoid nested surfaces.
+
+// background: the surface color itself
+// primary/primary-accent: filled button rest/hover fill
+// copy-on-primary(-accent): filled button text rest/hover
+// secondary(-accent): outline button border and text rest/hover,
+//   also plain links rest/hover
+// headlines/copy: text colors on the surface
+// highlight: the highlight-underline/-animated marker bar behind text
+$cta-surfaces: (
+  'light-blue': (
+    background: var(--color-gk-light-blue),
+    primary: var(--color-gk-white),
+    primary-accent: var(--color-white-50),
+    copy-on-primary: var(--color-gk-light-blue),
+    copy-on-primary-accent: var(--color-gk-mid-blue),
+    secondary: var(--color-gk-white),
+    secondary-accent: var(--color-white-80),
+    headlines: var(--color-gk-dark-blue),
+    copy: var(--color-gk-dark-blue),
+    highlight: var(--color-gk-yellow),
+  ),
+  'dark-blue': (
+    background: var(--color-gk-dark-blue),
+    primary: var(--color-gk-light-blue),
+    primary-accent: var(--color-gk-mid-blue),
+    copy-on-primary: var(--color-gk-white),
+    copy-on-primary-accent: var(--color-gk-white),
+    secondary: var(--color-gk-light-blue),
+    secondary-accent: var(--color-gk-mid-blue),
+    headlines: var(--color-gk-white),
+    copy: var(--color-gk-white),
+    highlight: var(--color-gk-mid-blue),
+  ),
+  'yellow': (
+    background: var(--color-gk-yellow),
+    primary: var(--color-gk-mid-blue),
+    primary-accent: var(--color-konnekt-dark-blue),
+    copy-on-primary: var(--color-gk-white),
+    copy-on-primary-accent: var(--color-gk-white),
+    secondary: var(--color-gk-mid-blue),
+    secondary-accent: var(--color-konnekt-dark-blue),
+    headlines: var(--color-gk-dark-blue),
+    copy: var(--color-gk-dark-blue),
+    highlight: var(--color-gk-orange),
+  ),
+  'green': (
+    background: var(--color-gk-green),
+    primary: var(--color-gk-mid-blue),
+    primary-accent: var(--color-konnekt-dark-blue),
+    copy-on-primary: var(--color-gk-white),
+    copy-on-primary-accent: var(--color-gk-white),
+    secondary: var(--color-gk-mid-blue),
+    secondary-accent: var(--color-konnekt-dark-blue),
+    headlines: var(--color-gk-dark-blue),
+    copy: var(--color-gk-dark-blue),
+    highlight: var(--color-gk-yellow),
+  ),
+  'orange': (
+    background: var(--color-gk-orange),
+    primary: var(--color-gk-white),
+    primary-accent: var(--color-white-80),
+    copy-on-primary: var(--color-rj-dark-orange),
+    copy-on-primary-accent: var(--color-rj-dark-orange),
+    secondary: var(--color-gk-white),
+    secondary-accent: var(--color-gk-white),
+    headlines: var(--color-gk-dark-blue),
+    copy: var(--color-gk-dark-blue),
+    highlight: var(--color-gk-yellow),
+  ),
+  'red': (
+    background: var(--color-gk-red),
+    primary: var(--color-gk-white),
+    primary-accent: var(--color-white-80),
+    copy-on-primary: var(--color-gk-red),
+    copy-on-primary-accent: var(--color-gk-red),
+    secondary: var(--color-gk-white),
+    secondary-accent: var(--color-gk-white),
+    headlines: var(--color-gk-dark-blue),
+    copy: var(--color-gk-dark-blue),
+    highlight: var(--color-gk-orange),
+  ),
+  'purple': (
+    background: var(--color-gk-purple),
+    primary: var(--color-gk-white),
+    primary-accent: var(--color-white-80),
+    copy-on-primary: var(--color-gk-purple),
+    copy-on-primary-accent: var(--color-gk-purple),
+    secondary: var(--color-gk-white),
+    secondary-accent: var(--color-gk-white),
+    headlines: var(--color-gk-white),
+    copy: var(--color-gk-white),
+    highlight: var(--color-gk-orange),
+  ),
+  'petrol': (
+    background: var(--color-gk-petrol),
+    primary: var(--color-gk-white),
+    primary-accent: var(--color-white-80),
+    copy-on-primary: var(--color-gk-petrol),
+    copy-on-primary-accent: var(--color-gk-petrol),
+    secondary: var(--color-gk-white),
+    secondary-accent: var(--color-gk-white),
+    headlines: var(--color-gk-white),
+    copy: var(--color-gk-white),
+    highlight: var(--color-gk-orange),
+  ),
+);
+
+@mixin surface-cta-colors($surface) {
+  --color-primary: #{map-get($surface, primary)};
+  --color-primary-accent: #{map-get($surface, primary-accent)};
+  --color-copy-on-primary: #{map-get($surface, copy-on-primary)};
+  --color-copy-on-primary-accent: #{map-get($surface, copy-on-primary-accent)};
+  --color-secondary: #{map-get($surface, secondary)};
+  --color-secondary-accent: #{map-get($surface, secondary-accent)};
+  --color-copy-on-secondary: #{map-get($surface, secondary)};
+  --color-copy-on-secondary-accent: #{map-get($surface, secondary-accent)};
+  --color-svg-icon: #{map-get($surface, primary)};
+  --color-svg-icon--hover: #{map-get($surface, primary-accent)};
+
+  // keep legacy on-surface ctas inside a surface on the same concept colors
+  --color-primary-on-surface: #{map-get($surface, primary)};
+  --color-primary-accent-on-surface: #{map-get($surface, primary-accent)};
+  --color-copy-on-primary-on-surface: #{map-get($surface, copy-on-primary)};
+  --color-copy-on-primary-accent-on-surface: #{map-get($surface, copy-on-primary-accent)};
+  --color-secondary-on-surface: #{map-get($surface, secondary)};
+  --color-secondary-accent-on-surface: #{map-get($surface, secondary-accent)};
+  --color-copy-on-secondary-on-surface: #{map-get($surface, secondary)};
+  --color-copy-on-secondary-accent-on-surface: #{map-get($surface, secondary-accent)};
+}
+
+// Stage tokens (headlines, copy, plain links, highlight bar) — only set by the
+// surface container, not by the per-button on-<name> classes.
+@mixin surface-stage-colors($surface) {
+  --color-headlines: #{map-get($surface, headlines)};
+  --color-copy: #{map-get($surface, copy)};
+  --color-link: #{map-get($surface, secondary)};
+  --color-link-hover: #{map-get($surface, secondary-accent)};
+  --color-highlight-second: #{map-get($surface, highlight)};
+  --color-highlight-underline: #{map-get($surface, highlight)};
+  --color-highlight-animated: #{map-get($surface, highlight)};
+
+  color: var(--color-copy);
+}
+
+@each $name, $surface in $cta-surfaces {
+  .surface-#{$name} {
+    @include surface-cta-colors($surface);
+    @include surface-stage-colors($surface);
+
+    background-color: #{map-get($surface, background)};
+  }
+
+  .shared-components .cta.on-#{$name} {
+    @include surface-cta-colors($surface);
+  }
+}

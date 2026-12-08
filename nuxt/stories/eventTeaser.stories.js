@@ -207,7 +207,7 @@ export const EventTeaserCustomShapes = {
         height: 26,
       },
       {
-        color: 'var(--color-gk-violet)',
+        color: 'var(--color-gk-purple)',
         height: 10,
         width: 45,
       },

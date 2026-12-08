@@ -232,7 +232,7 @@ export default {
   --color-contact-box-background: var(--color-gk-yellow);
   --color-detail-highlight: var(--color-copy-highlight);
   --color-contact-background: var(--color-primary);
-  --color-contact-quote-background: var(--color-gk-violet);
+  --color-contact-quote-background: var(--color-gk-purple);
   --contact-spacing-collapsed: #{spacing(3)};
   --contact-copy-color: var(--color-copy);
   --contact-box-copy-color: var(--contact-copy-color);

@@ -21,6 +21,17 @@
       "com.figma.type": "string"
     }
   },
+  "String": {
+    "$type": "string",
+    "$value": "Button",
+    "$extensions": {
+      "com.figma.variableId": "VariableID:4112:2645",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.type": "string"
+    }
+  },
   "corp": {
     "gk-light-blue": {
       "$type": "color",
@@ -136,7 +147,7 @@
         ]
       }
     },
-    "gk-violet": {
+    "gk-purple": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
@@ -264,6 +275,45 @@
       },
       "$extensions": {
         "com.figma.variableId": "VariableID:2888:1328",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "gk-mdt": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.11372549086809158,
+          0.0941176488995552,
+          0.32549020648002625
+        ],
+        "alpha": 1,
+        "hex": "#1D1853"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:4610:2538",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "gk-fallback-blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1411764770746231,
+          0.6313725709915161,
+          0.9803921580314636
+        ],
+        "alpha": 1,
+        "hex": "#24A1FA"
+      },
+      "$description": "An exception color for BGs and elements in blue-on-blue scenarios.",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3690:1658",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ]
@@ -444,6 +494,25 @@
     }
   },
   "products": {
+    "products-logo-grey": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.24705882370471954,
+          0.24705882370471954,
+          0.24705882370471954
+        ],
+        "alpha": 1,
+        "hex": "#3F3F3F"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3696:387",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
     "products-dark-blue": {
       "$type": "color",
       "$value": {
@@ -515,6 +584,234 @@
       },
       "$extensions": {
         "com.figma.variableId": "VariableID:2888:1342",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "am-green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.20000000298023224,
+          0.6941176652908325,
+          0.3803921639919281
+        ],
+        "alpha": 1,
+        "hex": "#33B161"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3825:200",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "am-dark-green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0313725508749485,
+          0.49803921580314636,
+          0.20392157137393951
+        ],
+        "alpha": 1,
+        "hex": "#087F34"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3843:3277",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "am-light-blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7843137383460999,
+          0.9098039269447327,
+          0.9882352948188782
+        ],
+        "alpha": 1,
+        "hex": "#C8E8FC"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3875:1637",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "am-blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5882353186607361,
+          0.7921568751335144,
+          0.9019607901573181
+        ],
+        "alpha": 1,
+        "hex": "#96CAE6"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3875:1638",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "consentinel-coral": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8666666746139526,
+          0.4156862795352936,
+          0.29411765933036804
+        ],
+        "alpha": 1,
+        "hex": "#DD6A4B"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:4397:3062",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "consentinel-dark-coral": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6039215922355652,
+          0.1764705926179886,
+          0.062745101749897
+        ],
+        "alpha": 1,
+        "hex": "#9A2D10"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:4397:3063",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "consentinel-green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.800000011920929,
+          0.9019607901573181,
+          0.7450980544090271
+        ],
+        "alpha": 1,
+        "hex": "#CCE6BE"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:4397:3064",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "consentinel-dark-green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6666666865348816,
+          0.8235294222831726,
+          0.5882353186607361
+        ],
+        "alpha": 1,
+        "hex": "#AAD296"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:4397:3065",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "hm-purple": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6784313917160034,
+          0.27843138575553894,
+          0.7568627595901489
+        ],
+        "alpha": 1,
+        "hex": "#AD47C1"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3825:201",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "hm-dark-purple": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.45490196347236633,
+          0.03921568766236305,
+          0.545098066329956
+        ],
+        "alpha": 1,
+        "hex": "#740A8B"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:3846:2212",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "hm-aqua": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7647058963775635,
+          0.9019607901573181,
+          0.9215686321258545
+        ],
+        "alpha": 1,
+        "hex": "#C3E6EB"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:4807:2735",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "hm-dark-aqua": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5490196347236633,
+          0.7647058963775635,
+          0.7843137383460999
+        ],
+        "alpha": 1,
+        "hex": "#8CC3C8"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:4807:2736",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ]
@@ -615,7 +912,7 @@
         ]
       }
     },
-    "radius-light-orange": {
+    "radius-orange": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
@@ -667,6 +964,63 @@
       },
       "$extensions": {
         "com.figma.variableId": "VariableID:2888:1362",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "rj-light-yellow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843137264251709,
+          0.9529411792755127,
+          0.5490196347236633
+        ],
+        "alpha": 1,
+        "hex": "#FBF38C"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2891:1368",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "rj-yellow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8823529481887817,
+          0.8313725590705872,
+          0.16078431904315948
+        ],
+        "alpha": 1,
+        "hex": "#E1D429"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2891:1369",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "rj-dark-orange": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7764706015586853,
+          0.4156862795352936,
+          0.13725490868091583
+        ],
+        "alpha": 1,
+        "hex": "#C66A23"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2891:1370",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ]
@@ -843,6 +1197,82 @@
         ]
       }
     },
+    "se-blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.18039216101169586,
+          0.5882353186607361,
+          0.886274516582489
+        ],
+        "alpha": 1,
+        "hex": "#2E96E2"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2894:1474",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "se-dark-blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.13333334028720856,
+          0.4313725531101227,
+          0.6509804129600525
+        ],
+        "alpha": 1,
+        "hex": "#226EA6"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2894:1476",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "se-light-yellow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9686274528503418,
+          0.9058823585510254,
+          0.6274510025978088
+        ],
+        "alpha": 1,
+        "hex": "#F7E7A0"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2894:1473",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "se-yellow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8705882430076599,
+          0.7490196228027344,
+          0.21568627655506134
+        ],
+        "alpha": 1,
+        "hex": "#DEBF37"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2894:1475",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
     "tp-purple": {
       "$type": "color",
       "$value": {
@@ -920,63 +1350,6 @@
         ]
       }
     },
-    "rj-light-yellow": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.9843137264251709,
-          0.9529411792755127,
-          0.5490196347236633
-        ],
-        "alpha": 1,
-        "hex": "#FBF38C"
-      },
-      "$extensions": {
-        "com.figma.variableId": "VariableID:2891:1368",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ]
-      }
-    },
-    "rj-yellow": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.8823529481887817,
-          0.8313725590705872,
-          0.16078431904315948
-        ],
-        "alpha": 1,
-        "hex": "#E1D429"
-      },
-      "$extensions": {
-        "com.figma.variableId": "VariableID:2891:1369",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ]
-      }
-    },
-    "rj-dark-orange": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.7764706015586853,
-          0.4156862795352936,
-          0.13725490868091583
-        ],
-        "alpha": 1,
-        "hex": "#C66A23"
-      },
-      "$extensions": {
-        "com.figma.variableId": "VariableID:2891:1370",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ]
-      }
-    },
     "uc-light-yellow": {
       "$type": "color",
       "$value": {
@@ -1029,82 +1402,6 @@
       },
       "$extensions": {
         "com.figma.variableId": "VariableID:2894:1472",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ]
-      }
-    },
-    "se-blue": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.18039216101169586,
-          0.5882353186607361,
-          0.886274516582489
-        ],
-        "alpha": 1,
-        "hex": "#2E96E2"
-      },
-      "$extensions": {
-        "com.figma.variableId": "VariableID:2894:1474",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ]
-      }
-    },
-    "se-dark-blue": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.13333334028720856,
-          0.4313725531101227,
-          0.6509804129600525
-        ],
-        "alpha": 1,
-        "hex": "#226EA6"
-      },
-      "$extensions": {
-        "com.figma.variableId": "VariableID:2894:1476",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ]
-      }
-    },
-    "se-light-yellow": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.9686274528503418,
-          0.9058823585510254,
-          0.6274510025978088
-        ],
-        "alpha": 1,
-        "hex": "#F7E7A0"
-      },
-      "$extensions": {
-        "com.figma.variableId": "VariableID:2894:1473",
-        "com.figma.scopes": [
-          "ALL_SCOPES"
-        ]
-      }
-    },
-    "se-yellow": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [
-          0.8705882430076599,
-          0.7490196228027344,
-          0.21568627655506134
-        ],
-        "alpha": 1,
-        "hex": "#DEBF37"
-      },
-      "$extensions": {
-        "com.figma.variableId": "VariableID:2894:1475",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ]

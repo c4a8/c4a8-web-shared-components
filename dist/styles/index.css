@@ -17334,7 +17334,7 @@ input[type=submit].btn-block {
   --color-gk-yellow: #fcd116;
   --color-gk-orange: #f8842c;
   --color-gk-red: #e44418;
-  --color-gk-violet: #543b9c;
+  --color-gk-purple: #543b9c;
   --color-gk-green: #acd653;
   --color-gk-petrol: #008187;
   --color-gk-lightest-blue: #cce3f4;
@@ -17359,7 +17359,7 @@ input[type=submit].btn-block {
   --color-konnekt-dark-blue: #00508b;
   --color-konnekt-dark-green: #60ada2;
   --color-radius-emerald: #1d7537;
-  --color-radius-light-orange: #fcb975;
+  --color-radius-orange: #fcb975;
   --color-radius-dark-green: #78963a;
   --color-radius-dark-emerald: #114621;
   --color-rm-light-apricot: #ffc8ad;
@@ -17396,7 +17396,10 @@ input[type=submit].btn-block {
   --color-white-50: rgba(255, 255, 255, 0.5);
   --color-white-80: rgba(255, 255, 255, 0.8);
   --color-blue-lighter: #77c6ff;
-  --color-blue-jeans: #24a1fa;
+  --color-gk-fallback-blue: #24a1fa;
+  --color-gk-violet: var(--color-gk-purple);
+  --color-blue-jeans: var(--color-gk-fallback-blue);
+  --color-radius-light-orange: var(--color-radius-orange);
   --color-celery: #9fc54f;
   --color-ziggurat: #bfdfe1;
   --color-frost: #edf5db;
@@ -17474,7 +17477,7 @@ input[type=submit].btn-block {
   --color-text-image-background: var(--color-career-background);
   --color-pricing-product-border: var(--color-gk-dark-blue-shade-40);
   --color-fab-background: var(--color-gk-yellow);
-  --color-testimonials: var(--color-blue-jeans);
+  --color-testimonials: var(--color-gk-fallback-blue);
   --color-event-teaser-timing: var(--color-gk-dark-blue-shade-40);
   --color-event-teaser-timing-highlight: var(--color-gk-orange);
   --color-event-teaser-background: var(--color-black-2);
@@ -34252,6 +34255,414 @@ shape {
   top: 100%;
   bottom: 0;
   left: 0;
+}
+
+.surface-light-blue {
+  --color-primary: var(--color-gk-white);
+  --color-primary-accent: var(--color-white-50);
+  --color-copy-on-primary: var(--color-gk-light-blue);
+  --color-copy-on-primary-accent: var(--color-gk-mid-blue);
+  --color-secondary: var(--color-gk-white);
+  --color-secondary-accent: var(--color-white-80);
+  --color-copy-on-secondary: var(--color-gk-white);
+  --color-copy-on-secondary-accent: var(--color-white-80);
+  --color-svg-icon: var(--color-gk-white);
+  --color-svg-icon--hover: var(--color-white-50);
+  --color-primary-on-surface: var(--color-gk-white);
+  --color-primary-accent-on-surface: var(--color-white-50);
+  --color-copy-on-primary-on-surface: var(--color-gk-light-blue);
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-mid-blue);
+  --color-secondary-on-surface: var(--color-gk-white);
+  --color-secondary-accent-on-surface: var(--color-white-80);
+  --color-copy-on-secondary-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-accent-on-surface: var(--color-white-80);
+  --color-headlines: var(--color-gk-dark-blue);
+  --color-copy: var(--color-gk-dark-blue);
+  --color-link: var(--color-gk-white);
+  --color-link-hover: var(--color-white-80);
+  --color-highlight-second: var(--color-gk-yellow);
+  --color-highlight-underline: var(--color-gk-yellow);
+  --color-highlight-animated: var(--color-gk-yellow);
+  color: var(--color-copy);
+  background-color: var(--color-gk-light-blue);
+}
+
+.shared-components .cta.on-light-blue {
+  --color-primary: var(--color-gk-white);
+  --color-primary-accent: var(--color-white-50);
+  --color-copy-on-primary: var(--color-gk-light-blue);
+  --color-copy-on-primary-accent: var(--color-gk-mid-blue);
+  --color-secondary: var(--color-gk-white);
+  --color-secondary-accent: var(--color-white-80);
+  --color-copy-on-secondary: var(--color-gk-white);
+  --color-copy-on-secondary-accent: var(--color-white-80);
+  --color-svg-icon: var(--color-gk-white);
+  --color-svg-icon--hover: var(--color-white-50);
+  --color-primary-on-surface: var(--color-gk-white);
+  --color-primary-accent-on-surface: var(--color-white-50);
+  --color-copy-on-primary-on-surface: var(--color-gk-light-blue);
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-mid-blue);
+  --color-secondary-on-surface: var(--color-gk-white);
+  --color-secondary-accent-on-surface: var(--color-white-80);
+  --color-copy-on-secondary-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-accent-on-surface: var(--color-white-80);
+}
+
+.surface-dark-blue {
+  --color-primary: var(--color-gk-light-blue);
+  --color-primary-accent: var(--color-gk-mid-blue);
+  --color-copy-on-primary: var(--color-gk-white);
+  --color-copy-on-primary-accent: var(--color-gk-white);
+  --color-secondary: var(--color-gk-light-blue);
+  --color-secondary-accent: var(--color-gk-mid-blue);
+  --color-copy-on-secondary: var(--color-gk-light-blue);
+  --color-copy-on-secondary-accent: var(--color-gk-mid-blue);
+  --color-svg-icon: var(--color-gk-light-blue);
+  --color-svg-icon--hover: var(--color-gk-mid-blue);
+  --color-primary-on-surface: var(--color-gk-light-blue);
+  --color-primary-accent-on-surface: var(--color-gk-mid-blue);
+  --color-copy-on-primary-on-surface: var(--color-gk-white);
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-white);
+  --color-secondary-on-surface: var(--color-gk-light-blue);
+  --color-secondary-accent-on-surface: var(--color-gk-mid-blue);
+  --color-copy-on-secondary-on-surface: var(--color-gk-light-blue);
+  --color-copy-on-secondary-accent-on-surface: var(--color-gk-mid-blue);
+  --color-headlines: var(--color-gk-white);
+  --color-copy: var(--color-gk-white);
+  --color-link: var(--color-gk-light-blue);
+  --color-link-hover: var(--color-gk-mid-blue);
+  --color-highlight-second: var(--color-gk-mid-blue);
+  --color-highlight-underline: var(--color-gk-mid-blue);
+  --color-highlight-animated: var(--color-gk-mid-blue);
+  color: var(--color-copy);
+  background-color: var(--color-gk-dark-blue);
+}
+
+.shared-components .cta.on-dark-blue {
+  --color-primary: var(--color-gk-light-blue);
+  --color-primary-accent: var(--color-gk-mid-blue);
+  --color-copy-on-primary: var(--color-gk-white);
+  --color-copy-on-primary-accent: var(--color-gk-white);
+  --color-secondary: var(--color-gk-light-blue);
+  --color-secondary-accent: var(--color-gk-mid-blue);
+  --color-copy-on-secondary: var(--color-gk-light-blue);
+  --color-copy-on-secondary-accent: var(--color-gk-mid-blue);
+  --color-svg-icon: var(--color-gk-light-blue);
+  --color-svg-icon--hover: var(--color-gk-mid-blue);
+  --color-primary-on-surface: var(--color-gk-light-blue);
+  --color-primary-accent-on-surface: var(--color-gk-mid-blue);
+  --color-copy-on-primary-on-surface: var(--color-gk-white);
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-white);
+  --color-secondary-on-surface: var(--color-gk-light-blue);
+  --color-secondary-accent-on-surface: var(--color-gk-mid-blue);
+  --color-copy-on-secondary-on-surface: var(--color-gk-light-blue);
+  --color-copy-on-secondary-accent-on-surface: var(--color-gk-mid-blue);
+}
+
+.surface-yellow {
+  --color-primary: var(--color-gk-mid-blue);
+  --color-primary-accent: var(--color-konnekt-dark-blue);
+  --color-copy-on-primary: var(--color-gk-white);
+  --color-copy-on-primary-accent: var(--color-gk-white);
+  --color-secondary: var(--color-gk-mid-blue);
+  --color-secondary-accent: var(--color-konnekt-dark-blue);
+  --color-copy-on-secondary: var(--color-gk-mid-blue);
+  --color-copy-on-secondary-accent: var(--color-konnekt-dark-blue);
+  --color-svg-icon: var(--color-gk-mid-blue);
+  --color-svg-icon--hover: var(--color-konnekt-dark-blue);
+  --color-primary-on-surface: var(--color-gk-mid-blue);
+  --color-primary-accent-on-surface: var(--color-konnekt-dark-blue);
+  --color-copy-on-primary-on-surface: var(--color-gk-white);
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-white);
+  --color-secondary-on-surface: var(--color-gk-mid-blue);
+  --color-secondary-accent-on-surface: var(--color-konnekt-dark-blue);
+  --color-copy-on-secondary-on-surface: var(--color-gk-mid-blue);
+  --color-copy-on-secondary-accent-on-surface: var(--color-konnekt-dark-blue);
+  --color-headlines: var(--color-gk-dark-blue);
+  --color-copy: var(--color-gk-dark-blue);
+  --color-link: var(--color-gk-mid-blue);
+  --color-link-hover: var(--color-konnekt-dark-blue);
+  --color-highlight-second: var(--color-gk-orange);
+  --color-highlight-underline: var(--color-gk-orange);
+  --color-highlight-animated: var(--color-gk-orange);
+  color: var(--color-copy);
+  background-color: var(--color-gk-yellow);
+}
+
+.shared-components .cta.on-yellow {
+  --color-primary: var(--color-gk-mid-blue);
+  --color-primary-accent: var(--color-konnekt-dark-blue);
+  --color-copy-on-primary: var(--color-gk-white);
+  --color-copy-on-primary-accent: var(--color-gk-white);
+  --color-secondary: var(--color-gk-mid-blue);
+  --color-secondary-accent: var(--color-konnekt-dark-blue);
+  --color-copy-on-secondary: var(--color-gk-mid-blue);
+  --color-copy-on-secondary-accent: var(--color-konnekt-dark-blue);
+  --color-svg-icon: var(--color-gk-mid-blue);
+  --color-svg-icon--hover: var(--color-konnekt-dark-blue);
+  --color-primary-on-surface: var(--color-gk-mid-blue);
+  --color-primary-accent-on-surface: var(--color-konnekt-dark-blue);
+  --color-copy-on-primary-on-surface: var(--color-gk-white);
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-white);
+  --color-secondary-on-surface: var(--color-gk-mid-blue);
+  --color-secondary-accent-on-surface: var(--color-konnekt-dark-blue);
+  --color-copy-on-secondary-on-surface: var(--color-gk-mid-blue);
+  --color-copy-on-secondary-accent-on-surface: var(--color-konnekt-dark-blue);
+}
+
+.surface-green {
+  --color-primary: var(--color-gk-mid-blue);
+  --color-primary-accent: var(--color-konnekt-dark-blue);
+  --color-copy-on-primary: var(--color-gk-white);
+  --color-copy-on-primary-accent: var(--color-gk-white);
+  --color-secondary: var(--color-gk-mid-blue);
+  --color-secondary-accent: var(--color-konnekt-dark-blue);
+  --color-copy-on-secondary: var(--color-gk-mid-blue);
+  --color-copy-on-secondary-accent: var(--color-konnekt-dark-blue);
+  --color-svg-icon: var(--color-gk-mid-blue);
+  --color-svg-icon--hover: var(--color-konnekt-dark-blue);
+  --color-primary-on-surface: var(--color-gk-mid-blue);
+  --color-primary-accent-on-surface: var(--color-konnekt-dark-blue);
+  --color-copy-on-primary-on-surface: var(--color-gk-white);
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-white);
+  --color-secondary-on-surface: var(--color-gk-mid-blue);
+  --color-secondary-accent-on-surface: var(--color-konnekt-dark-blue);
+  --color-copy-on-secondary-on-surface: var(--color-gk-mid-blue);
+  --color-copy-on-secondary-accent-on-surface: var(--color-konnekt-dark-blue);
+  --color-headlines: var(--color-gk-dark-blue);
+  --color-copy: var(--color-gk-dark-blue);
+  --color-link: var(--color-gk-mid-blue);
+  --color-link-hover: var(--color-konnekt-dark-blue);
+  --color-highlight-second: var(--color-gk-yellow);
+  --color-highlight-underline: var(--color-gk-yellow);
+  --color-highlight-animated: var(--color-gk-yellow);
+  color: var(--color-copy);
+  background-color: var(--color-gk-green);
+}
+
+.shared-components .cta.on-green {
+  --color-primary: var(--color-gk-mid-blue);
+  --color-primary-accent: var(--color-konnekt-dark-blue);
+  --color-copy-on-primary: var(--color-gk-white);
+  --color-copy-on-primary-accent: var(--color-gk-white);
+  --color-secondary: var(--color-gk-mid-blue);
+  --color-secondary-accent: var(--color-konnekt-dark-blue);
+  --color-copy-on-secondary: var(--color-gk-mid-blue);
+  --color-copy-on-secondary-accent: var(--color-konnekt-dark-blue);
+  --color-svg-icon: var(--color-gk-mid-blue);
+  --color-svg-icon--hover: var(--color-konnekt-dark-blue);
+  --color-primary-on-surface: var(--color-gk-mid-blue);
+  --color-primary-accent-on-surface: var(--color-konnekt-dark-blue);
+  --color-copy-on-primary-on-surface: var(--color-gk-white);
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-white);
+  --color-secondary-on-surface: var(--color-gk-mid-blue);
+  --color-secondary-accent-on-surface: var(--color-konnekt-dark-blue);
+  --color-copy-on-secondary-on-surface: var(--color-gk-mid-blue);
+  --color-copy-on-secondary-accent-on-surface: var(--color-konnekt-dark-blue);
+}
+
+.surface-orange {
+  --color-primary: var(--color-gk-white);
+  --color-primary-accent: var(--color-white-80);
+  --color-copy-on-primary: var(--color-rj-dark-orange);
+  --color-copy-on-primary-accent: var(--color-rj-dark-orange);
+  --color-secondary: var(--color-gk-white);
+  --color-secondary-accent: var(--color-gk-white);
+  --color-copy-on-secondary: var(--color-gk-white);
+  --color-copy-on-secondary-accent: var(--color-gk-white);
+  --color-svg-icon: var(--color-gk-white);
+  --color-svg-icon--hover: var(--color-white-80);
+  --color-primary-on-surface: var(--color-gk-white);
+  --color-primary-accent-on-surface: var(--color-white-80);
+  --color-copy-on-primary-on-surface: var(--color-rj-dark-orange);
+  --color-copy-on-primary-accent-on-surface: var(--color-rj-dark-orange);
+  --color-secondary-on-surface: var(--color-gk-white);
+  --color-secondary-accent-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-accent-on-surface: var(--color-gk-white);
+  --color-headlines: var(--color-gk-dark-blue);
+  --color-copy: var(--color-gk-dark-blue);
+  --color-link: var(--color-gk-white);
+  --color-link-hover: var(--color-gk-white);
+  --color-highlight-second: var(--color-gk-yellow);
+  --color-highlight-underline: var(--color-gk-yellow);
+  --color-highlight-animated: var(--color-gk-yellow);
+  color: var(--color-copy);
+  background-color: var(--color-gk-orange);
+}
+
+.shared-components .cta.on-orange {
+  --color-primary: var(--color-gk-white);
+  --color-primary-accent: var(--color-white-80);
+  --color-copy-on-primary: var(--color-rj-dark-orange);
+  --color-copy-on-primary-accent: var(--color-rj-dark-orange);
+  --color-secondary: var(--color-gk-white);
+  --color-secondary-accent: var(--color-gk-white);
+  --color-copy-on-secondary: var(--color-gk-white);
+  --color-copy-on-secondary-accent: var(--color-gk-white);
+  --color-svg-icon: var(--color-gk-white);
+  --color-svg-icon--hover: var(--color-white-80);
+  --color-primary-on-surface: var(--color-gk-white);
+  --color-primary-accent-on-surface: var(--color-white-80);
+  --color-copy-on-primary-on-surface: var(--color-rj-dark-orange);
+  --color-copy-on-primary-accent-on-surface: var(--color-rj-dark-orange);
+  --color-secondary-on-surface: var(--color-gk-white);
+  --color-secondary-accent-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-accent-on-surface: var(--color-gk-white);
+}
+
+.surface-red {
+  --color-primary: var(--color-gk-white);
+  --color-primary-accent: var(--color-white-80);
+  --color-copy-on-primary: var(--color-gk-red);
+  --color-copy-on-primary-accent: var(--color-gk-red);
+  --color-secondary: var(--color-gk-white);
+  --color-secondary-accent: var(--color-gk-white);
+  --color-copy-on-secondary: var(--color-gk-white);
+  --color-copy-on-secondary-accent: var(--color-gk-white);
+  --color-svg-icon: var(--color-gk-white);
+  --color-svg-icon--hover: var(--color-white-80);
+  --color-primary-on-surface: var(--color-gk-white);
+  --color-primary-accent-on-surface: var(--color-white-80);
+  --color-copy-on-primary-on-surface: var(--color-gk-red);
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-red);
+  --color-secondary-on-surface: var(--color-gk-white);
+  --color-secondary-accent-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-accent-on-surface: var(--color-gk-white);
+  --color-headlines: var(--color-gk-dark-blue);
+  --color-copy: var(--color-gk-dark-blue);
+  --color-link: var(--color-gk-white);
+  --color-link-hover: var(--color-gk-white);
+  --color-highlight-second: var(--color-gk-orange);
+  --color-highlight-underline: var(--color-gk-orange);
+  --color-highlight-animated: var(--color-gk-orange);
+  color: var(--color-copy);
+  background-color: var(--color-gk-red);
+}
+
+.shared-components .cta.on-red {
+  --color-primary: var(--color-gk-white);
+  --color-primary-accent: var(--color-white-80);
+  --color-copy-on-primary: var(--color-gk-red);
+  --color-copy-on-primary-accent: var(--color-gk-red);
+  --color-secondary: var(--color-gk-white);
+  --color-secondary-accent: var(--color-gk-white);
+  --color-copy-on-secondary: var(--color-gk-white);
+  --color-copy-on-secondary-accent: var(--color-gk-white);
+  --color-svg-icon: var(--color-gk-white);
+  --color-svg-icon--hover: var(--color-white-80);
+  --color-primary-on-surface: var(--color-gk-white);
+  --color-primary-accent-on-surface: var(--color-white-80);
+  --color-copy-on-primary-on-surface: var(--color-gk-red);
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-red);
+  --color-secondary-on-surface: var(--color-gk-white);
+  --color-secondary-accent-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-accent-on-surface: var(--color-gk-white);
+}
+
+.surface-purple {
+  --color-primary: var(--color-gk-white);
+  --color-primary-accent: var(--color-white-80);
+  --color-copy-on-primary: var(--color-gk-purple);
+  --color-copy-on-primary-accent: var(--color-gk-purple);
+  --color-secondary: var(--color-gk-white);
+  --color-secondary-accent: var(--color-gk-white);
+  --color-copy-on-secondary: var(--color-gk-white);
+  --color-copy-on-secondary-accent: var(--color-gk-white);
+  --color-svg-icon: var(--color-gk-white);
+  --color-svg-icon--hover: var(--color-white-80);
+  --color-primary-on-surface: var(--color-gk-white);
+  --color-primary-accent-on-surface: var(--color-white-80);
+  --color-copy-on-primary-on-surface: var(--color-gk-purple);
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-purple);
+  --color-secondary-on-surface: var(--color-gk-white);
+  --color-secondary-accent-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-accent-on-surface: var(--color-gk-white);
+  --color-headlines: var(--color-gk-white);
+  --color-copy: var(--color-gk-white);
+  --color-link: var(--color-gk-white);
+  --color-link-hover: var(--color-gk-white);
+  --color-highlight-second: var(--color-gk-orange);
+  --color-highlight-underline: var(--color-gk-orange);
+  --color-highlight-animated: var(--color-gk-orange);
+  color: var(--color-copy);
+  background-color: var(--color-gk-purple);
+}
+
+.shared-components .cta.on-purple {
+  --color-primary: var(--color-gk-white);
+  --color-primary-accent: var(--color-white-80);
+  --color-copy-on-primary: var(--color-gk-purple);
+  --color-copy-on-primary-accent: var(--color-gk-purple);
+  --color-secondary: var(--color-gk-white);
+  --color-secondary-accent: var(--color-gk-white);
+  --color-copy-on-secondary: var(--color-gk-white);
+  --color-copy-on-secondary-accent: var(--color-gk-white);
+  --color-svg-icon: var(--color-gk-white);
+  --color-svg-icon--hover: var(--color-white-80);
+  --color-primary-on-surface: var(--color-gk-white);
+  --color-primary-accent-on-surface: var(--color-white-80);
+  --color-copy-on-primary-on-surface: var(--color-gk-purple);
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-purple);
+  --color-secondary-on-surface: var(--color-gk-white);
+  --color-secondary-accent-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-accent-on-surface: var(--color-gk-white);
+}
+
+.surface-petrol {
+  --color-primary: var(--color-gk-white);
+  --color-primary-accent: var(--color-white-80);
+  --color-copy-on-primary: var(--color-gk-petrol);
+  --color-copy-on-primary-accent: var(--color-gk-petrol);
+  --color-secondary: var(--color-gk-white);
+  --color-secondary-accent: var(--color-gk-white);
+  --color-copy-on-secondary: var(--color-gk-white);
+  --color-copy-on-secondary-accent: var(--color-gk-white);
+  --color-svg-icon: var(--color-gk-white);
+  --color-svg-icon--hover: var(--color-white-80);
+  --color-primary-on-surface: var(--color-gk-white);
+  --color-primary-accent-on-surface: var(--color-white-80);
+  --color-copy-on-primary-on-surface: var(--color-gk-petrol);
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-petrol);
+  --color-secondary-on-surface: var(--color-gk-white);
+  --color-secondary-accent-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-accent-on-surface: var(--color-gk-white);
+  --color-headlines: var(--color-gk-white);
+  --color-copy: var(--color-gk-white);
+  --color-link: var(--color-gk-white);
+  --color-link-hover: var(--color-gk-white);
+  --color-highlight-second: var(--color-gk-orange);
+  --color-highlight-underline: var(--color-gk-orange);
+  --color-highlight-animated: var(--color-gk-orange);
+  color: var(--color-copy);
+  background-color: var(--color-gk-petrol);
+}
+
+.shared-components .cta.on-petrol {
+  --color-primary: var(--color-gk-white);
+  --color-primary-accent: var(--color-white-80);
+  --color-copy-on-primary: var(--color-gk-petrol);
+  --color-copy-on-primary-accent: var(--color-gk-petrol);
+  --color-secondary: var(--color-gk-white);
+  --color-secondary-accent: var(--color-gk-white);
+  --color-copy-on-secondary: var(--color-gk-white);
+  --color-copy-on-secondary-accent: var(--color-gk-white);
+  --color-svg-icon: var(--color-gk-white);
+  --color-svg-icon--hover: var(--color-white-80);
+  --color-primary-on-surface: var(--color-gk-white);
+  --color-primary-accent-on-surface: var(--color-white-80);
+  --color-copy-on-primary-on-surface: var(--color-gk-petrol);
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-petrol);
+  --color-secondary-on-surface: var(--color-gk-white);
+  --color-secondary-accent-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-on-surface: var(--color-gk-white);
+  --color-copy-on-secondary-accent-on-surface: var(--color-gk-white);
 }
 
 .page-detail::before {

@@ -91,7 +91,7 @@ export const Agenda = {
 export const StickyColumn = {
   args: {
     head: 'true',
-    headBg: 'var(--color-gk-violet)',
+    headBg: 'var(--color-gk-purple)',
     headColor: 'var(--color-gk-white)',
     theme: 'verticallyStriped',
     sticky: 'true',
