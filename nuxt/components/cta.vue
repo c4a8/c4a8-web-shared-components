@@ -300,6 +300,11 @@ export default {
   }
 }
 
+// The hover sweep needs a curve whose front stays visible while it crosses the
+// button — with $animation-transition (extreme ease-out) 80% happens in the
+// first 60ms and the sweep reads as an instant color swap.
+$cta-sweep-transition: background 0.4s ease;
+
 .cta {
   --cta-active-size: 3px;
   --cta-border-width: 2px;
@@ -543,7 +548,7 @@ export default {
     background-size: 200% 100%;
     background-position: right bottom;
     opacity: 0;
-    transition: background 0.5s $animation-transition;
+    transition: $cta-sweep-transition;
   }
 }
 
@@ -615,7 +620,7 @@ export default {
         background-size: 200% 100%;
         background-position: right bottom;
         opacity: 0;
-        transition: background 0.5s $animation-transition;
+        transition: $cta-sweep-transition;
       }
 
       &.is-light-lg {
@@ -657,7 +662,7 @@ export default {
           right: 0;
           height: 100%;
           display: block;
-          transition: background 0.5s $animation-transition;
+          transition: $cta-sweep-transition;
         }
       }
 

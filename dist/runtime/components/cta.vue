@@ -490,7 +490,7 @@ export default {
   background-size: 200% 100%;
   background-position: right bottom;
   opacity: 0;
-  transition: background 0.5s cubic-bezier(0.19, 1, 0.2, 1);
+  transition: background 0.4s ease;
 }
 @media (min-width: 992px) {
   .shared-components .cta.btn-primary.is-light-lg {
@@ -524,7 +524,7 @@ export default {
   right: 0;
   height: 100%;
   display: block;
-  transition: background 0.5s cubic-bezier(0.19, 1, 0.2, 1);
+  transition: background 0.4s ease;
 }
 .shared-components .cta.btn-secondary.cta--has-background {
   background-color: rgba(255, 255, 255, 0.9);
@@ -551,7 +551,7 @@ export default {
   background-size: 200% 100%;
   background-position: right bottom;
   opacity: 0;
-  transition: background 0.5s cubic-bezier(0.19, 1, 0.2, 1);
+  transition: background 0.4s ease;
 }
 @media (min-width: 992px) {
   .shared-components .cta.btn-secondary.is-light-lg {
@@ -576,7 +576,7 @@ export default {
     background-size: 200% 100%;
     background-position: right bottom;
     opacity: 0;
-    transition: background 0.5s cubic-bezier(0.19, 1, 0.2, 1);
+    transition: background 0.4s ease;
   }
 }
 .shared-components .cta.btn-secondary.on-surface {

@@ -30,7 +30,7 @@ export default {
       this.items.forEach((item) => {
         const icon = item.icon ? item.icon : this.defaultIcon;
         const isDefaultIcon = icon === this.defaultIcon;
-        const color = isDefaultIcon ? "var(--color-blue-jeans)" : item.color;
+        const color = isDefaultIcon ? "var(--color-gk-fallback-blue)" : item.color;
         const hasBackground = isDefaultIcon;
         const circle = isDefaultIcon ? true : item.circle;
         const size = isDefaultIcon ? "medium" : item.size;

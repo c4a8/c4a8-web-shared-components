@@ -40,7 +40,8 @@ export default {
     subline: { type: String, default: '' },
     contents: { type: Array, default: () => [] },
     bgColor: { type: String, default: 'var(--color-gk-light-blue)' },
-    bgColorHover: { type: String, default: 'var(--color-gk-mid-blue)' },
+    // gk-mid-blue is no longer allowed as a background color (surface concept)
+    bgColorHover: { type: String, default: 'var(--color-gk-light-blue)' },
   },
   computed: {
     listSize() {
