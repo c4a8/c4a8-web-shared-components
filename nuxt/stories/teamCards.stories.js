@@ -39,7 +39,7 @@ export const TeamCardsArea = {
                 {
                     variant: "area",
                     area: "Managed SOC",
-                    color: "var(--color-gk-purple)",
+                    color: "var(--color-gk-violet)",
                     name: "Patrick Treptau",
                     job: "Lead Cloud Architect",
                     description: "Patrick Treptau arbeitet als Lead Cloud Architect und Trainer mit mehr als 15 Jahren Erfahrung im Microsoft Enterprise Umfeld mit Schwerpunkt Microsoft Azure.",

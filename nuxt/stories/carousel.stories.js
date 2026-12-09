@@ -87,7 +87,7 @@ export const Manual = {
         textColor: 'var(--color-gk-white)',
       },
       {
-        color: 'var(--color-gk-purple)',
+        color: 'var(--color-gk-violet)',
         overline: 'Managed',
         title: 'Soc',
         textColor: 'var(--color-gk-white)',

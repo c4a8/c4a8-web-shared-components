@@ -33,7 +33,7 @@ Für Ausnahmefälle kann ein einzelner Button direkt auf eine Surface gesetzt we
 | `surface-green` | gk-green `#ACD653` | mid-blue → `#00508B`, Text weiß | mid-blue → `#00508B` |
 | `surface-orange` | gk-orange `#F8842C` | Weiß → Weiß-80-Tint, Text `#C66A23` | Weiß → Weiß |
 | `surface-red` | gk-red `#E44418` | Weiß → Weiß-80-Tint, Text gk-red | Weiß → Weiß |
-| `surface-purple` | gk-purple `#543B9C` | Weiß → Weiß-80-Tint, Text gk-purple | Weiß → Weiß |
+| `surface-purple` | gk-violet `#543B9C` | Weiß → Weiß-80-Tint, Text gk-violet | Weiß → Weiß |
 | `surface-petrol` | gk-petrol `#008187` | Weiß → Weiß-80-Tint, Text gk-petrol | Weiß → Weiß |
 
 `surface-light-blue` (die klassische gk-Hero-Fläche) kommt aus dem Stage-Artboard und entspricht dem heutigen gk-`on-surface`-Verhalten. Auf dem weißen Primary-Button ist der Text auf Orange nicht gk-orange, sondern das dunklere `#C66A23` (rj-dark-orange) — gk-orange hätte auf Weiß zu wenig Kontrast.

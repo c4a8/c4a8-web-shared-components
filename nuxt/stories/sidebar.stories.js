@@ -61,7 +61,7 @@ export const Default = {
         },
       },
       {
-        color: 'var(--color-gk-purple)',
+        color: 'var(--color-gk-violet)',
         overline: 'Managed',
         title: 'Soc',
         width: 37,
@@ -131,7 +131,7 @@ export const LongerText = {
         },
       },
       {
-        color: 'var(--color-gk-purple)',
+        color: 'var(--color-gk-violet)',
         overline: 'Managed',
         title: 'Soc',
         width: 37,

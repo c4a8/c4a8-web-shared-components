@@ -221,7 +221,7 @@ export const ShapeSticky = {
       sticky: true,
       headline: 'Consulting Services',
       overline: 'Lorem ipsum',
-      overlineBgColor: 'var(--color-gk-purple)',
+      overlineBgColor: 'var(--color-gk-violet)',
       lightOverline: true,
       subline:
         'Microsoft hat in den letzten Jahren stark in die Skalierbarkeit und Sicherheit seiner Microsoft 365-Plattform investiert. Wir nutzen dies, um die Konfiguration und Bereitstellung von Arbeitsplätzen und Anwendungen zu optimieren und zu vereinfachen.',
@@ -251,7 +251,7 @@ export const LetterSwitcher = {
         href: '/#checks',
         skin: 'primary',
       },
-      bgColor: 'var(--color-gk-purple)',
+      bgColor: 'var(--color-gk-violet)',
     },
   },
 };
@@ -260,7 +260,7 @@ export const Small = {
   args: {
     hero: {
       variant: 'hero--small',
-      bgColor: 'var(--color-gk-purple)',
+      bgColor: 'var(--color-gk-violet)',
       headline: 'Danke!',
       light: true,
       shape: {
@@ -280,7 +280,7 @@ export const Text = {
       light: true,
       overline: 'Preventive Service',
       overlineBgColor: 'var(--color-gk-orange)',
-      bgColor: 'var(--color-gk-purple)',
+      bgColor: 'var(--color-gk-violet)',
       ctaList: [
         {
           ctaText: 'Jump on the Phone',
@@ -304,7 +304,7 @@ export const Lottie = {
     hero: {
       headline: 'Consulting Services',
       overline: 'Lorem ipsum',
-      overlineBgColor: 'var(--color-gk-purple)',
+      overlineBgColor: 'var(--color-gk-violet)',
       lightOverline: true,
       subline:
         'Microsoft hat in den letzten Jahren stark in die Skalierbarkeit und Sicherheit seiner Microsoft 365-Plattform investiert. Wir nutzen dies, um die Konfiguration und Bereitstellung von Arbeitsplätzen und Anwendungen zu optimieren und zu vereinfachen.',
@@ -342,7 +342,7 @@ export const ShapeInContent = {
     hero: {
       light: true,
       headline: 'Cloud Security Operations Center',
-      bgColor: 'var(--color-gk-purple)',
+      bgColor: 'var(--color-gk-violet)',
       subline:
         'Unser zuverlässiges Managed Extended Detection and Response (MXDR) Serviceangebot mit 24/7/365 proaktiven Hunting-, Monitoring- und Response-Funktionen, die auf einer nahtlosen Integration mit der Microsoft Security Plattform basieren',
       shape: {
@@ -359,7 +359,7 @@ export const ShapeInContentMobile = {
     hero: {
       light: true,
       headline: 'Cloud Security Operations Center',
-      bgColor: 'var(--color-gk-purple)',
+      bgColor: 'var(--color-gk-violet)',
       textShadow: true,
       subline:
         'Unser zuverlässiges Managed Extended Detection and Response (MXDR) Serviceangebot mit 24/7/365 proaktiven Hunting-, Monitoring- und Response-Funktionen, die auf einer nahtlosen Integration mit der Microsoft Security Plattform basieren',
@@ -434,7 +434,7 @@ export const WithSlot = {
   }),
   args: {
     hero: {
-      bgColor: 'var(--color-gk-purple)',
+      bgColor: 'var(--color-gk-violet)',
       headline: `<p class='font-weight-light'>Backdoors & Breaches Extension Deck</p>`,
       textShadow: true,
       subline:

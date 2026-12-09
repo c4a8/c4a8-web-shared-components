@@ -266,7 +266,7 @@ export const WithQuoteBgColor = {
     onSurface: true,
     bgColor: 'var(--color-gk-fallback-blue)',
     color: 'var(--color-copy)',
-    boxBgColor: 'var(--color-gk-purple)',
+    boxBgColor: 'var(--color-gk-violet)',
     boxColor: 'var(--color-gk-white)',
     quote: true,
     contact: {

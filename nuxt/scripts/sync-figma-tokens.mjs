@@ -66,6 +66,14 @@ const THEME_MAP = {
   'UnifiedContacts': { out: '_unified-contacts.scss', slug: 'unifiedcontacts' },
 };
 
+// Figma leaf names we deliberately keep under a different name in the code.
+// Applied when reading the base palette, so renames, palette output and theme
+// references all use the kept name. Remove an entry once the variable is
+// renamed in Figma itself.
+const FIGMA_NAME_OVERRIDES = {
+  'gk-purple': 'gk-violet',
+};
+
 // Hand-tuned values that intentionally differ from the Figma export, keyed by
 // theme slug. Figma variables cannot hold alpha, so the export resolves the
 // translucent hover whites to plain gk-white — these keep the translucency
@@ -119,7 +127,8 @@ function loadBasePalette() {
     if ('$type' in node) {
       if (node.$type === 'color' && node.$value && node.$value.hex) {
         const hex = normHex(node.$value.hex);
-        const name = trail[trail.length - 1]; // leaf name, folder dropped
+        const leaf = trail[trail.length - 1]; // leaf name, folder dropped
+        const name = FIGMA_NAME_OVERRIDES[leaf] || leaf;
         const group = trail.length > 1 ? trail[0] : 'root';
         if (!hexToName.has(hex)) hexToName.set(hex, name);
         palette.push({ group, name, hex });
