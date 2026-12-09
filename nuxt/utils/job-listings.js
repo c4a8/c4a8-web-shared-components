@@ -1,3 +1,4 @@
+
 import Tools from './tools.js';
 import Form from './components/form.js';
 import Personio from './personio.js';
@@ -51,11 +52,8 @@ class JobListings {
       } else {
         jobId = hash.substring(1);
       }
-    }
-
-    // anchors like #tab3 or #contact are not job ids; fall back to the configured one
-    if (!/^\d+$/.test(jobId)) {
-      jobId = this.options.jobId || '';
+    } else if (this.options.jobId) {
+      jobId = this.options.jobId;
     }
 
     return jobId;
@@ -85,4 +83,3 @@ class JobListings {
 }
 
 export default JobListings;
-
