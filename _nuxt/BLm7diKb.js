@@ -1,8 +1,0 @@
-import{n as e}from"./B_0XZfqm.js";import{A as t,Dt as n,E as r,G as i,b as a,rt as o,t as s,y as c}from"./CTyid2q9.js";import{a as l,i as u}from"./CKi82ntb.js";import{n as d,t as f}from"./De7Zae7h.js";import{n as p,t as m}from"./BBfASwSj.js";function h(e,s,l,u,f,m){let h=d,g=p;return i(),a(g,{classes:m.classList},{default:o(()=>[c(`div`,_,[r(h,n(t(m.imageWithCloudinary)),null,16)])]),_:1},8,[`classes`])}var g,_,v;function y(){return(y=e((()=>{f(),m(),s(),l(),g={tagName:`image-block`,computed:{classList(){return[`image-block space-2`]},imageWithCloudinary(){return{img:this.imageBlock.image,cloudinary:!0,alt:this.imageBlock.alt}}},props:{imageBlock:{default:null}}},_={class:`mx-auto`},v=Object.assign(u(g,[[`render`,h]]),{__name:`ImageBlock`}),g.__docgenInfo=Object.assign({displayName:g.name??g.__name},{exportName:`default`,displayName:`image-block`,description:``,tags:{},props:[{name:`imageBlock`,type:{name:`object`},defaultValue:{func:!1,value:`null`}}],sourceFiles:[`/home/runner/work/c4a8-web-shared-components/c4a8-web-shared-components/nuxt/components/image-block.vue`]})})))()}var b,x,S;function C(){return(C=e((()=>{y(),b={title:`Components/Image Block`,component:v},x={args:{imageBlock:{image:`/infographics/6r-flowchart.svg`,alt:`image-placeholder`}}},S=[`ImageBlock`],x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
-  args: {
-    imageBlock: {
-      image: '/infographics/6r-flowchart.svg',
-      alt: 'image-placeholder'
-    }
-  }
-}`,...x.parameters?.docs?.source}}}})))()}C();export{x as ImageBlock,S as __namedExportsOrder,b as default};
