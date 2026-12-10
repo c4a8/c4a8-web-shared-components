@@ -236,7 +236,6 @@ export default {
   --cta-btn-color: var(--color-primary-accent-on-surface);
   --cta-copy-color: var(--color-copy-on-primary-accent-on-surface);
   --cta-background-accent-color: var(--cta-btn-color);
-  --cta-background-color: var(--cta-btn-color);
 }
 .hover__parent:hover .cta.btn-primary.on-surface::after,
 .shared-components .cta:hover.btn-primary.on-surface::after {
@@ -438,6 +437,38 @@ export default {
 }
 .cta.cta--small.cta--download:not(.link) .icon {
   transform: translateY(-50%) rotate(135deg) scale(0.75);
+}
+
+.surface-light-blue {
+  --color-primary-accent-on-surface: color-mix(in srgb, var(--color-gk-white) 50%, var(--color-gk-light-blue));
+}
+
+.surface-mid-blue {
+  --color-primary-accent-on-surface: color-mix(in srgb, var(--color-gk-white) 50%, var(--color-gk-mid-blue));
+}
+
+.surface-violet {
+  --color-copy-on-primary-on-surface: var(--color-gk-violet);
+  --color-primary-accent-on-surface: color-mix(in srgb, var(--color-gk-white) 80%, var(--color-gk-violet));
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-violet);
+}
+
+.surface-red {
+  --color-copy-on-primary-on-surface: var(--color-gk-red);
+  --color-primary-accent-on-surface: color-mix(in srgb, var(--color-gk-white) 80%, var(--color-gk-red));
+  --color-copy-on-primary-accent-on-surface: #c2390f;
+}
+
+.surface-green,
+.surface-yellow {
+  --color-primary-on-surface: var(--color-gk-mid-blue);
+  --color-copy-on-primary-on-surface: var(--color-gk-white);
+  --color-primary-accent-on-surface: #00508b;
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-white);
+  --color-secondary-on-surface: var(--color-gk-mid-blue);
+  --color-copy-on-secondary-on-surface: var(--color-gk-mid-blue);
+  --color-secondary-accent-on-surface: #00508b;
+  --color-copy-on-secondary-accent-on-surface: #00508b;
 }
 
 .shared-components .cta {
