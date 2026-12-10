@@ -242,11 +242,12 @@ export default {
     }
 
     &.on-surface {
+      // Die Basisflaeche bleibt stehen; nur der ::after-Sweep schiebt die
+      // Accent-Farbe von links nach rechts darueber (wie beim normalen Primary).
+      // Die Accent-Farbe muss dafuer opak sein, siehe die surface-*-Klassen.
       --cta-btn-color: var(--color-primary-accent-on-surface);
       --cta-copy-color: var(--color-copy-on-primary-accent-on-surface);
       --cta-background-accent-color: var(--cta-btn-color);
-      --cta-background-color: var(--cta-btn-color);
-      // --cta-background-color: transparent;
 
       &::after {
         color: inherit;
@@ -299,6 +300,11 @@ export default {
     }
   }
 }
+
+// The hover sweep needs a curve whose front stays visible while it crosses the
+// button — with $animation-transition (extreme ease-out) 80% happens in the
+// first 60ms and the sweep reads as an instant color swap.
+$cta-sweep-transition: background 0.4s ease;
 
 .cta {
   --cta-active-size: 3px;
@@ -543,8 +549,49 @@ export default {
     background-size: 200% 100%;
     background-position: right bottom;
     opacity: 0;
-    transition: background 0.5s $animation-transition;
+    transition: $cta-sweep-transition;
   }
+}
+
+// Surface-Paletten nach der Corp Library "Stage on different surfaces".
+// Auf dem Hero oder einem Wrapper gesetzt, faerben sie die on-surface-Skins der
+// enthaltenen CTAs pro Flaechenfarbe um; die Seiten brauchen kein eigenes CSS.
+// Accents sind opak vorgemischt (Zielfarbe = Weiss mit Deckkraft ueber der
+// Flaechenfarbe), damit der Hover-Sweep ueber der weissen Basisflaeche die
+// Zielfarbe trifft und sich nicht mit ihr stapelt.
+.surface-light-blue {
+  --color-primary-accent-on-surface: color-mix(in srgb, var(--color-gk-white) 50%, var(--color-gk-light-blue));
+}
+
+.surface-mid-blue {
+  --color-primary-accent-on-surface: color-mix(in srgb, var(--color-gk-white) 50%, var(--color-gk-mid-blue));
+}
+
+.surface-violet {
+  --color-copy-on-primary-on-surface: var(--color-gk-violet);
+  --color-primary-accent-on-surface: color-mix(in srgb, var(--color-gk-white) 80%, var(--color-gk-violet));
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-violet);
+}
+
+.surface-red {
+  --color-copy-on-primary-on-surface: var(--color-gk-red);
+  --color-primary-accent-on-surface: color-mix(in srgb, var(--color-gk-white) 80%, var(--color-gk-red));
+  // dunkleres Rot fuer die Schrift auf dem hellen Hover (Corp Library, Rot)
+  --color-copy-on-primary-accent-on-surface: #c2390f;
+}
+
+// Gruen und Gelb teilen sich eine Regel: Primary mittelblau gefuellt mit weisser
+// Schrift, Secondary mittelblaue Kontur und Schrift, Hover jeweils #00508b.
+.surface-green,
+.surface-yellow {
+  --color-primary-on-surface: var(--color-gk-mid-blue);
+  --color-copy-on-primary-on-surface: var(--color-gk-white);
+  --color-primary-accent-on-surface: #00508b;
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-white);
+  --color-secondary-on-surface: var(--color-gk-mid-blue);
+  --color-copy-on-secondary-on-surface: var(--color-gk-mid-blue);
+  --color-secondary-accent-on-surface: #00508b;
+  --color-copy-on-secondary-accent-on-surface: #00508b;
 }
 
 .shared-components {
@@ -615,7 +662,7 @@ export default {
         background-size: 200% 100%;
         background-position: right bottom;
         opacity: 0;
-        transition: background 0.5s $animation-transition;
+        transition: $cta-sweep-transition;
       }
 
       &.is-light-lg {
@@ -657,7 +704,7 @@ export default {
           right: 0;
           height: 100%;
           display: block;
-          transition: background 0.5s $animation-transition;
+          transition: $cta-sweep-transition;
         }
       }
 

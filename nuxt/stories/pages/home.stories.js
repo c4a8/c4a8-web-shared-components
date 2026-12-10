@@ -45,7 +45,7 @@ export const Home = {
       headline: 'We Manage and Protect Microsoft Ecosystems at Scale',
       headlineClasses: 'h2-font-size bold',
       subline: 'Azure | Security | Workplace | Companion Products',
-      bgColor: 'var(--color-blue-jeans)',
+      bgColor: 'var(--color-gk-fallback-blue)',
       background: {
         spacing: 'space-top-3 space-bottom-2',
       },

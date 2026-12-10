@@ -122,7 +122,8 @@ export default {
     },
     bgColorHover: {
       type: String,
-      default: "var(--color-gk-mid-blue)"
+      // gk-mid-blue is no longer allowed as a background color (surface concept)
+      default: "var(--color-gk-light-blue)"
     },
     aspectRatio: {
       type: String,
