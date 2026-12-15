@@ -589,7 +589,7 @@ class Tools {
   static getOrigin() {
     let origin = '';
 
-    if (typeof process !== 'undefined' && process.server) {
+    if (import.meta.server) {
       origin = process.env.BASE_URL;
     } else {
       origin = window.location.origin + '/';
@@ -601,7 +601,7 @@ class Tools {
   static getCurrentPath() {
     let path = '';
 
-    if (typeof process !== 'undefined' && process.server) {
+    if (import.meta.server) {
       const route = useRoute();
 
       path = route.fullPath;
@@ -641,11 +641,14 @@ class Tools {
     return window && window.sharedComponents ? window.sharedComponents.clientOnlyLibLoaded : false;
   }
 
-  static getPriceFormatter(pricingData) {
+  static getPriceFormatter(pricingData, options = {}) {
     return new Intl.NumberFormat(pricingData.format, {
       style: 'currency',
       currency: pricingData.currency,
+      // optional: 'code' prints "AUD 14,602.50" where the locale's symbol would be ambiguous ("$")
+      ...(pricingData.currencyDisplay && { currencyDisplay: pricingData.currencyDisplay }),
       maximumFractionDigits: 2,
+      ...options,
     });
   }
 

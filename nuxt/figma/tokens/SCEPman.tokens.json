@@ -337,6 +337,32 @@
       }
     }
   },
+  "--color-highlight-1": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.6274510025978088,
+        0.6196078658103943,
+        0.8588235378265381
+      ],
+      "alpha": 1,
+      "hex": "#A09EDB"
+    },
+    "$extensions": {
+      "com.figma.variableId": "VariableID:4345:6907",
+      "com.figma.hiddenFromPublishing": true,
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.aliasData": {
+        "targetVariableId": "VariableID:a1e9fbeb1b59ad2c7fa98ed98fee86b1ded9d3b8/-1:-1",
+        "targetVariableName": "products/scepman-light-purple",
+        "targetVariableSetId": "VariableCollectionId:9c9a156ff1d34f478788346a6e832e7238514668/-1:-1",
+        "targetVariableSetName": "Base"
+      }
+    }
+  },
   "--color-highlight-second": {
     "$type": "color",
     "$value": {
@@ -484,7 +510,13 @@
       "com.figma.hiddenFromPublishing": true,
       "com.figma.scopes": [
         "ALL_SCOPES"
-      ]
+      ],
+      "com.figma.aliasData": {
+        "targetVariableId": "VariableID:deaa89035174daa18232bdc7cc3a20c62c7873d8/-1:-1",
+        "targetVariableName": "corp/gk-white",
+        "targetVariableSetId": "VariableCollectionId:9c9a156ff1d34f478788346a6e832e7238514668/-1:-1",
+        "targetVariableSetName": "Base"
+      }
     }
   },
   "--color-copy-on-secondary": {
@@ -925,6 +957,25 @@
         "ALL_SCOPES"
       ],
       "com.figma.type": "boolean"
+    }
+  },
+  "Color": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        1,
+        1
+      ],
+      "alpha": 1,
+      "hex": "#FFFFFF"
+    },
+    "$extensions": {
+      "com.figma.variableId": "VariableID:3300:1368",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ]
     }
   },
   "$extensions": {

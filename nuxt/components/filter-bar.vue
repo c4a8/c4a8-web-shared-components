@@ -178,7 +178,7 @@ export default {
   },
   methods: {
     selectTagFromHash() {
-      const hash = Tools.getHash();
+      const hash = this.$route?.hash ?? Tools.getHash();
 
       if (!hash) return;
 

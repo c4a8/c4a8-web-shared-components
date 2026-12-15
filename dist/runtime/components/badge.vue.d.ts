@@ -1,26 +1,54 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        let text: StringConstructor;
-        let overlapping: BooleanConstructor;
-        let icon: StringConstructor;
-        namespace color {
-            export let type: StringConstructor;
-            let _default: string;
-            export { _default as default };
-        }
-        namespace textColor {
-            let type_1: StringConstructor;
-            export { type_1 as type };
-            let _default_1: string;
-            export { _default_1 as default };
-        }
-        let uppercase: BooleanConstructor;
-        let classes: StringConstructor;
-    }
-    namespace computed {
-        function classList(): any[];
-        function style(): any;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    text: StringConstructor;
+    overlapping: BooleanConstructor;
+    icon: StringConstructor;
+    color: {
+        type: StringConstructor;
+        default: string;
+    };
+    textColor: {
+        type: StringConstructor;
+        default: string;
+    };
+    uppercase: BooleanConstructor;
+    classes: StringConstructor;
+}>, {}, {}, {
+    classList(): (string | {
+        'badge--overlapping': boolean;
+        'badge--uppercase'?: undefined;
+        'badge--icon'?: undefined;
+    } | {
+        'badge--uppercase': boolean;
+        'badge--overlapping'?: undefined;
+        'badge--icon'?: undefined;
+    } | {
+        'badge--icon': boolean | "" | undefined;
+        'badge--overlapping'?: undefined;
+        'badge--uppercase'?: undefined;
+    } | undefined)[];
+    style(): {
+        backgroundColor: string;
+        color: string;
+    };
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    text: StringConstructor;
+    overlapping: BooleanConstructor;
+    icon: StringConstructor;
+    color: {
+        type: StringConstructor;
+        default: string;
+    };
+    textColor: {
+        type: StringConstructor;
+        default: string;
+    };
+    uppercase: BooleanConstructor;
+    classes: StringConstructor;
+}>> & Readonly<{}>, {
+    color: string;
+    overlapping: boolean;
+    uppercase: boolean;
+    textColor: string;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

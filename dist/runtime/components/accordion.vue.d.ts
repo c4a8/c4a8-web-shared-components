@@ -1,62 +1,65 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function outsidePreset(): "animated" | null;
-        function isOutsideImageWebpOrGif(): any;
-        function imageWrapperClasses(): (string | null)[];
-        function containerClasses(): any[];
-        function accordionClasses(): (string | null)[];
-        function fallbackImageClasses(): (string | null)[];
-        function columnClasses(): (string | null)[];
-        function headlineClasses(): string;
-    }
-    function created(): void;
-    function mounted(): void;
-    namespace methods {
-        function changeExpandedStateOnAnchor(): void;
-        function getHash(): string;
-        function isUpperBreakpoint(): boolean;
-        function selectFallbackImage(): void;
-        function getActiveTab(): any;
-        function handleClick(index: any): void;
-        function changeToFallbackImage(): void;
-        function changeOutsideImage(index: any): void;
-        function getTabByIndex(index: any): any;
-        function allTabsClosed(): boolean;
-        function getStateByIndex(index: any): any;
-        function getId(accordion: any, index: any, name: any, saveElement?: boolean): string;
-        function isExpanded(tab: any): "false" | "true";
-        function buttonClasses(tab: any): (string | null)[];
-        function contentClasses(tab: any): (string | null)[];
-        function cardClasses(index: any): (string | null)[];
-        function cardStyle(index: any): string;
-        function accordionId(accordion: any): string;
-        function cloudinary(image: any): any;
-        function getImage(tab: any): any;
-        function getTab(tab: any): any;
-    }
-    function data(): {
-        showOutsideImage: boolean;
-        outsideImage: boolean;
-        outsideAnimated: boolean;
-        outsideAlt: string;
-        states: never[];
-        fallbackImage: boolean;
-        fallbackAnimated: boolean;
-        fallbackAlt: string;
-        tabs: never[];
-    };
-    namespace props {
-        let accordion: ObjectConstructor;
-        namespace shadowless {
-            let _default: null;
-            export { _default as default };
-        }
-        namespace left {
-            let _default_1: null;
-            export { _default_1 as default };
-        }
-        let spacing: StringConstructor;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    accordion: ObjectConstructor;
+    shadowless: {
+        default: null;
+    };
+    left: {
+        default: null;
+    };
+    spacing: StringConstructor;
+}>, {}, {
+    showOutsideImage: boolean;
+    outsideImage: boolean;
+    outsideAnimated: boolean;
+    outsideAlt: string;
+    states: never[];
+    fallbackImage: boolean;
+    fallbackAnimated: boolean;
+    fallbackAlt: string;
+    tabs: never[];
+}, {
+    outsidePreset(): "animated" | null;
+    isOutsideImageWebpOrGif(): any;
+    imageWrapperClasses(): (string | null)[];
+    containerClasses(): (string | null | undefined)[];
+    accordionClasses(): (string | null)[];
+    fallbackImageClasses(): (string | null)[];
+    columnClasses(): (string | null)[];
+    headlineClasses(): string;
+}, {
+    changeExpandedStateOnAnchor(): void;
+    getHash(): string;
+    isUpperBreakpoint(): boolean;
+    selectFallbackImage(): void;
+    getActiveTab(): any;
+    handleClick(index: any): void;
+    changeToFallbackImage(): void;
+    changeOutsideImage(index: any): void;
+    getTabByIndex(index: any): any;
+    allTabsClosed(): boolean;
+    getStateByIndex(index: any): undefined;
+    getId(accordion: any, index: any, name: any, saveElement?: boolean): string;
+    isExpanded(tab: any): "true" | "false";
+    buttonClasses(tab: any): (string | null)[];
+    contentClasses(tab: any): (string | null)[];
+    cardClasses(index: any): (string | null)[];
+    cardStyle(index: any): string;
+    accordionId(accordion: any): string;
+    cloudinary(image: any): any;
+    getImage(tab: any): any;
+    getTab(tab: any): any;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    accordion: ObjectConstructor;
+    shadowless: {
+        default: null;
+    };
+    left: {
+        default: null;
+    };
+    spacing: StringConstructor;
+}>> & Readonly<{}>, {
+    shadowless: null;
+    left: null;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

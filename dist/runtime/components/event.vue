@@ -20,73 +20,59 @@
     </div>
   </article>
 </template>
-<script>
-import Tools from '../utils/tools.js';
 
+<script>
+import Tools from "../utils/tools.js";
 export default {
-  tagName: 'event',
+  tagName: "event",
   data() {
     return {
-      hasMultipleDays: false,
+      hasMultipleDays: false
     };
   },
   computed: {
     style() {
       return `
-                --color-event-background: ${this.bgColor ? this.bgColor : 'var(--color-copy-highlight)'};
-                --color-event-copy: ${this.color ? this.color : 'var(--color-event-copy-default)'};
-                --color-event-time: ${this.timeColor ? this.timeColor : 'var(--color-copy-highlight)'};
+                --color-event-background: ${this.bgColor ? this.bgColor : "var(--color-copy-highlight)"};
+                --color-event-copy: ${this.color ? this.color : "var(--color-event-copy-default)"};
+                --color-event-time: ${this.timeColor ? this.timeColor : "var(--color-copy-highlight)"};
             `;
     },
     textWithAmpersand() {
-      return this.normalizedText?.replace(/&amp;/g, '&');
+      return this.normalizedText?.replace(/&amp;/g, "&");
     },
     normalizedDate() {
-      // TODO after migration we can probably get rid of this normalization
-
       return this.moment || this.date;
     },
     normalizedText() {
-      // TODO after migration we can probably get rid of this normalization
-
       return this.text || this.excerpt;
     },
     validDate() {
       let date = new Date(this.normalizedDate);
-
       if (isNaN(date.getTime())) {
         date = Tools.convertToDate(this.normalizedDate);
-
         this.hasMultipleDays = true;
-
         if (date && isNaN(date.getTime())) return null;
       }
-
       return date;
     },
     dateDay() {
       if (!this.validDate) return;
-
       const day = this.validDate.getDate();
-
       return day < 10 ? `0${day}` : day;
     },
     dateMonth() {
       if (!this.validDate) return;
-
-      const month = this.validDate.toLocaleDateString(undefined, {
-        month: 'short',
+      const month = this.validDate.toLocaleDateString(void 0, {
+        month: "short"
       });
-
       return month.slice(0, 3);
     },
     dateWeekDay() {
       if (!this.validDate) return;
-
-      const weekDay = this.validDate.toLocaleDateString(undefined, {
-        weekday: 'short',
+      const weekDay = this.validDate.toLocaleDateString(void 0, {
+        weekday: "short"
       });
-
       return weekDay.slice(0, 2);
     },
     imageValue() {
@@ -97,14 +83,13 @@ export default {
     },
     timeValue() {
       return !this.hasMultipleDays ? Tools.standardizeTimeFormat(this.time) : this.normalizedDate;
-    },
+    }
   },
   methods: {
     handleClick() {
-      if (this.external) return window.open(this.url, '_blank');
-
+      if (this.external) return window.open(this.url, "_blank");
       document.location.href = this.url;
-    },
+    }
   },
   props: {
     title: String,
@@ -123,10 +108,11 @@ export default {
     external: Boolean,
     bgColor: String,
     color: String,
-    timeColor: String,
-  },
+    timeColor: String
+  }
 };
 </script>
+
 <style>
 .event {
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);

@@ -15,7 +15,7 @@ export default {
   tagName: 'global-app',
   mounted() {
     // initializes JS components
-    new Anchor();
+    new Anchor(this.$route?.hash);
     document.querySelectorAll('.modal').forEach((node) => new Modal(node));
 
     window.addEventListener('resize', () => {

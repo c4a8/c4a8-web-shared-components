@@ -1,31 +1,45 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        let centered: BooleanConstructor;
-        namespace level {
-            export let type: StringConstructor;
-            let _default: string;
-            export { _default as default };
-        }
-        let text: StringConstructor;
-        namespace spacing {
-            let type_1: StringConstructor;
-            export { type_1 as type };
-            let _default_1: string;
-            export { _default_1 as default };
-        }
-        let hasAnimation: BooleanConstructor;
-        let classes: StringConstructor;
-        let headlineClasses: StringConstructor;
-        let noContainer: BooleanConstructor;
-    }
-    function mounted(): void;
-    namespace computed {
-        function headlineRowClassesValue(): string;
-        function containerClass(): any;
-        function animationClass(): any;
-        function animationStepClass(): any;
-        function classList(): (string | (() => any))[];
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    centered: BooleanConstructor;
+    level: {
+        type: StringConstructor;
+        default: string;
+    };
+    text: StringConstructor;
+    spacing: {
+        type: StringConstructor;
+        default: string;
+    };
+    hasAnimation: BooleanConstructor;
+    classes: StringConstructor;
+    headlineClasses: StringConstructor;
+    noContainer: BooleanConstructor;
+}>, {}, {}, {
+    headlineRowClassesValue(): string;
+    containerClass(): "" | "container";
+    animationClass(): "" | "utility-animation";
+    animationStepClass(): "" | "fade-in-bottom";
+    classList(): string[];
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    centered: BooleanConstructor;
+    level: {
+        type: StringConstructor;
+        default: string;
+    };
+    text: StringConstructor;
+    spacing: {
+        type: StringConstructor;
+        default: string;
+    };
+    hasAnimation: BooleanConstructor;
+    classes: StringConstructor;
+    headlineClasses: StringConstructor;
+    noContainer: BooleanConstructor;
+}>> & Readonly<{}>, {
+    spacing: string;
+    level: string;
+    hasAnimation: boolean;
+    centered: boolean;
+    noContainer: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

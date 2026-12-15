@@ -5,6 +5,8 @@
       :class="[]"
       :style="bgStyling"
       :href="href"
+      :target="external ? '_blank' : null"
+      :rel="external ? 'noopener' : null"
       data-utility-animation-step="1"
       ref="root"
     >
@@ -83,6 +85,10 @@ export default {
     href: {
       type: String,
     },
+    external: {
+      type: Boolean,
+      default: false,
+    },
     name: {
       type: String,
     },
@@ -115,7 +121,8 @@ export default {
     },
     bgColorHover: {
       type: String,
-      default: 'var(--color-gk-mid-blue)',
+      // gk-mid-blue is no longer allowed as a background color (surface concept)
+      default: 'var(--color-gk-light-blue)',
     },
     aspectRatio: {
       type: String,

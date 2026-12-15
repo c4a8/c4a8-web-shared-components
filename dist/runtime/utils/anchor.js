@@ -4,8 +4,7 @@ class Anchor {
   static rootSelector = '';
   static instances = [];
 
-  constructor() {
-    const hash = this.getHash();
+  constructor(hash = window.location.hash) {
     const id = hash.substring(1);
 
     this.idSelector = `[id="${id}"]:not([role="tabpanel"])`;
@@ -59,10 +58,6 @@ class Anchor {
 
     Tools.scrollIntoView(target, smooth);
     target.click();
-  }
-
-  getHash() {
-    return window.location.hash;
   }
 
   static init() {

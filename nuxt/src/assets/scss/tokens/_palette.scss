@@ -16,6 +16,8 @@
   --color-gk-white: #ffffff;
   --color-gk-light-grey: #f5f5f5;
   --color-gk-grey: #7f7f7f;
+  --color-gk-mdt: #1d1853;
+  --color-gk-fallback-blue: #24a1fa;
 
   // shades
   --color-gk-dark-blue-shade-90: #1a1e36;
@@ -29,18 +31,34 @@
   --color-gk-dark-blue-shade-10: #e5e6e9;
 
   // products
+  --color-products-logo-grey: #3f3f3f;
   --color-products-dark-blue: #011e33;
   --color-products-dark-grey: #808e99;
   --color-products-mid-grey: #d1d9dd;
   --color-products-light-grey: #f1f3f4;
+  --color-am-green: #33b161;
+  --color-am-dark-green: #087f34;
+  --color-am-light-blue: #c8e8fc;
+  --color-am-blue: #96cae6;
+  --color-consentinel-coral: #dd6a4b;
+  --color-consentinel-dark-coral: #9a2d10;
+  --color-consentinel-green: #cce6be;
+  --color-consentinel-dark-green: #aad296;
+  --color-hm-purple: #ad47c1;
+  --color-hm-dark-purple: #740a8b;
+  --color-hm-aqua: #c3e6eb;
+  --color-hm-dark-aqua: #8cc3c8;
   --color-konnekt-green: #7dc2b8;
   --color-konnekt-light-green: #c2deda;
   --color-konnekt-dark-blue: #00508b;
   --color-konnekt-dark-green: #60ada2;
   --color-radius-emerald: #1d7537;
-  --color-radius-light-orange: #fcb975;
+  --color-radius-orange: #fcb975;
   --color-radius-dark-green: #78963a;
   --color-radius-dark-emerald: #114621;
+  --color-rj-light-yellow: #fbf38c;
+  --color-rj-yellow: #e1d429;
+  --color-rj-dark-orange: #c66a23;
   --color-rm-light-apricot: #ffc8ad;
   --color-rm-apricot: #f3b394;
   --color-rm-dark-purple: #3b296d;
@@ -50,18 +68,15 @@
   --color-scepman-light-purple: #a09edb;
   --color-scepman-dark-yellow: #caa712;
   --color-scepman-dark-purple: #4f4e75;
-  --color-tp-purple: #8853bd;
-  --color-tp-light-purple: #d1b1f1;
-  --color-tp-dark-purple: #5f3a84;
-  --color-tp-dark-blue: #4083b3;
-  --color-rj-light-yellow: #fbf38c;
-  --color-rj-yellow: #e1d429;
-  --color-rj-dark-orange: #c66a23;
-  --color-uc-light-yellow: #ffdf9c;
-  --color-uc-yellow: #f5c663;
-  --color-uc-dark-petrol: #005a5f;
   --color-se-blue: #2e96e2;
   --color-se-dark-blue: #226ea6;
   --color-se-light-yellow: #f7e7a0;
   --color-se-yellow: #debf37;
+  --color-tp-purple: #8853bd;
+  --color-tp-light-purple: #d1b1f1;
+  --color-tp-dark-purple: #5f3a84;
+  --color-tp-dark-blue: #4083b3;
+  --color-uc-light-yellow: #ffdf9c;
+  --color-uc-yellow: #f5c663;
+  --color-uc-dark-petrol: #005a5f;
 }

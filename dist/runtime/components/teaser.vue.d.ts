@@ -1,43 +1,62 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        let ctaText: StringConstructor;
-        let ctaHref: StringConstructor;
-        let type: StringConstructor;
-        let link: StringConstructor;
-        let target: StringConstructor;
-        let ctaExternal: StringConstructor;
-        let thumb: StringConstructor;
-        let alt: StringConstructor;
-        let id: StringConstructor;
-        let headline: StringConstructor;
-        let headlineClasses: StringConstructor;
-        let overline: StringConstructor;
-        let logo: StringConstructor;
-        let logoAlt: StringConstructor;
-        let text: StringConstructor;
-        namespace textHtml {
-            let type_1: BooleanConstructor;
-            export { type_1 as type };
-            let _default: boolean;
-            export { _default as default };
-        }
-        namespace preset {
-            let type_2: StringConstructor;
-            export { type_2 as type };
-            let _default_1: string;
-            export { _default_1 as default };
-        }
-        let spacing: StringConstructor;
-    }
-    namespace computed {
-        function classList(): any[];
-        function computedText(): any;
-        function headlineClassesWithDefault(): any;
-    }
-    function mounted(): void;
-    namespace methods {
-        function handleClick(): void;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    ctaText: StringConstructor;
+    ctaHref: StringConstructor;
+    type: StringConstructor;
+    link: StringConstructor;
+    target: StringConstructor;
+    ctaExternal: StringConstructor;
+    thumb: StringConstructor;
+    alt: StringConstructor;
+    id: StringConstructor;
+    headline: StringConstructor;
+    headlineClasses: StringConstructor;
+    overline: StringConstructor;
+    logo: StringConstructor;
+    logoAlt: StringConstructor;
+    text: StringConstructor;
+    textHtml: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    preset: {
+        type: StringConstructor;
+        default: string;
+    };
+    spacing: StringConstructor;
+}>, {}, {}, {
+    classList(): (string | undefined)[];
+    computedText(): string | undefined;
+    headlineClassesWithDefault(): string;
+}, {
+    handleClick(): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    ctaText: StringConstructor;
+    ctaHref: StringConstructor;
+    type: StringConstructor;
+    link: StringConstructor;
+    target: StringConstructor;
+    ctaExternal: StringConstructor;
+    thumb: StringConstructor;
+    alt: StringConstructor;
+    id: StringConstructor;
+    headline: StringConstructor;
+    headlineClasses: StringConstructor;
+    overline: StringConstructor;
+    logo: StringConstructor;
+    logoAlt: StringConstructor;
+    text: StringConstructor;
+    textHtml: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    preset: {
+        type: StringConstructor;
+        default: string;
+    };
+    spacing: StringConstructor;
+}>> & Readonly<{}>, {
+    preset: string;
+    textHtml: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

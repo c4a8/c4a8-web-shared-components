@@ -1,22 +1,29 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function fillStyle(): string;
-        function strokeStyle(): string;
-    }
-    namespace props {
-        let settings: ObjectConstructor;
-        namespace color {
-            export let String: StringConstructor;
-            let _default: string;
-            export { _default as default };
-        }
-        namespace strokeColor {
-            let String_1: StringConstructor;
-            export { String_1 as String };
-            let _default_1: string;
-            export { _default_1 as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    settings: ObjectConstructor;
+    color: {
+        String: StringConstructor;
+        default: string;
+    };
+    strokeColor: {
+        String: StringConstructor;
+        default: string;
+    };
+}>, {}, {}, {
+    fillStyle(): string;
+    strokeStyle(): string;
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    settings: ObjectConstructor;
+    color: {
+        String: StringConstructor;
+        default: string;
+    };
+    strokeColor: {
+        String: StringConstructor;
+        default: string;
+    };
+}>> & Readonly<{}>, {
+    color: string;
+    strokeColor: string;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

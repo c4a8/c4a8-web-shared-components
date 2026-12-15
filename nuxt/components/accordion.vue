@@ -136,10 +136,10 @@ export default {
     if (!document) return;
 
     this.tabs = this.accordion.tabs;
-
-    this.changeExpandedStateOnAnchor();
   },
   mounted() {
+    this.changeExpandedStateOnAnchor();
+
     if (!this.accordion.tabs) return;
 
     this.selectFallbackImage();
@@ -186,7 +186,7 @@ export default {
       this.tabs[index].expanded = true;
     },
     getHash() {
-      return window.location.hash;
+      return this.$route?.hash ?? window.location.hash;
     },
     isUpperBreakpoint() {
       return !Tools.isBelowBreakpoint('md');

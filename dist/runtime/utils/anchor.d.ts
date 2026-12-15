@@ -3,6 +3,7 @@ declare class Anchor {
     static rootSelector: string;
     static instances: any[];
     static init(): void;
+    constructor(hash?: string);
     idSelector: string;
     idTarget: Element | null;
     targetSelector: string;
@@ -15,5 +16,4 @@ declare class Anchor {
     handleTargetClick(): void;
     handleClick(e: any): void;
     handleAfterClick(target: any, smooth: any): void;
-    getHash(): string;
 }

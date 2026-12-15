@@ -1,27 +1,26 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function classList(): string[];
-        function limitedResults(): any;
-    }
-    function data(): {
-        search: null;
-        store: null;
-        results: null;
-        maxResults: number;
-        searchExpanded: boolean;
-    };
-    namespace methods {
-        function handleEnter(): any;
-        function handleSearch(): void;
-        function initSearchEngine(): void;
-        function handleSearchBar(): void;
-        function handleOutsideClick(e: any): void;
-    }
-    namespace props {
-        let placeholder: StringConstructor;
-        let endpoint: StringConstructor;
-        let language: StringConstructor;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    placeholder: StringConstructor;
+    endpoint: StringConstructor;
+    language: StringConstructor;
+}>, {}, {
+    search: null;
+    store: null;
+    results: null;
+    maxResults: number;
+    searchExpanded: boolean;
+}, {
+    classList(): string[];
+    limitedResults(): any;
+}, {
+    handleEnter(): void | Promise<void>;
+    handleSearch(): void;
+    initSearchEngine(): void;
+    handleSearchBar(): void;
+    handleOutsideClick(e: any): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    placeholder: StringConstructor;
+    endpoint: StringConstructor;
+    language: StringConstructor;
+}>> & Readonly<{}>, {}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

@@ -1,19 +1,13 @@
-declare namespace _default {
-    let tagName: string;
-    function data(): {
-        expaned: boolean;
-        isVisible: boolean;
-    };
-    namespace computed {
-        function classList(): string[];
-    }
-    function mounted(): void;
-    function beforeUnmount(): void;
-    namespace methods {
-        function bindEvents(): void;
-        function unbindEvents(): void;
-        function handleClick(): void;
-        function handleScroll(): void;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<{}, {}, {
+    expaned: boolean;
+    isVisible: boolean;
+}, {
+    classList(): string[];
+}, {
+    bindEvents(): void;
+    unbindEvents(): void;
+    handleClick(): void;
+    handleScroll(): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

@@ -1,28 +1,32 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        let animation: ObjectConstructor;
-        let icon: StringConstructor;
-        let iconColor: StringConstructor;
-        let fixed: BooleanConstructor;
-        let cta: ObjectConstructor;
-        let classes: StringConstructor;
-    }
-    function data(): {
-        textAnimationStep: number;
-        isEnded: boolean;
-        isSecondLast: boolean;
-    };
-    namespace computed {
-        function animationData(): any;
-        function sequence(): any;
-        function classList(): any[];
-        function isFixed(): boolean;
-        function iconClassList(): string;
-    }
-    namespace methods {
-        function handleTextAnimationState(state: any): void;
-        function handleTextAnimationEnded(event: any): void;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    animation: ObjectConstructor;
+    icon: StringConstructor;
+    iconColor: StringConstructor;
+    fixed: BooleanConstructor;
+    cta: ObjectConstructor;
+    classes: StringConstructor;
+}>, {}, {
+    textAnimationStep: number;
+    isEnded: boolean;
+    isSecondLast: boolean;
+}, {
+    animationData(): any;
+    sequence(): any;
+    classList(): (string | undefined)[];
+    isFixed(): boolean;
+    iconClassList(): string;
+}, {
+    handleTextAnimationState(state: any): void;
+    handleTextAnimationEnded(event: any): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    animation: ObjectConstructor;
+    icon: StringConstructor;
+    iconColor: StringConstructor;
+    fixed: BooleanConstructor;
+    cta: ObjectConstructor;
+    classes: StringConstructor;
+}>> & Readonly<{}>, {
+    fixed: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

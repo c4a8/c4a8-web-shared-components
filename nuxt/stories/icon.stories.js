@@ -237,7 +237,7 @@ export const Emergency = {
 export const Check = {
   args: {
     icon: 'check',
-    color: 'var(--color-blue-jeans)',
+    color: 'var(--color-gk-fallback-blue)',
     circle: true,
     size: 'large',
     hasBackground: true,

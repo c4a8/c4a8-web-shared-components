@@ -1,24 +1,29 @@
-declare namespace _default {
-    let tagName: string;
-    namespace methods {
-        function getCheckboxId(checkbox: any): any;
-        function getCheckboxName(checkbox: any): any;
-    }
-    namespace computed {
-        function required(): any;
-        function message(): any;
-        function groupId(): any;
-    }
-    namespace props {
-        let field: ObjectConstructor;
-        namespace id {
-            let _default: null;
-            export { _default as default };
-        }
-        namespace formId {
-            let _default_1: null;
-            export { _default_1 as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    field: ObjectConstructor;
+    id: {
+        default: null;
+    };
+    formId: {
+        default: null;
+    };
+}>, {}, {}, {
+    required(): "required" | null;
+    message(): any;
+    groupId(): any;
+}, {
+    getCheckboxId(checkbox: any): any;
+    getCheckboxName(checkbox: any): any;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    field: ObjectConstructor;
+    id: {
+        default: null;
+    };
+    formId: {
+        default: null;
+    };
+}>> & Readonly<{}>, {
+    id: null;
+    formId: null;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

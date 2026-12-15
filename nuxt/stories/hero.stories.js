@@ -24,8 +24,8 @@ export const Career = {
     hero: {
       bgColor: 'var(--color-gk-dark-blue)',
       light: true,
-      lightOverline: false,
       overline: 'Karriere',
+      overlineBgColor: 'var(--color-gk-mid-blue)',
       fullscreen: true,
       animation: {
         sequence: [
@@ -48,6 +48,7 @@ export const Career = {
       },
       background: {
         icon: 'smile',
+        iconColor: 'var(--color-gk-yellow)',
       },
       cta: {
         text: 'Zu den Stellenanzeigen',
@@ -62,8 +63,8 @@ export const CareerHand = {
     hero: {
       bgColor: 'var(--color-gk-dark-blue)',
       light: true,
-      lightOverline: false,
       overline: 'Karriere',
+      overlineBgColor: 'var(--color-gk-mid-blue)',
       fullscreen: true,
       animation: {
         sequence: [
@@ -76,6 +77,7 @@ export const CareerHand = {
       },
       background: {
         icon: 'hand',
+        iconColor: 'var(--color-gk-yellow)',
       },
       cta: {
         text: 'Zu den Stellenanzeigen',
@@ -112,10 +114,10 @@ export const TextImageOffset = {
     hero: {
       bgColor: 'var(--color-gk-dark-blue)',
       light: true,
-      lightOverline: false,
       headline: 'Komm zu uns. Finde deinen Platz.',
       subline: 'Erfahrt jetzt in unserem Video, wie wir<br>Bluthochdruck-Diane helfen konnten.',
       overline: 'Karriere bei einem der führenden',
+      overlineBgColor: 'var(--color-gk-mid-blue)',
       overlineFull: true,
       background: {
         spacing: 'hero__content--large',
@@ -318,11 +320,9 @@ export const Lottie = {
 export const LottieFullscreen = {
   args: {
     hero: {
-      light: true,
-      bgColor: 'var(--color-gk-mid-blue)',
+      bgColor: 'var(--color-gk-light-blue)',
       headline: '<span class="highlight">Ihre Cloud Strategie</span>',
       headlineClasses: 'h2-font-size bold',
-      lightOverline: true,
       subline: 'Microsoft stellt die Technologie, wir die Expertise. Sie brauchen nur noch den Erfolg zu ernten.',
       shape: {
         alt: 'Shape',
@@ -379,11 +379,9 @@ export const ShapeInContentMobile = {
 export const TextShadow = {
   args: {
     hero: {
-      light: true,
-      bgColor: 'var(--color-gk-mid-blue)',
+      bgColor: 'var(--color-gk-light-blue)',
       headline: 'Ihre Cloud Strategie',
       headlineClasses: 'h2-font-size bold',
-      lightOverline: true,
       subline: 'Microsoft stellt die Technologie, wir die Expertise. Sie brauchen nur noch den Erfolg zu ernten.',
       textShadow: true,
       shape: {

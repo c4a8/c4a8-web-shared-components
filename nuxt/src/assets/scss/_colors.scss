@@ -49,7 +49,7 @@ $gray-600: #8c98a4;
   --color-konnekt-dark-blue: #00508b;
   --color-konnekt-dark-green: #60ada2;
   --color-radius-emerald: #1d7537;
-  --color-radius-light-orange: #fcb975;
+  --color-radius-orange: #fcb975;
   --color-radius-dark-green: #78963a;
   --color-radius-dark-emerald: #114621;
   --color-rm-light-apricot: #ffc8ad;
@@ -89,7 +89,13 @@ $gray-600: #8c98a4;
   --color-white-80: #{$white-80};
 
   --color-blue-lighter: #77c6ff;
-  --color-blue-jeans: #24a1fa;
+  --color-gk-fallback-blue: #24a1fa;
+
+  // deprecated aliases for renamed Figma tokens — the sites (pages, content
+  // frontmatter, i18n strings) still reference the old names; remove once they
+  // are migrated. var() values are ignored by sync-figma-tokens.mjs.
+  --color-blue-jeans: var(--color-gk-fallback-blue);
+  --color-radius-light-orange: var(--color-radius-orange);
   --color-celery: #9fc54f;
   --color-ziggurat: #bfdfe1;
   --color-frost: #edf5db;
@@ -193,7 +199,7 @@ $gray-600: #8c98a4;
 
   --color-fab-background: var(--color-gk-yellow);
 
-  --color-testimonials: var(--color-blue-jeans);
+  --color-testimonials: var(--color-gk-fallback-blue);
 
   --color-event-teaser-timing: var(--color-gk-dark-blue-shade-40);
   --color-event-teaser-timing-highlight: var(--color-gk-orange);

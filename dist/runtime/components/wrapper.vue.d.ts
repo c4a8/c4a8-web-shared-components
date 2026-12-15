@@ -1,26 +1,38 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function classList(): any[];
-    }
-    namespace props {
-        namespace hideContainer {
-            let _default: boolean;
-            export { _default as default };
-        }
-        namespace hideContainerClass {
-            let _default_1: boolean;
-            export { _default_1 as default };
-        }
-        namespace classes {
-            let _default_2: string;
-            export { _default_2 as default };
-        }
-        namespace row {
-            export let type: BooleanConstructor;
-            let _default_3: boolean;
-            export { _default_3 as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    hideContainer: {
+        default: boolean;
+    };
+    hideContainerClass: {
+        default: boolean;
+    };
+    classes: {
+        default: string;
+    };
+    row: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>, {}, {}, {
+    classList(): (string | null)[];
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    hideContainer: {
+        default: boolean;
+    };
+    hideContainerClass: {
+        default: boolean;
+    };
+    classes: {
+        default: string;
+    };
+    row: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>> & Readonly<{}>, {
+    row: boolean;
+    classes: string;
+    hideContainer: boolean;
+    hideContainerClass: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

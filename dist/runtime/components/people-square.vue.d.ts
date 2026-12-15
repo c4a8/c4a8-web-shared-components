@@ -1,41 +1,60 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        namespace grid {
-            let type: ArrayConstructor;
-            let required: boolean;
-        }
-        namespace width {
-            let type_1: NumberConstructor;
-            export { type_1 as type };
-            let _default: number;
-            export { _default as default };
-        }
-        namespace height {
-            let type_2: NumberConstructor;
-            export { type_2 as type };
-            let _default_1: number;
-            export { _default_1 as default };
-        }
-        namespace absolute {
-            let type_3: BooleanConstructor;
-            export { type_3 as type };
-            let _default_2: boolean;
-            export { _default_2 as default };
-        }
-    }
-    function data(): {
-        animatedValues: {};
-    };
-    namespace computed {
-        function peopleSquareSize(): any;
-    }
-    namespace methods {
-        function isExtended(element: any): boolean;
-        function getElementStyle(element: any, index: any): any;
-        function numberValue(n: any): any;
-        function playAnimation(n: any): void;
-    }
-    function mounted(): void;
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    grid: {
+        type: ArrayConstructor;
+        required: true;
+    };
+    width: {
+        type: NumberConstructor;
+        default: number;
+    };
+    height: {
+        type: NumberConstructor;
+        default: number;
+    };
+    absolute: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>, {}, {
+    animatedValues: {};
+}, {
+    peopleSquareSize(): number;
+}, {
+    isExtended(element: any): boolean;
+    getElementStyle(element: any, index: any): {
+        gridRowStart: any;
+        gridRowEnd: any;
+        gridColumnStart: any;
+        gridColumnEnd: any;
+    } | {
+        gridRowStart?: undefined;
+        gridRowEnd?: undefined;
+        gridColumnStart?: undefined;
+        gridColumnEnd?: undefined;
+    };
+    numberValue(n: any): any;
+    playAnimation(n: any): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    grid: {
+        type: ArrayConstructor;
+        required: true;
+    };
+    width: {
+        type: NumberConstructor;
+        default: number;
+    };
+    height: {
+        type: NumberConstructor;
+        default: number;
+    };
+    absolute: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>> & Readonly<{}>, {
+    height: number;
+    absolute: boolean;
+    width: number;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

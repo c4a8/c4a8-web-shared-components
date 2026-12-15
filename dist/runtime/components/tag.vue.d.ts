@@ -1,53 +1,69 @@
-declare namespace _default {
-    let tagName: string;
-    function data(): {
-        props: {};
-    };
-    namespace computed {
-        function classList(): any[];
-        function linkPrefix(): any;
-        function href(): string;
-        function hasIcon(): any;
-    }
-    function setup(): {
-        locale: any;
-        strategy: any;
-    };
-    namespace props {
-        namespace tag {
-            let type: StringConstructor;
-            let required: boolean;
-        }
-        namespace count {
-            let type_1: NumberConstructor;
-            export { type_1 as type };
-            let _default: null;
-            export { _default as default };
-        }
-        namespace filter {
-            let type_2: BooleanConstructor;
-            export { type_2 as type };
-            let _default_1: boolean;
-            export { _default_1 as default };
-        }
-        namespace spacing {
-            let type_3: NumberConstructor;
-            export { type_3 as type };
-            let _default_2: number;
-            export { _default_2 as default };
-        }
-        namespace classes {
-            let type_4: StringConstructor;
-            export { type_4 as type };
-            let _default_3: null;
-            export { _default_3 as default };
-        }
-        namespace variant {
-            let type_5: StringConstructor;
-            export { type_5 as type };
-            let _default_4: null;
-            export { _default_4 as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    tag: {
+        type: StringConstructor;
+        required: true;
+    };
+    count: {
+        type: NumberConstructor;
+        default: null;
+    };
+    filter: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    spacing: {
+        type: NumberConstructor;
+        default: number;
+    };
+    classes: {
+        type: StringConstructor;
+        default: null;
+    };
+    variant: {
+        type: StringConstructor;
+        default: null;
+    };
+}>, {
+    locale: any;
+    strategy: any;
+}, {
+    props: {};
+}, {
+    classList(): (string | null)[];
+    linkPrefix(): string;
+    href(): string;
+    hasIcon(): boolean;
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    tag: {
+        type: StringConstructor;
+        required: true;
+    };
+    count: {
+        type: NumberConstructor;
+        default: null;
+    };
+    filter: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    spacing: {
+        type: NumberConstructor;
+        default: number;
+    };
+    classes: {
+        type: StringConstructor;
+        default: null;
+    };
+    variant: {
+        type: StringConstructor;
+        default: null;
+    };
+}>> & Readonly<{}>, {
+    filter: boolean;
+    spacing: number;
+    classes: string;
+    variant: string;
+    count: number;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

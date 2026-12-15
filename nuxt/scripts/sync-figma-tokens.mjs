@@ -52,7 +52,10 @@ const GEN_DIR = path.join(SCSS_DIR, 'tokens');
 
 // Product token file → theme file + `--site` slug.
 const THEME_MAP = {
+  'AutopilotMonitor': { out: '_autopilot-monitor.scss', slug: 'autopilotmonitor' },
+  'Consentinel': { out: '_consentinel.scss', slug: 'consentinel' },
   'glueckkanja': { out: '_gk.scss', slug: 'gk' },
+  'HashMan': { out: '_hashman.scss', slug: 'hashman' },
   'KONNEKT': { out: '_konnekt.scss', slug: 'konnekt' },
   'RADIUSaaS': { out: '_radiusaas.scss', slug: 'radiusaas' },
   'RealMigrator': { out: '_realmigrator.scss', slug: 'realmigrator' },
@@ -60,7 +63,27 @@ const THEME_MAP = {
   'SCEPman': { out: '_scepman.scss', slug: 'scepman' },
   'Sendman': { out: '_sendman.scss', slug: 'sendman' },
   'TerraProvider': { out: '_terraprovider.scss', slug: 'terraprovider' },
-  'Unified Contacts': { out: '_unified-contacts.scss', slug: 'unifiedcontacts' },
+  'UnifiedContacts': { out: '_unified-contacts.scss', slug: 'unifiedcontacts' },
+};
+
+// Figma leaf names we deliberately keep under a different name in the code.
+// Applied when reading the base palette, so renames, palette output and theme
+// references all use the kept name. Remove an entry once the variable is
+// renamed in Figma itself.
+const FIGMA_NAME_OVERRIDES = {
+  'gk-purple': 'gk-violet',
+};
+
+// Hand-tuned values that intentionally differ from the Figma export, keyed by
+// theme slug. Figma variables cannot hold alpha, so the export resolves the
+// translucent hover whites to plain gk-white — these keep the translucency
+// (see commit "feat(cta): try color stacking").
+const THEME_VALUE_OVERRIDES = {
+  gk: {
+    '--color-primary-accent-on-surface': 'var(--color-white-50)',
+    '--color-secondary-accent-on-surface': 'var(--color-white-80)',
+    '--color-copy-on-secondary-accent-on-surface': 'var(--color-white-80)',
+  },
 };
 
 // Roots to walk when applying the rename across the codebase.
@@ -104,7 +127,8 @@ function loadBasePalette() {
     if ('$type' in node) {
       if (node.$type === 'color' && node.$value && node.$value.hex) {
         const hex = normHex(node.$value.hex);
-        const name = trail[trail.length - 1]; // leaf name, folder dropped
+        const leaf = trail[trail.length - 1]; // leaf name, folder dropped
+        const name = FIGMA_NAME_OVERRIDES[leaf] || leaf;
         const group = trail.length > 1 ? trail[0] : 'root';
         if (!hexToName.has(hex)) hexToName.set(hex, name);
         palette.push({ group, name, hex });
@@ -309,9 +333,11 @@ function regenerateThemes(hexToName, definedNames) {
     out += ':root {\n';
     out += `  --site: '${cfg.slug}';\n\n`;
     out += '  // Theme colors (Figma source of truth)\n';
+    const overrides = THEME_VALUE_OVERRIDES[cfg.slug] || {};
     for (const key of colorKeys) {
       const v = tokenValue(tok[key]);
-      out += `  ${key}: ${colorRef(v.hex, definedNames, hexToName)};\n`;
+      const value = overrides[key] || colorRef(v.hex, definedNames, hexToName);
+      out += `  ${key}: ${value};${overrides[key] ? ' // hand-tuned, see THEME_VALUE_OVERRIDES' : ''}\n`;
     }
     if (extras.length) {
       out += '\n  // SCSS-only — not yet defined in Figma\n';
@@ -358,7 +384,11 @@ function main() {
   console.log('    src/assets/scss/tokens/rename-map.json');
 
   // Names actually defined as CSS vars in _colors.scss after the rename.
-  const definedNames = new Set([...rename.values()].map((n) => n.replace(/^color-/, '')));
+  // Read from the file itself, not the rename map — on a re-run with few or no
+  // renames the themes would otherwise regress to raw hex values.
+  const definedNames = new Set(
+    [...fs.readFileSync(COLORS_FILE, 'utf8').matchAll(/--color-([\w-]+):/g)].map((m) => m[1]),
+  );
 
   console.log('\n  Regenerating theme files…');
   const themes = regenerateThemes(hexToName, definedNames);

@@ -1,5 +1,88 @@
 # Releases
 
+# Release 0.6.2
+
+- Fixes the layout of job detail pages on a direct load: with a `backUrl` the back button shows without a same-host referrer, and the page now also gets the room for it instead of putting the headline right under the navigation and the button behind it
+
+# Release 0.6.1
+
+- Fixes the job detail page on Nuxt 4.7: a prerendered page hydrates without its hash, so every job opened the first position of the Personio feed and requested `undefined.json`; the page now reads the job id from the route and redirects to its `backUrl` when there is none
+- The application modal resolves the job id when the form is submitted, so applications carry the `job_position_id` again
+- Accordion deep links, the blog tag filter and the anchor scroll read the hash from the route again
+- The job list no longer requests the unused `jobs.json`; the order comes from the `ORDER_` keywords in Personio, now regardless of case
+- Positions with a single job description, like the Initiativbewerbung, stay out of the lists; the fix is in `personioPosition.js`, commented out until the position carries a `hidden` keyword
+
+# Release 0.6.0
+
+- Adds a Nuxt layer: a site on Nuxt 4 can use the components straight from the source with `extends: ["shared-components/layer"]` and the `sharedComponents` options instead of the module entry, without the `dist/` build; with the layer from a local checkout, component changes show up in the site through hot reload
+- The layer compiles the global styles for the site's theme when the site builds and brings its own `sass`, so the sites need no Sass setup
+- Nothing changes for sites that keep the module; `dist/` stays until every site uses the layer
+
+# Release 0.5.2
+
+- Adds a `titleBold` prop to the video inner component that shows its title in bold; it reached master with release/0.5.1, which kept the version at 0.5.0
+- Moves the Nuxt peer dependency in the root lockfile from 3.21.11 to 4.7.0, which clears the Dependabot alerts on that lockfile
+
+# Release 0.5.0
+
+- Moves the module, its build and the Storybook to Nuxt 4.7 and Vite 8; sites on Nuxt 3.17 or newer keep working with it, a Nuxt 3.21 site builds the same pages as with 0.4.143
+- Turns off the modulepreload and prefetch links by default, because Vite 8 splits a site into many more small chunks and preloading all of them delayed the first paint; a site turns them back on with `disablePreloadLinks: false`
+- Removes the console calls from the client build again when nuxt-security removes loggers, since Vite 8 ignores the esbuild option nuxt-security sets
+- Pre-bundles jQuery, Slick, Bootstrap and ion-rangeslider in development, so sliders and Bootstrap scripts also work in `nuxt dev` and `storybook dev`
+- Takes the sitemap alternatives from the prerendered pages when a site turns off the sitemap's automatic i18n
+- Reads the site config from the site's root directory, which Nuxt 4 separates from the app directory
+- Starts the blog slider when its posts are already there on mount
+- Builds the Storybook deploy on Node 24, which Nuxt 4.7 needs
+- Shows the overline and icon colors of the live career page in the career stories
+
+# Release 0.4.143
+
+- Fixes the newsletter modal on smaller screens: it scrolls as an overlay, has corrected spacing below 1200px and a full width submit button below 768px
+- Adds light button and link styles for the newsletter on colored backgrounds
+- Shows an error message when an ajax form submit fails and sends every ajax form as url encoded form data
+- Adds `bgColor`, `left` and `light` props and a configurable headline `level` to the video inner component
+
+# Release 0.4.142
+
+- Lets the header's menu slide out from behind the bar, so on slow machines its lists no longer show over the logo and the menu labels while it opens
+- Fixes white text in the pricing details of a light pricing stage
+- Draws the footer's social icons as inline SVG, so the product sites no longer load the Font Awesome Brands font for them
+- Gives the footer's award seals and logos their size in the page, so the footer no longer shifts while they load
+- Describes the footer's award seals in their alt texts
+- Gives the card images an empty alt text, as the card title next to them already names them
+- Keeps the site name in the link preview title (og:title) on sites that derive it from the page title, also after their update to Unhead 2.1
+
+# Release 0.4.141
+
+- Updates the dependencies of the Storybook and module build to clear the open security alerts (Nuxt 3.21, Storybook 9.1, Nuxt Content 3.16); the components and styles the sites get are unchanged
+- Removes the unused Storybook 8 and Vite packages from the root package; their sources were removed in March
+- Carries the hero overline styles and their background color fix, which reached master after 0.4.138
+
+# Release 0.4.138
+
+- Lets an event set its own redirect after the form submit via `formNext`, and keeps a custom form's own `_next` and `eventid` fields
+- Allows turning off the Turnstile check in forms via `sharedComponents.turnstile: false`
+
+# Release 0.4.137
+
+- Adds a skip link to the main content as the first stop of the keyboard, visible only on keyboard focus, in every site language
+- Makes the language switch entries real links to the same page in the other language, so crawlers and visitors without JavaScript reach them; a click works as before
+- Names the footer's social icons for screen readers
+- Fixes the menus' aria-expanded saying "open" before the first flyout exists and after a resize into the burger menu
+
+# Release 0.4.136
+
+- Hyphenates long words in the step-list texts and titles, so they no longer break without a hyphen in narrow steps
+- Stops hyphenating short words in the step-list titles, also in Safari
+
+# Release 0.4.132
+
+- Fixes product logos and the expand chevron overflowing the mobile product navigation in Safari
+
+# Release 0.4.131
+
+- Adds an external option to the testimonial teaser that opens links leaving the website in a new tab
+
 # Release 0.4.130
 
 - Fixes image presets and header navigation state leaking between renders

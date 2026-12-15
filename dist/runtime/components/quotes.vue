@@ -50,32 +50,31 @@
     </div>
   </div>
 </template>
-<script>
-import UtilityAnimation from '../utils/utility-animation.js';
 
+<script>
+import UtilityAnimation from "../utils/utility-animation.js";
 export default {
-  tagName: 'quotes',
+  tagName: "quotes",
   props: {
     quotes: {
       type: Object,
-      required: true,
+      required: true
     },
     spacing: {
       type: String,
-      default: '',
+      default: ""
     },
     noFullscreen: {
       type: Boolean,
-      default: false,
+      default: false
     },
     overlapping: {
       type: Boolean,
-      default: true,
-    },
+      default: true
+    }
   },
   mounted() {
     if (!this.$refs.header) return;
-
     UtilityAnimation.init([this.$refs.header]);
   },
   computed: {
@@ -101,11 +100,11 @@ export default {
       return {
         rows: 0,
         centerMode: true,
-        centerPadding: this.quotesImage ? '0px' : '15px',
+        centerPadding: this.quotesImage ? "0px" : "15px",
         prevArrow: '<span class="quotes__arrow-left slick-arrow rounded-circle"></span>',
         nextArrow: '<span class="quotes__arrow-right slick-arrow rounded-circle"></span>',
         dots: this.quotes.items.length > 1,
-        dotsClass: 'slick-pagination mt-8',
+        dotsClass: "slick-pagination mt-8",
         slidesToShow: 1,
         slidesToScroll: 1,
         infinite: false,
@@ -113,21 +112,22 @@ export default {
           {
             breakpoint: 992,
             settings: {
-              slidesToShow: this.quotesSlidesToShow,
-            },
+              slidesToShow: this.quotesSlidesToShow
+            }
           },
           {
             breakpoint: 576,
             settings: {
-              slidesToShow: this.quotesSlidesToShow,
-            },
-          },
-        ],
+              slidesToShow: this.quotesSlidesToShow
+            }
+          }
+        ]
       };
-    },
-  },
+    }
+  }
 };
 </script>
+
 <style>
 .quotes {
   --color-quotes-highlight: var(--color-gk-yellow);

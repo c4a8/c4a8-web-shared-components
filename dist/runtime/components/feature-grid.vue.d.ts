@@ -1,39 +1,59 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        namespace backgroundColor {
-            export let type: StringConstructor;
-            let _default: string;
-            export { _default as default };
-        }
-        let description: StringConstructor;
-        let headline: StringConstructor;
-        namespace gridSize {
-            let type_1: NumberConstructor;
-            export { type_1 as type };
-            let _default_1: number;
-            export { _default_1 as default };
-        }
-        let image: ObjectConstructor;
-        let features: ArrayConstructor;
-        let footer: StringConstructor;
-        let centered: BooleanConstructor;
-        let headlineClasses: StringConstructor;
-        let headlineLevel: StringConstructor;
-        let headlineRowClasses: StringConstructor;
-        namespace spacing {
-            let type_2: StringConstructor;
-            export { type_2 as type };
-            let _default_2: string;
-            export { _default_2 as default };
-        }
-    }
-    function mounted(): void;
-    namespace computed {
-        function columnClass(): string;
-        function headlineRowClassesValue(): any;
-        function containerClasses(): any[];
-        function styleObject(): any;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    backgroundColor: {
+        type: StringConstructor;
+        default: string;
+    };
+    description: StringConstructor;
+    headline: StringConstructor;
+    gridSize: {
+        type: NumberConstructor;
+        default: number;
+    };
+    image: ObjectConstructor;
+    features: ArrayConstructor;
+    footer: StringConstructor;
+    centered: BooleanConstructor;
+    headlineClasses: StringConstructor;
+    headlineLevel: StringConstructor;
+    headlineRowClasses: StringConstructor;
+    spacing: {
+        type: StringConstructor;
+        default: string;
+    };
+}>, {}, {}, {
+    columnClass(): string;
+    headlineRowClassesValue(): string;
+    containerClasses(): string[];
+    styleObject(): {
+        backgroundColor: string;
+    };
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    backgroundColor: {
+        type: StringConstructor;
+        default: string;
+    };
+    description: StringConstructor;
+    headline: StringConstructor;
+    gridSize: {
+        type: NumberConstructor;
+        default: number;
+    };
+    image: ObjectConstructor;
+    features: ArrayConstructor;
+    footer: StringConstructor;
+    centered: BooleanConstructor;
+    headlineClasses: StringConstructor;
+    headlineLevel: StringConstructor;
+    headlineRowClasses: StringConstructor;
+    spacing: {
+        type: StringConstructor;
+        default: string;
+    };
+}>> & Readonly<{}>, {
+    spacing: string;
+    backgroundColor: string;
+    centered: boolean;
+    gridSize: number;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

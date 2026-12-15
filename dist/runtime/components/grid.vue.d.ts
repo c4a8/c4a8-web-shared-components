@@ -1,32 +1,40 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function headlineLevelValue(): any;
-        function headlineClassesValue(): string;
-        function style(): {
-            backgroundColor: any;
-            '--color-copy': string | null;
-            '--color-headlines': string | null;
-        };
-    }
-    function mounted(): void;
-    namespace methods {
-        function getItemStyle(index: any): string;
-    }
-    namespace props {
-        namespace items {
-            export let type: ArrayConstructor;
-            function _default(): never[];
-            export { _default as default };
-        }
-        let headline: StringConstructor;
-        let headlineLevel: StringConstructor;
-        let headlineClasses: StringConstructor;
-        namespace light {
-            let _default_1: boolean;
-            export { _default_1 as default };
-        }
-        let bgColor: StringConstructor;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    items: {
+        type: ArrayConstructor;
+        default: () => never[];
+    };
+    headline: StringConstructor;
+    headlineLevel: StringConstructor;
+    headlineClasses: StringConstructor;
+    light: {
+        default: boolean;
+    };
+    bgColor: StringConstructor;
+}>, {}, {}, {
+    headlineLevelValue(): string;
+    headlineClassesValue(): string;
+    style(): {
+        backgroundColor: string | undefined;
+        '--color-copy': string | null;
+        '--color-headlines': string | null;
+    };
+}, {
+    getItemStyle(index: any): string;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    items: {
+        type: ArrayConstructor;
+        default: () => never[];
+    };
+    headline: StringConstructor;
+    headlineLevel: StringConstructor;
+    headlineClasses: StringConstructor;
+    light: {
+        default: boolean;
+    };
+    bgColor: StringConstructor;
+}>> & Readonly<{}>, {
+    items: unknown[];
+    light: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

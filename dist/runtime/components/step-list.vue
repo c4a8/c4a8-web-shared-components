@@ -35,26 +35,28 @@
                 :style="`--utility-animation-index: ${index + 1};
                 color: ${accentColor}`"
               >
-                <div
-                  class="step-list__counter"
-                  :class="[
-                    element.step || element.img ? 'step-list__counter--manual' : '',
-                    element.overlapping ? 'step-list__counter--overlapping' : '',
-                  ]"
-                  :data-content="element.step || ''"
-                >
-                  <div v-if="element.img" class="step-list__counter-icon">
-                    <img-filter
-                      v-if="element.tint"
-                      :img="element.img"
-                      :cloudinary="element.cloudinary"
-                      :alt="element.alt"
-                    />
-                    <v-img v-else :src="element.img" :alt="element.alt" />
+                <div class="step-list__head">
+                  <div
+                    class="step-list__counter"
+                    :class="[
+                      element.step || element.img ? 'step-list__counter--manual' : '',
+                      element.overlapping ? 'step-list__counter--overlapping' : '',
+                    ]"
+                    :data-content="element.step || (element.img ? '' : index + 1)"
+                  >
+                    <div v-if="element.img" class="step-list__counter-icon">
+                      <img-filter
+                        v-if="element.tint"
+                        :img="element.img"
+                        :cloudinary="element.cloudinary"
+                        :alt="element.alt"
+                      />
+                      <v-img v-else :src="element.img" :alt="element.alt" />
+                    </div>
                   </div>
-                </div>
-                <div class="step-list__title step-list__title--no-small">
-                  {{ element.title }}
+                  <div class="step-list__title step-list__title--no-small">
+                    {{ element.title }}
+                  </div>
                 </div>
                 <div class="step-list__content font-size-1" :class="!variant ? 'light' : ''">
                   <div class="step-list__title step-list__title--no-default">
@@ -86,67 +88,65 @@
     </div>
   </div>
 </template>
-<script>
-import UtilityAnimation from '../utils/utility-animation.js';
 
+<script>
+import UtilityAnimation from "../utils/utility-animation.js";
 export default {
-  tagName: 'step-list',
+  tagName: "step-list",
   props: {
     background: {
       type: String,
-      default: 'var(--color-primary-accent)',
+      default: "var(--color-primary-accent)"
     },
     color: {
       type: String,
-      default: 'var(--color-copy-light)',
+      default: "var(--color-copy-light)"
     },
     accentColor: String,
     accentLightText: {
       type: Boolean,
-      default: false,
+      default: false
     },
     headline: {
       type: Object,
-      default: null,
+      default: null
     },
     subline: {
       type: String,
-      default: '',
+      default: ""
     },
     list: {
       type: Array,
-      required: true,
+      required: true
     },
     variant: {
       type: String,
-      default: null,
+      default: null
     },
     sticky: {
       type: Boolean,
-      default: false,
-    },
+      default: false
+    }
   },
   mounted() {
     if (!this.$refs.root) return;
-
     UtilityAnimation.init([this.$refs.root]);
-
     if (this.accentColor) {
-      this.$refs.root.style.setProperty('--color-step-list-highlight', this.accentColor);
+      this.$refs.root.style.setProperty("--color-step-list-highlight", this.accentColor);
     }
-
     this.$refs.root.style.setProperty(
-      '--color-step-list-highlight-copy',
-      this.accentLightText ? 'var(--color-copy-light)' : 'var(--color-step-list-override-copy, var(--color-copy))'
+      "--color-step-list-highlight-copy",
+      this.accentLightText ? "var(--color-copy-light)" : "var(--color-step-list-override-copy, var(--color-copy))"
     );
   },
   methods: {
     animationIndex(index, isIcon = false) {
       return index * 2 + (isIcon ? 2 : 1);
-    },
-  },
+    }
+  }
 };
 </script>
+
 <style>
 .step-list {
   padding: 6rem 0;
@@ -278,6 +278,73 @@ export default {
     --icon-rotation: 0deg;
   }
 }
+@media (min-width: 992px) {
+  .step-list:where(.step-list:not(.step-list--small)) .step-list__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    row-gap: 0;
+  }
+  .step-list:where(.step-list:not(.step-list--small)) .step-list__list-element {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    min-width: 0;
+  }
+  .step-list:where(.step-list:not(.step-list--small)) .step-list__counter::before {
+    content: attr(data-content);
+  }
+  .step-list:where(.step-list:not(.step-list--small)) .step-list__head {
+    container: step-list-head/inline-size;
+    display: grid;
+    grid-column: 1/-1;
+    grid-template-columns: fit-content(4rem) minmax(0, 1fr);
+    align-content: start;
+    min-width: 0;
+  }
+  .step-list:where(.step-list:not(.step-list--small)) .step-list__title--no-small {
+    min-width: 0;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 12 4 4;
+    -webkit-hyphenate-limit-before: 6;
+    -webkit-hyphenate-limit-after: 6;
+    -webkit-hyphenate-limit-lines: 2;
+    overflow-wrap: anywhere;
+  }
+  .step-list:where(.step-list:not(.step-list--small)) .step-list__content {
+    min-width: 0;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 12 4 4;
+    -webkit-hyphenate-limit-before: 6;
+    -webkit-hyphenate-limit-after: 6;
+    -webkit-hyphenate-limit-lines: 2;
+    overflow-wrap: break-word;
+  }
+  .step-list:where(.step-list:not(.step-list--small)) .step-list__content .cta {
+    -webkit-hyphens: manual;
+    hyphens: manual;
+  }
+  .step-list:where(.step-list:not(.step-list--small)) .step-list__counter {
+    position: relative;
+  }
+  .step-list:where(.step-list:not(.step-list--small)) .step-list__icon {
+    grid-row: 1;
+    align-self: start;
+    display: flex;
+    align-items: center;
+  }
+  @container step-list-head (width < 16rem) {
+    .step-list:where(.step-list:not(.step-list--small)) .step-list__title--no-small {
+      grid-column: 1/-1;
+      grid-row: 2;
+      align-items: flex-start;
+      margin-top: 1rem;
+      padding-left: 0;
+    }
+  }
+}
 
 .step-list__headline {
   --color-headlines: var(--step-list-color);
@@ -318,6 +385,10 @@ export default {
   padding-left: 1.5rem;
   display: flex;
   align-items: center;
+}
+
+.step-list__head {
+  display: contents;
 }
 
 .step-list__counter {

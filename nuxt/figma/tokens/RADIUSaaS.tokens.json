@@ -331,7 +331,33 @@
       ],
       "com.figma.aliasData": {
         "targetVariableId": "VariableID:e9b354ed7f8e932079b2a7ba7feb472a541bd8a6/-1:-1",
-        "targetVariableName": "products/radius-light-orange",
+        "targetVariableName": "products/radius-orange",
+        "targetVariableSetId": "VariableCollectionId:9c9a156ff1d34f478788346a6e832e7238514668/-1:-1",
+        "targetVariableSetName": "Base"
+      }
+    }
+  },
+  "--color-highlight-1": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.9882352948188782,
+        0.7254902124404907,
+        0.4588235318660736
+      ],
+      "alpha": 1,
+      "hex": "#FCB975"
+    },
+    "$extensions": {
+      "com.figma.variableId": "VariableID:4345:6907",
+      "com.figma.hiddenFromPublishing": true,
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.aliasData": {
+        "targetVariableId": "VariableID:e9b354ed7f8e932079b2a7ba7feb472a541bd8a6/-1:-1",
+        "targetVariableName": "products/radius-orange",
         "targetVariableSetId": "VariableCollectionId:9c9a156ff1d34f478788346a6e832e7238514668/-1:-1",
         "targetVariableSetName": "Base"
       }
@@ -357,7 +383,7 @@
       ],
       "com.figma.aliasData": {
         "targetVariableId": "VariableID:e9b354ed7f8e932079b2a7ba7feb472a541bd8a6/-1:-1",
-        "targetVariableName": "products/radius-light-orange",
+        "targetVariableName": "products/radius-orange",
         "targetVariableSetId": "VariableCollectionId:9c9a156ff1d34f478788346a6e832e7238514668/-1:-1",
         "targetVariableSetName": "Base"
       }
@@ -851,7 +877,7 @@
       ],
       "com.figma.aliasData": {
         "targetVariableId": "VariableID:e9b354ed7f8e932079b2a7ba7feb472a541bd8a6/-1:-1",
-        "targetVariableName": "products/radius-light-orange",
+        "targetVariableName": "products/radius-orange",
         "targetVariableSetId": "VariableCollectionId:9c9a156ff1d34f478788346a6e832e7238514668/-1:-1",
         "targetVariableSetName": "Base"
       }
@@ -931,6 +957,25 @@
         "ALL_SCOPES"
       ],
       "com.figma.type": "boolean"
+    }
+  },
+  "Color": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        1,
+        1
+      ],
+      "alpha": 1,
+      "hex": "#FFFFFF"
+    },
+    "$extensions": {
+      "com.figma.variableId": "VariableID:3300:1368",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ]
     }
   },
   "$extensions": {

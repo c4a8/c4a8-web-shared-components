@@ -1,78 +1,114 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        namespace detailColor {
-            export let type: StringConstructor;
-            let _default: string;
-            export { _default as default };
-        }
-        namespace title {
-            let type_1: StringConstructor;
-            export { type_1 as type };
-            let _default_1: string;
-            export { _default_1 as default };
-        }
-        namespace name {
-            let type_2: StringConstructor;
-            export { type_2 as type };
-            let _default_2: string;
-            export { _default_2 as default };
-        }
-        namespace location {
-            let type_3: StringConstructor;
-            export { type_3 as type };
-            let _default_3: string;
-            export { _default_3 as default };
-        }
-        namespace light {
-            let type_4: BooleanConstructor;
-            export { type_4 as type };
-            let _default_4: boolean;
-            export { _default_4 as default };
-        }
-        namespace headlineLevel {
-            let type_5: StringConstructor;
-            export { type_5 as type };
-            let _default_5: string;
-            export { _default_5 as default };
-        }
-        namespace headlineClasses {
-            let type_6: StringConstructor;
-            export { type_6 as type };
-            let _default_6: string;
-            export { _default_6 as default };
-        }
-        namespace introText {
-            let type_7: StringConstructor;
-            export { type_7 as type };
-            let _default_7: string;
-            export { _default_7 as default };
-        }
-        namespace description {
-            let type_8: StringConstructor;
-            export { type_8 as type };
-            let _default_8: string;
-            export { _default_8 as default };
-        }
-        namespace image {
-            let type_9: ObjectConstructor;
-            export { type_9 as type };
-            function _default_9(): {
-                img: string;
-                alt: string;
-            };
-            export { _default_9 as default };
-        }
-        namespace body {
-            let type_10: ObjectConstructor;
-            export { type_10 as type };
-            let _default_10: null;
-            export { _default_10 as default };
-        }
-    }
-    namespace computed {
-        function computedName(): any;
-        function computedSubline(): any;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    detailColor: {
+        type: StringConstructor;
+        default: string;
+    };
+    title: {
+        type: StringConstructor;
+        default: string;
+    };
+    name: {
+        type: StringConstructor;
+        default: string;
+    };
+    location: {
+        type: StringConstructor;
+        default: string;
+    };
+    light: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    headlineLevel: {
+        type: StringConstructor;
+        default: string;
+    };
+    headlineClasses: {
+        type: StringConstructor;
+        default: string;
+    };
+    introText: {
+        type: StringConstructor;
+        default: string;
+    };
+    description: {
+        type: StringConstructor;
+        default: string;
+    };
+    image: {
+        type: ObjectConstructor;
+        default: () => {
+            img: string;
+            alt: string;
+        };
+    };
+    body: {
+        type: ObjectConstructor;
+        default: null;
+    };
+}>, {}, {}, {
+    computedName(): string;
+    computedSubline(): string;
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    detailColor: {
+        type: StringConstructor;
+        default: string;
+    };
+    title: {
+        type: StringConstructor;
+        default: string;
+    };
+    name: {
+        type: StringConstructor;
+        default: string;
+    };
+    location: {
+        type: StringConstructor;
+        default: string;
+    };
+    light: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    headlineLevel: {
+        type: StringConstructor;
+        default: string;
+    };
+    headlineClasses: {
+        type: StringConstructor;
+        default: string;
+    };
+    introText: {
+        type: StringConstructor;
+        default: string;
+    };
+    description: {
+        type: StringConstructor;
+        default: string;
+    };
+    image: {
+        type: ObjectConstructor;
+        default: () => {
+            img: string;
+            alt: string;
+        };
+    };
+    body: {
+        type: ObjectConstructor;
+        default: null;
+    };
+}>> & Readonly<{}>, {
+    name: string;
+    body: Record<string, any>;
+    title: string;
+    description: string;
+    image: Record<string, any>;
+    location: string;
+    headlineClasses: string;
+    introText: string;
+    headlineLevel: string;
+    light: boolean;
+    detailColor: string;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

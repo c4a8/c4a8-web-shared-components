@@ -1,76 +1,101 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function classList(): string[];
-        function hasAnimationValue(): boolean;
-        function utilityAnimationStep(): "1" | null;
-        function style(): string | null;
-        function firstMedia(): any;
-        function formattedPostedAt(): any;
-        function postedAtISO(): any;
-        function truncatedContent(): any;
-        function truncatedRepostContent(): any;
-        function showReadMore(): any;
-        function showRepostReadMore(): any;
-    }
-    function mounted(): void;
-    namespace methods {
-        function hasReadMore(content: any): boolean;
-        function truncateContent(content: any): any;
-        function formatDate(date: any): any;
-        function handleClick(): void;
-    }
-    namespace props {
-        namespace author {
-            export let type: ObjectConstructor;
-            function _default(): {};
-            export { _default as default };
-        }
-        namespace postedAt {
-            let type_1: NumberConstructor;
-            export { type_1 as type };
-        }
-        namespace contentHtml {
-            let type_2: StringConstructor;
-            export { type_2 as type };
-        }
-        namespace media {
-            let type_3: ArrayConstructor;
-            export { type_3 as type };
-            function _default_1(): never[];
-            export { _default_1 as default };
-        }
-        namespace stats {
-            let type_4: ObjectConstructor;
-            export { type_4 as type };
-            function _default_2(): {};
-            export { _default_2 as default };
-        }
-        namespace postUrl {
-            let type_5: StringConstructor;
-            export { type_5 as type };
-        }
-        namespace hasAnimation {
-            let _default_3: null;
-            export { _default_3 as default };
-        }
-        namespace resharedPost {
-            let type_6: ObjectConstructor;
-            export { type_6 as type };
-            let _default_4: null;
-            export { _default_4 as default };
-        }
-        let index: NumberConstructor;
-        namespace maxContentLength {
-            let type_7: NumberConstructor;
-            export { type_7 as type };
-            let _default_5: number;
-            export { _default_5 as default };
-        }
-        namespace companyPageUrl {
-            let type_8: StringConstructor;
-            export { type_8 as type };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    author: {
+        type: ObjectConstructor;
+        default: () => {};
+    };
+    postedAt: {
+        type: NumberConstructor;
+    };
+    contentHtml: {
+        type: StringConstructor;
+    };
+    media: {
+        type: ArrayConstructor;
+        default: () => never[];
+    };
+    stats: {
+        type: ObjectConstructor;
+        default: () => {};
+    };
+    postUrl: {
+        type: StringConstructor;
+    };
+    hasAnimation: {
+        default: null;
+    };
+    resharedPost: {
+        type: ObjectConstructor;
+        default: null;
+    };
+    index: NumberConstructor;
+    maxContentLength: {
+        type: NumberConstructor;
+        default: number;
+    };
+    companyPageUrl: {
+        type: StringConstructor;
+    };
+}>, {}, {}, {
+    classList(): string[];
+    hasAnimationValue(): boolean;
+    utilityAnimationStep(): "1" | null;
+    style(): string | null;
+    firstMedia(): {} | null;
+    formattedPostedAt(): any;
+    postedAtISO(): any;
+    truncatedContent(): any;
+    truncatedRepostContent(): any;
+    showReadMore(): boolean;
+    showRepostReadMore(): boolean;
+}, {
+    hasReadMore(content: any): boolean;
+    truncateContent(content: any): any;
+    formatDate(date: any): any;
+    handleClick(): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    author: {
+        type: ObjectConstructor;
+        default: () => {};
+    };
+    postedAt: {
+        type: NumberConstructor;
+    };
+    contentHtml: {
+        type: StringConstructor;
+    };
+    media: {
+        type: ArrayConstructor;
+        default: () => never[];
+    };
+    stats: {
+        type: ObjectConstructor;
+        default: () => {};
+    };
+    postUrl: {
+        type: StringConstructor;
+    };
+    hasAnimation: {
+        default: null;
+    };
+    resharedPost: {
+        type: ObjectConstructor;
+        default: null;
+    };
+    index: NumberConstructor;
+    maxContentLength: {
+        type: NumberConstructor;
+        default: number;
+    };
+    companyPageUrl: {
+        type: StringConstructor;
+    };
+}>> & Readonly<{}>, {
+    author: Record<string, any>;
+    hasAnimation: null;
+    media: unknown[];
+    stats: Record<string, any>;
+    resharedPost: Record<string, any>;
+    maxContentLength: number;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

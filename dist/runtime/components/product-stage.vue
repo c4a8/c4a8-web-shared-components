@@ -120,8 +120,12 @@
                   class="product-stage__tab-content position-relative h-100"
                   :class="{ 'product-stage__tab-content--alternative-border': cards.tabs }"
                 >
-                  <div :class="['rounded', { 'p-2 p-lg-8': card.link, 'p-8 bg-white shadow-lg': !card.link }]">
-                    <div class="d-flex flex-column align-items-center position-relative z-index-2">
+                  <!-- Full height down to the column, so the description grows and
+                       the buttons of cards side by side share one line -->
+                  <div
+                    :class="['rounded h-100', { 'p-2 p-lg-8': card.link, 'p-8 bg-white shadow-lg': !card.link }]"
+                  >
+                    <div class="d-flex flex-column align-items-center h-100 position-relative z-index-2">
                       <h2
                         v-if="card.title"
                         :class="['font-size-3 mb-2 mb-md-6 text-center', { 'text-primary': card.link }]"
@@ -135,7 +139,7 @@
                         :href="card.cta.href"
                         :target="card.cta.target"
                         :skin="card.cta.skin"
-                        classes="align-self-center z-index-2"
+                        classes="align-self-center mt-auto z-index-2"
                       />
                     </div>
                   </div>
@@ -195,39 +199,37 @@
     />
   </div>
 </template>
+
 <script>
 export default {
-  tagName: 'product-stage',
+  tagName: "product-stage",
   props: {
     stage: Object,
     products: Object,
     light: {
       type: Boolean,
-      default: true,
-    },
+      default: true
+    }
   },
   computed: {
     shapeClasses() {
-      return this.overlapping ? 'position-absolute bottom-0 left-0 z-index-1 w-100' : 'position-relative z-index-1';
+      return this.overlapping ? "position-absolute bottom-0 left-0 z-index-1 w-100" : "position-relative z-index-1";
     },
     cardWrapperClasses() {
-      const cardBreakpoint = this.cards?.tabs ? '' : 'lg-';
-
+      const cardBreakpoint = this.cards?.tabs ? "" : "lg-";
       return [
-        'product-stage__card-wrapper',
+        "product-stage__card-wrapper",
         `col-${cardBreakpoint}` + 12 / this.cards.list.length,
-        { 'px-1 px-lg-3 nav-item': this.cards.tabs, 'mb-6 mb-md-8 mb-lg-0': !this.cards.tabs },
+        { "px-1 px-lg-3 nav-item": this.cards.tabs, "mb-6 mb-md-8 mb-lg-0": !this.cards.tabs }
       ];
     },
     bgColor() {
-      const bgColor = this.stage.bgColor || 'var(--color-primary)';
-
-      return bgColor.replace(';', '');
+      const bgColor = this.stage.bgColor || "var(--color-primary)";
+      return bgColor.replace(";", "");
     },
     cutoffBgColor() {
-      const cutoffBgColor = this.stage.cutoff.bgColor || 'var(--color-gk-light-grey)';
-
-      return cutoffBgColor.replace(';', '');
+      const cutoffBgColor = this.stage.cutoff.bgColor || "var(--color-gk-light-grey)";
+      return cutoffBgColor.replace(";", "");
     },
     shape() {
       return this.stage.shape || null;
@@ -236,16 +238,17 @@ export default {
       return this.stage.cards || null;
     },
     overlapping() {
-      return (this.cards && this.stage.headline) || this.stage.description;
-    },
+      return this.cards && this.stage.headline || this.stage.description;
+    }
   },
   methods: {
     hasLink(card) {
       return card.link ? true : false;
-    },
-  },
+    }
+  }
 };
 </script>
+
 <style>
 .product-stage__tab.active .product-stage__tab-content::before, .product-stage__tab:hover .product-stage__tab-content::before {
   background-color: var(--color-bg-grey);

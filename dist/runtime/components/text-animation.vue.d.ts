@@ -1,68 +1,62 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        let sequence: ObjectConstructor;
-        let fixed: BooleanConstructor;
-        let cta: ObjectConstructor;
-    }
-    function data(): {
-        defaultTextSize: string;
-        defaultSublineSize: string;
-        timeout: null;
-        textTimeout: null;
-        letterDelay: number;
-        sizeBasedDelay: null;
-        minDelay: number;
-        currentDelay: number;
-        lastDelay: number;
-        delayOffset: number;
-        sublineDelay: number;
-        buttonDelay: number;
-        step: number;
-        textValue: string;
-        currentSubline: string;
-        currentSublineSize: null;
-        currentTextSize: string;
-        currentText: string;
-        isEnded: boolean;
-        isSecondLast: boolean;
-        showSubline: boolean;
-        sublineValue: null;
-        isCalculated: boolean;
-        calculationStep: number;
-        calculatedMaxHeight: number;
-    };
-    namespace computed {
-        function classList(): string[];
-        function isFixed(): boolean;
-        function textClassList(): any[];
-        function sublineClassList(): any[];
-        function placeholderSublineClassList(): any[];
-        function placeholderTextClassList(): any[];
-        function placeholderCtaClassList(): string[];
-        function ctaClassList(): string[];
-        function sequenceData(): any;
-        function ctaData(): any;
-    }
-    namespace methods {
-        function getDelayByValue(value: any): void;
-        function calculateDelay(): void;
-        function showButtonAtLastRun(timeout: any): void;
-        function end(): void;
-        function next(): void;
-        function animateText(): void;
-        function resetText(): void;
-        function animate(): void;
-        function typeLetter(letter: any): void;
-        function calculateNextMaxHeight(): any;
-        function handleResize(): void;
-    }
-    function updated(): void;
-    function created(): void;
-    function beforeDestroy(): void;
-    function mounted(): void;
-    namespace watch {
-        function isCalculated(newValue: any): void;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    sequence: ObjectConstructor;
+    fixed: BooleanConstructor;
+    cta: ObjectConstructor;
+}>, {}, {
+    defaultTextSize: string;
+    defaultSublineSize: string;
+    timeout: null;
+    textTimeout: null;
+    letterDelay: number;
+    sizeBasedDelay: null;
+    minDelay: number;
+    currentDelay: number;
+    lastDelay: number;
+    delayOffset: number;
+    sublineDelay: number;
+    buttonDelay: number;
+    step: number;
+    textValue: string;
+    currentSubline: string;
+    currentSublineSize: null;
+    currentTextSize: string;
+    currentText: string;
+    isEnded: boolean;
+    isSecondLast: boolean;
+    showSubline: boolean;
+    sublineValue: null;
+    isCalculated: boolean;
+    calculationStep: number;
+    calculatedMaxHeight: number;
+}, {
+    classList(): string[];
+    isFixed(): boolean;
+    textClassList(): string[];
+    sublineClassList(): (string | null)[];
+    placeholderSublineClassList(): (string | null)[];
+    placeholderTextClassList(): string[];
+    placeholderCtaClassList(): string[];
+    ctaClassList(): string[];
+    sequenceData(): any;
+    ctaData(): any;
+}, {
+    getDelayByValue(value: any): void;
+    calculateDelay(): void;
+    showButtonAtLastRun(timeout: any): void;
+    end(): void;
+    next(): void;
+    animateText(): void;
+    resetText(): void;
+    animate(): void;
+    typeLetter(letter: any): void;
+    calculateNextMaxHeight(): true | undefined;
+    handleResize(): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    sequence: ObjectConstructor;
+    fixed: BooleanConstructor;
+    cta: ObjectConstructor;
+}>> & Readonly<{}>, {
+    fixed: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

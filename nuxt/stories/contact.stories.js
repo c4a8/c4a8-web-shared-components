@@ -264,7 +264,7 @@ export const WithQuote = {
 export const WithQuoteBgColor = {
   args: {
     onSurface: true,
-    bgColor: 'var(--color-blue-jeans)',
+    bgColor: 'var(--color-gk-fallback-blue)',
     color: 'var(--color-copy)',
     boxBgColor: 'var(--color-gk-violet)',
     boxColor: 'var(--color-gk-white)',
@@ -362,7 +362,7 @@ export const Small = {
     collapsed: true,
     color: 'var(--color-black)',
     boxBgColor: 'var(--color-gk-yellow)',
-    quoteColor: 'var(--color-blue-jeans)',
+    quoteColor: 'var(--color-gk-fallback-blue)',
     contact: {
       headline: 'Jetzt Gesprächstermin vereinbaren',
       level: 'h2',

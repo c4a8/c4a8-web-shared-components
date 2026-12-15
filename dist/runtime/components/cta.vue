@@ -19,14 +19,13 @@
 </template>
 
 <script>
-import State from '../utils/state.js';
-import Tools from '../utils/tools.js';
-
+import State from "../utils/state.js";
+import Tools from "../utils/tools.js";
 export default {
-  tagName: 'cta',
+  tagName: "cta",
   computed: {
     tag() {
-      return this.href || this.alternativeHref || this.target ? 'a' : 'button';
+      return this.href || this.alternativeHref || this.target ? "a" : "button";
     },
     hasIcon() {
       return this.link || this.externalValue || this.icon || this.downloadValue;
@@ -40,92 +39,85 @@ export default {
     classList() {
       return [
         `${this.baseClass} ${this.innerSkin}`,
-        this.classes ? this.classes : '',
-        this.download ? 'cta--download' : '',
-        this.external ? 'cta--external' : '',
-        this.icon ? `cta--has-icon cta--icon-${this.icon}` : '',
-        Tools.isTrue(this.reversed) === true ? 'cta--reversed' : '',
-        Tools.isTrue(this.monochrome) === true ? 'cta--monochrome' : '',
-        Tools.isTrue(this.small) === true ? 'cta--small' : '',
-        this.link && Tools.isTrue(this.active) === true ? State.ACTIVE : '',
-        Tools.isTrue(this.loading) ? State.LOADING : '',
-        Tools.isTrue(this.hasBackground) === true ? 'cta--has-background' : '',
-        this.onSurface ? State.ON_SURFACE : '',
-        'vue-component',
+        this.classes ? this.classes : "",
+        this.download ? "cta--download" : "",
+        this.external ? "cta--external" : "",
+        this.icon ? `cta--has-icon cta--icon-${this.icon}` : "",
+        Tools.isTrue(this.reversed) === true ? "cta--reversed" : "",
+        Tools.isTrue(this.monochrome) === true ? "cta--monochrome" : "",
+        Tools.isTrue(this.small) === true ? "cta--small" : "",
+        this.link && Tools.isTrue(this.active) === true ? State.ACTIVE : "",
+        Tools.isTrue(this.loading) ? State.LOADING : "",
+        Tools.isTrue(this.hasBackground) === true ? "cta--has-background" : "",
+        this.onSurface ? State.ON_SURFACE : "",
+        "vue-component"
       ];
     },
     innerSkin() {
       if (this.link) {
-        return this.skin ? this.skin : '';
+        return this.skin ? this.skin : "";
       } else {
-        return this.skin ? `btn-${this.skin}` : 'btn-primary';
+        return this.skin ? `btn-${this.skin}` : "btn-primary";
       }
     },
     innerWidth() {
       if (this.width) {
         return this.width;
       } else {
-        return `w-100 ${this.grow ? '' : 'w-lg-auto'}`;
+        return `w-100 ${this.grow ? "" : "w-lg-auto"}`;
       }
     },
     baseClass() {
       let baseClass = this.$.type.tagName;
-
       if (this.link) {
-        baseClass += ' link';
+        baseClass += " link";
       } else {
-        baseClass += ' btn ' + this.innerWidth;
+        baseClass += " btn " + this.innerWidth;
       }
-
       return baseClass;
     },
     iconName() {
       let iconName;
-
       if (this.icon) {
         iconName = this.icon;
       } else if (this.externalValue) {
-        iconName = 'arrow-external';
+        iconName = "arrow-external";
       } else if (this.downloadValue) {
-        iconName = 'arrow-external';
+        iconName = "arrow-external";
       } else if (this.link) {
-        iconName = 'arrow';
+        iconName = "arrow";
       }
       return iconName;
     },
     targetValue() {
-      return this.externalValue ? '_blank' : this.target;
+      return this.externalValue ? "_blank" : this.target;
     },
     sizeValue() {
-      return 'medium';
-    },
+      return "medium";
+    }
   },
   methods: {
     handleClick(e) {
       if (!this.javascript) return;
-
       e.preventDefault();
-
-      const functionName = this.javascript.split('(')[0];
-      const params = this.javascript.match(/\(([^)]+)\)/)[1].replace(/'/g, '');
-
+      const functionName = this.javascript.split("(")[0];
+      const params = this.javascript.match(/\(([^)]+)\)/)[1].replace(/'/g, "");
       if (!window[functionName]) return console.debug(`Function ${functionName} not found.`);
-
       window[functionName](params);
-    },
+    }
   },
   props: {
     href: {
-      default: null,
+      default: null
     },
     button: Boolean,
     text: String,
     analytics: {
-      default: null,
+      default: null
     },
     link: Boolean,
     external: {
-      default: null,
+      default: null
     },
     skin: String,
     width: String,
@@ -133,47 +125,48 @@ export default {
     type: String,
     target: String,
     alternativeHref: {
-      default: null,
+      default: null
     },
     trigger: String,
     triggerId: String,
     icon: String,
     download: {
-      default: null,
+      default: null
     },
     reversed: {
-      default: null,
+      default: null
     },
     monochrome: {
-      default: null,
+      default: null
     },
     small: {
-      default: null,
+      default: null
     },
     active: {
-      default: null,
+      default: null
     },
     classes: {
-      default: '',
-      type: String,
+      default: "",
+      type: String
     },
     loading: {
-      default: null,
+      default: null
     },
     hasBackground: {
-      default: null,
+      default: null
     },
     javascript: {
       default: null,
-      type: String,
+      type: String
     },
     onSurface: {
       default: null,
-      type: Boolean,
-    },
-  },
+      type: Boolean
+    }
+  }
 };
 </script>
+
 <style>
 :root {
   --cta-loading-spacing: 3rem;
@@ -243,7 +236,6 @@ export default {
   --cta-btn-color: var(--color-primary-accent-on-surface);
   --cta-copy-color: var(--color-copy-on-primary-accent-on-surface);
   --cta-background-accent-color: var(--cta-btn-color);
-  --cta-background-color: var(--cta-btn-color);
 }
 .hover__parent:hover .cta.btn-primary.on-surface::after,
 .shared-components .cta:hover.btn-primary.on-surface::after {
@@ -447,6 +439,38 @@ export default {
   transform: translateY(-50%) rotate(135deg) scale(0.75);
 }
 
+.surface-light-blue {
+  --color-primary-accent-on-surface: color-mix(in srgb, var(--color-gk-white) 50%, var(--color-gk-light-blue));
+}
+
+.surface-mid-blue {
+  --color-primary-accent-on-surface: color-mix(in srgb, var(--color-gk-white) 50%, var(--color-gk-mid-blue));
+}
+
+.surface-violet {
+  --color-copy-on-primary-on-surface: var(--color-gk-violet);
+  --color-primary-accent-on-surface: color-mix(in srgb, var(--color-gk-white) 80%, var(--color-gk-violet));
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-violet);
+}
+
+.surface-red {
+  --color-copy-on-primary-on-surface: var(--color-gk-red);
+  --color-primary-accent-on-surface: color-mix(in srgb, var(--color-gk-white) 80%, var(--color-gk-red));
+  --color-copy-on-primary-accent-on-surface: #c2390f;
+}
+
+.surface-green,
+.surface-yellow {
+  --color-primary-on-surface: var(--color-gk-mid-blue);
+  --color-copy-on-primary-on-surface: var(--color-gk-white);
+  --color-primary-accent-on-surface: #00508b;
+  --color-copy-on-primary-accent-on-surface: var(--color-gk-white);
+  --color-secondary-on-surface: var(--color-gk-mid-blue);
+  --color-copy-on-secondary-on-surface: var(--color-gk-mid-blue);
+  --color-secondary-accent-on-surface: #00508b;
+  --color-copy-on-secondary-accent-on-surface: #00508b;
+}
+
 .shared-components .cta {
   --cta-background-accent-color: transparent;
   --cta-copy-color: var(--color-primary);
@@ -497,7 +521,7 @@ export default {
   background-size: 200% 100%;
   background-position: right bottom;
   opacity: 0;
-  transition: background 0.5s cubic-bezier(0.19, 1, 0.2, 1);
+  transition: background 0.4s ease;
 }
 @media (min-width: 992px) {
   .shared-components .cta.btn-primary.is-light-lg {
@@ -531,7 +555,7 @@ export default {
   right: 0;
   height: 100%;
   display: block;
-  transition: background 0.5s cubic-bezier(0.19, 1, 0.2, 1);
+  transition: background 0.4s ease;
 }
 .shared-components .cta.btn-secondary.cta--has-background {
   background-color: rgba(255, 255, 255, 0.9);
@@ -558,7 +582,7 @@ export default {
   background-size: 200% 100%;
   background-position: right bottom;
   opacity: 0;
-  transition: background 0.5s cubic-bezier(0.19, 1, 0.2, 1);
+  transition: background 0.4s ease;
 }
 @media (min-width: 992px) {
   .shared-components .cta.btn-secondary.is-light-lg {
@@ -583,7 +607,7 @@ export default {
     background-size: 200% 100%;
     background-position: right bottom;
     opacity: 0;
-    transition: background 0.5s cubic-bezier(0.19, 1, 0.2, 1);
+    transition: background 0.4s ease;
   }
 }
 .shared-components .cta.btn-secondary.on-surface {

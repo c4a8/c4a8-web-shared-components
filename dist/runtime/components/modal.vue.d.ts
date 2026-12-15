@@ -1,71 +1,103 @@
-declare namespace _default {
-    let tagName: string;
-    namespace computed {
-        function modalErrorValue(): any;
-        function classList(): string[];
-        function dialogClassList(): string[];
-        function settings(): any;
-        function isCenterSlim(): () => boolean;
-        function modal(): any;
-        function centerValue(): boolean;
-        function slimValue(): boolean;
-        function loadingValue(): true | null;
-        function notificationValue(): boolean;
-        function size(): "small" | null;
-        function hasCircleAndHover(): boolean;
-        function circle(): () => boolean;
-        function hover(): () => boolean;
-        function bodyClasses(): (string | null)[];
-    }
-    function mounted(): void;
-    function unmounted(): void;
-    namespace methods {
-        function isModalOpen(): boolean;
-        function setModalMode(mode: any): void;
-        function handleClose(): void;
-        function bindEvents(): void;
-        function handleMutation(): void;
-        function handleLoading(e: any): void;
-        function openModal(): void;
-    }
-    function data(): {
-        observer: null;
-        loading: boolean;
-    };
-    namespace props {
-        let application: BooleanConstructor;
-        let form: ObjectConstructor;
-        let success: ObjectConstructor;
-        let clientName: StringConstructor;
-        let apiUrl: StringConstructor;
-        let jobId: StringConstructor;
-        let modalId: StringConstructor;
-        namespace slim {
-            let _default: null;
-            export { _default as default };
-        }
-        namespace show {
-            let _default_1: null;
-            export { _default_1 as default };
-        }
-        namespace center {
-            let _default_2: null;
-            export { _default_2 as default };
-        }
-        namespace notification {
-            let _default_3: null;
-            export { _default_3 as default };
-        }
-        let apiKey: StringConstructor;
-        let mockApplyUrl: StringConstructor;
-        let mockDocumentsUrl: StringConstructor;
-        let modalError: ObjectConstructor;
-        let content: StringConstructor;
-        namespace light {
-            export let type: BooleanConstructor;
-            let _default_4: boolean;
-            export { _default_4 as default };
-        }
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    application: BooleanConstructor;
+    form: ObjectConstructor;
+    success: ObjectConstructor;
+    clientName: StringConstructor;
+    apiUrl: StringConstructor;
+    jobId: StringConstructor;
+    modalId: StringConstructor;
+    slim: {
+        default: null;
+    };
+    show: {
+        default: null;
+    };
+    center: {
+        default: null;
+    };
+    notification: {
+        default: null;
+    };
+    apiKey: StringConstructor;
+    mockApplyUrl: StringConstructor;
+    mockDocumentsUrl: StringConstructor;
+    modalError: ObjectConstructor;
+    content: StringConstructor;
+    light: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>, {}, {
+    observer: null;
+    loading: boolean;
+}, {
+    modalErrorValue(): any;
+    classList(): string[];
+    dialogClassList(): string[];
+    settings(): {
+        'data-client-name': string | null;
+        'data-api-url': string | null;
+        'data-job-id': string | null;
+        'data-modal-id': string | null;
+        'data-api-key': string | null;
+        'data-mock-apply-url': string | null;
+        'data-mock-documents-url': string | null;
+    };
+    isCenterSlim(): boolean;
+    modal(): unknown;
+    centerValue(): boolean;
+    slimValue(): boolean;
+    loadingValue(): true | null;
+    notificationValue(): boolean;
+    size(): "small" | null;
+    hasCircleAndHover(): boolean;
+    circle(): boolean;
+    hover(): boolean;
+    bodyClasses(): (string | null)[];
+}, {
+    isModalOpen(): boolean;
+    setModalMode(mode: any): void;
+    handleClose(): void;
+    bindEvents(): void;
+    handleMutation(): void;
+    handleLoading(e: any): void;
+    openModal(): void;
+}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    application: BooleanConstructor;
+    form: ObjectConstructor;
+    success: ObjectConstructor;
+    clientName: StringConstructor;
+    apiUrl: StringConstructor;
+    jobId: StringConstructor;
+    modalId: StringConstructor;
+    slim: {
+        default: null;
+    };
+    show: {
+        default: null;
+    };
+    center: {
+        default: null;
+    };
+    notification: {
+        default: null;
+    };
+    apiKey: StringConstructor;
+    mockApplyUrl: StringConstructor;
+    mockDocumentsUrl: StringConstructor;
+    modalError: ObjectConstructor;
+    content: StringConstructor;
+    light: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>> & Readonly<{}>, {
+    show: null;
+    center: null;
+    light: boolean;
+    application: boolean;
+    slim: null;
+    notification: null;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

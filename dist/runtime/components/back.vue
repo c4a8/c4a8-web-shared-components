@@ -5,46 +5,45 @@
 </template>
 
 <script>
-import State from '../utils/state.js';
-
+import State from "../utils/state.js";
 export default {
-  name: 'back',
+  name: "back",
   props: {
     classes: {
       type: String,
-      default: '',
+      default: ""
     },
     // target for direct entries (no same-host referrer, e.g. a shared deep link):
     // instead of hiding, the button navigates here
     fallback: {
       type: String,
-      default: '',
-    },
+      default: ""
+    }
   },
   data() {
     return {
       State,
       canGoBack: false,
-      hasInternalHistory: false,
+      hasInternalHistory: false
     };
   },
   mounted() {
     this.hasInternalHistory = document.referrer.indexOf(document.location.host) !== -1;
-    this.canGoBack = this.hasInternalHistory || this.fallback !== '';
+    this.canGoBack = this.hasInternalHistory || this.fallback !== "";
   },
   methods: {
     handleClick(e) {
       e.stopImmediatePropagation();
-
       if (this.hasInternalHistory) {
         window.history.back();
       } else if (this.fallback) {
         window.location.href = this.fallback;
       }
-    },
-  },
+    }
+  }
 };
 </script>
+
 <style>
 .back {
   position: relative;

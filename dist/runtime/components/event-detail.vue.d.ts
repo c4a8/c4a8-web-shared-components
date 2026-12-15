@@ -1,67 +1,117 @@
-declare namespace _default {
-    let tagName: string;
-    namespace props {
-        namespace detailColor {
-            export let type: StringConstructor;
-            let _default: string;
-            export { _default as default };
-        }
-        namespace detailShapeColor {
-            let type_1: StringConstructor;
-            export { type_1 as type };
-            let _default_1: string;
-            export { _default_1 as default };
-        }
-        let headlineText: StringConstructor;
-        let author: ArrayConstructor;
-        namespace headlineLevel {
-            let type_2: StringConstructor;
-            export { type_2 as type };
-            let _default_2: string;
-            export { _default_2 as default };
-        }
-        namespace headlineClasses {
-            let type_3: StringConstructor;
-            export { type_3 as type };
-            let _default_3: string;
-            export { _default_3 as default };
-        }
-        let form: ObjectConstructor;
-        let image: ObjectConstructor;
-        let teaserImage: ObjectConstructor;
-        let badge: ObjectConstructor;
-        namespace showBadge {
-            let type_4: BooleanConstructor;
-            export { type_4 as type };
-            let _default_4: boolean;
-            export { _default_4 as default };
-        }
-        let moment: StringConstructor;
-        let time: StringConstructor;
-        namespace lang {
-            let type_5: StringConstructor;
-            export { type_5 as type };
-            let _default_5: string;
-            export { _default_5 as default };
-        }
-        let body: ObjectConstructor;
-        let content: ObjectConstructor;
-        let bottomText: StringConstructor;
-        let price: StringConstructor;
-        namespace odooForm {
-            let type_6: BooleanConstructor;
-            export { type_6 as type };
-            let _default_6: boolean;
-            export { _default_6 as default };
-        }
-    }
-    namespace computed {
-        function hasContent(): any;
-        function introData(): any;
-        function contentData(): any;
-        function headlineLevelComputed(): any;
-        function headlineClassesComputed(): string;
-        function stickyOptions(): string;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
+declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
+    detailColor: {
+        type: StringConstructor;
+        default: string;
+    };
+    detailShapeColor: {
+        type: StringConstructor;
+        default: string;
+    };
+    headlineText: StringConstructor;
+    author: ArrayConstructor;
+    headlineLevel: {
+        type: StringConstructor;
+        default: string;
+    };
+    headlineClasses: {
+        type: StringConstructor;
+        default: string;
+    };
+    form: ObjectConstructor;
+    image: ObjectConstructor;
+    teaserImage: ObjectConstructor;
+    badge: ObjectConstructor;
+    showBadge: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    moment: StringConstructor;
+    time: StringConstructor;
+    lang: {
+        type: StringConstructor;
+        default: string;
+    };
+    body: ObjectConstructor;
+    content: ObjectConstructor;
+    bottomText: StringConstructor;
+    price: StringConstructor;
+    odooForm: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>, {}, {}, {
+    hasContent(): Record<string, any> | undefined;
+    introData(): {
+        badge: Record<string, any> | undefined;
+        image: Record<string, any> | undefined;
+        moment: string | undefined;
+        time: string | undefined;
+        price: string | undefined;
+        headlineText: string | undefined;
+        headlineClasses: string;
+        name: unknown[] | undefined;
+        showBadge: boolean;
+    };
+    contentData(): {
+        headline: any;
+        intro: any;
+        paragraphs: any;
+        bulletpoints: any;
+        headlineLevel: string;
+        headlineClasses: string;
+    };
+    headlineLevelComputed(): string;
+    headlineClassesComputed(): string;
+    stickyOptions(): string;
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{
+    detailColor: {
+        type: StringConstructor;
+        default: string;
+    };
+    detailShapeColor: {
+        type: StringConstructor;
+        default: string;
+    };
+    headlineText: StringConstructor;
+    author: ArrayConstructor;
+    headlineLevel: {
+        type: StringConstructor;
+        default: string;
+    };
+    headlineClasses: {
+        type: StringConstructor;
+        default: string;
+    };
+    form: ObjectConstructor;
+    image: ObjectConstructor;
+    teaserImage: ObjectConstructor;
+    badge: ObjectConstructor;
+    showBadge: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+    moment: StringConstructor;
+    time: StringConstructor;
+    lang: {
+        type: StringConstructor;
+        default: string;
+    };
+    body: ObjectConstructor;
+    content: ObjectConstructor;
+    bottomText: StringConstructor;
+    price: StringConstructor;
+    odooForm: {
+        type: BooleanConstructor;
+        default: boolean;
+    };
+}>> & Readonly<{}>, {
+    lang: string;
+    headlineClasses: string;
+    headlineLevel: string;
+    showBadge: boolean;
+    detailColor: string;
+    detailShapeColor: string;
+    odooForm: boolean;
+}, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

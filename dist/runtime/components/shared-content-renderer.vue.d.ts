@@ -1,33 +1,28 @@
-declare namespace _default {
-    let tagName: string;
-    let inheritAttrs: boolean;
-    namespace components {
-        export { ContentNode };
-    }
-    namespace computed {
-        function isStorybook(): boolean;
-        function value(): any;
-        function tag(): any;
-        function computedClass(): any;
-        function bodyNodes(): any;
-    }
-}
+declare const _default: typeof __VLS_export;
 export default _default;
-declare namespace ContentNode {
-    let name: string;
-    namespace props {
-        namespace node {
-            let type: (ArrayConstructor | StringConstructor)[];
-            let required: boolean;
-        }
-    }
-    namespace methods {
-        function getNodeTag(node: any): any;
-        function getNodeAttrs(node: any): any;
-        function getNodeClass(node: any): any;
-        function getNodeChildren(node: any): any[];
-        function isKramdownAttr(child: any): boolean;
-        function renderNode(node: any): any;
-    }
-    function render(): any;
-}
+declare const __VLS_export: import("vue").DefineComponent<{}, {}, {}, {
+    isStorybook(): boolean;
+    value(): unknown;
+    tag(): {};
+    computedClass(): import("vue").ClassValue;
+    bodyNodes(): any;
+}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {
+    ContentNode: {
+        name: string;
+        props: {
+            node: {
+                type: (ArrayConstructor | StringConstructor)[];
+                required: boolean;
+            };
+        };
+        methods: {
+            getNodeTag(node: any): any;
+            getNodeAttrs(node: any): any;
+            getNodeClass(node: any): any;
+            getNodeChildren(node: any): any[];
+            isKramdownAttr(child: any): boolean;
+            renderNode(node: any): any;
+        };
+        render(): any;
+    };
+}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

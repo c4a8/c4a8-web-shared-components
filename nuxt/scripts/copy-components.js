@@ -81,3 +81,5 @@ const copyFiles = (source, destination, extensions, recursive) => {
 directories.forEach(({ source, destination, extensions, recursive }) => {
   copyFiles(source, destination, extensions, recursive);
 });
+
+fs.copyFileSync(path.join(__dirname, '../plugin.js'), path.join(__dirname, '../src/runtime/plugin.js'));

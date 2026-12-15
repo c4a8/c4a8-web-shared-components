@@ -33,6 +33,33 @@ update your distribution files and therefore reload your site by:
 npm run update
 ```
 
+# Nuxt layer
+
+Sites on Nuxt 4 can use the components straight from the source as a Nuxt layer, without the `dist/` build. In the site's `nuxt.config.js`, replace the `["shared-components", { … }]` entry in `modules` with:
+
+```js
+extends: [process.env.SHARED_COMPONENTS_LAYER || "shared-components/layer"],
+sharedComponents: {
+  theme: "gk",
+  requireEventDetailPage: true,
+  turnstile: false,
+},
+```
+
+The options are the same as the module's. The layer registers the same components, pages, layouts, composables and plugin as the module and compiles the global styles for the site's theme when the site builds. The site needs no Sass setup of its own; `sass` comes with this package.
+
+Files from this package are imported through the `#shared-components` alias, which points at the `nuxt/` folder, for example `#shared-components/src/assets/fonts/miriam-libre-v13-latin-700.woff2?url` or `#shared-components/utils/cloudinary.js`.
+
+To develop against a local checkout, run `npm ci` in its `nuxt/` folder once, then start the site with the path to the checkout's `layer/` folder:
+
+```
+SHARED_COMPONENTS_LAYER=../c4a8-web-shared-components/layer npm run dev
+```
+
+Changes to components then show up in the site through hot reload, without `npm run update`.
+
+Until every site uses the layer, `dist/` stays: run `npm run update` and commit `dist/` as before.
+
 # New Patch // New Version
 
 To force the sites that consume this nuxt module to update and use your changed
