@@ -87,6 +87,7 @@
                 :inTransition="inTransition"
                 :renderMegaMenu="renderMegaMenu"
                 :crawlableMenus="crawlableMenus"
+                :openSourceText="openSourceText"
                 ref="headerItem"
               ></v-header-item>
             </ul>

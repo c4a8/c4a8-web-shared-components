@@ -990,6 +990,7 @@ declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractP
     initEvents: string[];
     renderMegaMenu: boolean;
     languageListExpanded: boolean;
+    openSourceText: string;
 }, {
     classList(): string[];
     secondaryNavigationClassList(): any[];
