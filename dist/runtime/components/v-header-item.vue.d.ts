@@ -18,6 +18,7 @@ declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractP
     inTransition: BooleanConstructor;
     renderMegaMenu: BooleanConstructor;
     crawlableMenus: BooleanConstructor;
+    openSourceText: StringConstructor;
 }>, {}, {}, {
     navigation(): Record<string, any> | undefined;
 }, {
@@ -49,6 +50,7 @@ declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractP
     inTransition: BooleanConstructor;
     renderMegaMenu: BooleanConstructor;
     crawlableMenus: BooleanConstructor;
+    openSourceText: StringConstructor;
 }>> & Readonly<{}>, {
     inTransition: boolean;
     renderMegaMenu: boolean;
