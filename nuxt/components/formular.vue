@@ -352,7 +352,14 @@ export default {
     getId(field) {
       return Form.getScopedId(this.formId, this.getFieldId(field));
     },
+    // Radios teilen sich einen Namen. Bislang war das die id des ersten Radios,
+    // womit die Gruppe unter einem Optionsnamen ankam. Liegt eine id auf dem
+    // Feld selbst, gewinnt die: so bestimmt die Seite, unter welchem Feldnamen
+    // die Auswahl verschickt wird. getId bleibt unberuehrt, damit DOM-ids,
+    // data-form-group, Validierung und Styles unveraendert greifen.
     getName(field) {
+      if (field?.radios && field?.id) return field.id;
+
       return this.getFieldId(field);
     },
     updateAction(newAction) {

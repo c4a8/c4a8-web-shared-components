@@ -25,6 +25,7 @@
         type="radio"
         :name="name"
         :id="idValue"
+        :value="valueAttribute"
         :data-form-group="group"
         :required="required"
         @change="changed(radio)"
@@ -48,6 +49,12 @@ export default {
     },
     idValue() {
       return this.id ? this.id : this.radio.id;
+    },
+    // Ohne value-Attribut schickt ein Radio nur 'on', die Auswahl waere also
+    // nicht erkennbar. radio.value erlaubt einen von der id abweichenden Wert,
+    // etwa den Optionswert eines Personio-Attributs.
+    valueAttribute() {
+      return this.radio?.value ?? this.radio?.id;
     },
   },
   props: {

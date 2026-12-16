@@ -640,15 +640,24 @@ class Form extends BaseComponent {
   }
 
   static getFields(form, data) {
-    const inputs = form.querySelectorAll('input[type="text"], input[type="email"], textarea');
+    const inputs = form.querySelectorAll('input[type="text"], input[type="email"], input[type="radio"], textarea');
     for (let i = 0; i < inputs.length; i++) {
       const input = inputs[i];
 
       if (this.isOptionalInputInvisible(input)) continue;
 
+      // Von einer Radio-Gruppe traegt nur das gewaehlte Radio einen Wert, die
+      // uebrigen wuerden den Payload mit leeren Eintraegen fluten.
+      if (input.type === 'radio' && !input.checked) continue;
+
       let value;
 
-      if (input.type === 'text' || input.type === 'email' || input.tagName === 'TEXTAREA') {
+      if (
+        input.type === 'text' ||
+        input.type === 'email' ||
+        input.type === 'radio' ||
+        input.tagName === 'TEXTAREA'
+      ) {
         value = input.value;
       } else {
         // TODO handle select

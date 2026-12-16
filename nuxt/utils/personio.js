@@ -243,6 +243,11 @@ class Personio {
   getMappedFieldName(name) {
     let mappedName;
 
+    // Feldnamen, die schon eine Personio-Attribut-id sind, gehen unveraendert
+    // raus. Sonst wuerde aus attribute_3840073 ein
+    // custom_attribute_attribute_3840073, das Personio nicht kennt.
+    if (/^(custom_)?attribute_\d+$/.test(name)) return name;
+
     switch (name) {
       case 'salary':
         mappedName = 'salary_expectations';
