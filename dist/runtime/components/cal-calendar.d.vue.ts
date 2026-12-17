@@ -58,9 +58,9 @@ declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractP
     };
 }>> & Readonly<{}>, {
     show: boolean;
+    layout: string;
     calendarId: string;
     calLink: string;
     lightBrandColor: string;
     darkBrandColor: string;
-    layout: string;
 }, {}, {}, {}, string, import("vue").ComponentProvideOptions, true, {}, any>;

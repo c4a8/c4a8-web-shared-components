@@ -10,6 +10,7 @@ declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractP
     otherName(): string;
     required(): "required" | null;
     idValue(): any;
+    valueAttribute(): any;
 }, {
     changed(radio: any): void;
 }, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<import("vue").ExtractPropTypes<{

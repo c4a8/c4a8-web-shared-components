@@ -243,6 +243,15 @@ class Personio {
   getMappedFieldName(name) {
     let mappedName;
 
+    // Individuelle Personio-Attribute heissen in der API custom_attribute_<id>.
+    // Seiten duerfen sie als attribute_<id> oder voll ausgeschrieben angeben,
+    // beides landet hier auf dem API-Namen. Ohne diesen Zweig wuerde der
+    // default unten ein zweites Prefix anhaengen:
+    // custom_attribute_attribute_3840073.
+    const customAttribute = name.match(/^(?:custom_)?attribute_(\d+)$/);
+
+    if (customAttribute) return `custom_attribute_${customAttribute[1]}`;
+
     switch (name) {
       case 'salary':
         mappedName = 'salary_expectations';
