@@ -44,6 +44,14 @@ import User from './icons/user.vue';
 import Quote from './icons/quote.vue';
 import World from './icons/world.vue';
 import WorldDetailed from './icons/world-detailed.vue';
+// Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com
+// License - https://fontawesome.com/license/free (Icons: CC BY 4.0) Copyright 2023 Fonticons, Inc.
+import Envelope from './icons/envelope.vue';
+import Github from './icons/github.vue';
+import Linkedin from './icons/linkedin.vue';
+import Play from './icons/play.vue';
+import XTwitter from './icons/x-twitter.vue';
+import Youtube from './icons/youtube.vue';
 
 export default {
   components: {
@@ -60,11 +68,14 @@ export default {
     'computer-shield': defineAsyncComponent({ suspensible: false, hydrate: hydrateOnIdle(), loader: () => import('./icons/computer-shield.vue') }),
     'email-action-unread': EmailActionUnread,
     emergency: defineAsyncComponent({ suspensible: false, hydrate: hydrateOnIdle(), loader: () => import('./icons/emergency.vue') }),
+    envelope: Envelope,
     expand: Expand,
+    github: Github,
     grid: defineAsyncComponent({ suspensible: false, hydrate: hydrateOnIdle(), loader: () => import('./icons/grid-icon.vue') }),
     hand: defineAsyncComponent({ suspensible: false, hydrate: hydrateOnIdle(), loader: () => import('./icons/hand.vue') }),
     'image-credits': ImageCredits,
     info: Info,
+    linkedin: Linkedin,
     'list-view': defineAsyncComponent({ suspensible: false, hydrate: hydrateOnIdle(), loader: () => import('./icons/list-view.vue') }),
     magnifier: defineAsyncComponent({ suspensible: false, hydrate: hydrateOnIdle(), loader: () => import('./icons/magnifier.vue') }),
     mail: Mail,
@@ -77,6 +88,7 @@ export default {
     'phone-charger': PhoneCharger,
     'phone-mail': PhoneMail,
     pin: Pin,
+    play: Play,
     plus: Plus,
     'v-menu': VMenu,
     'plus-minus': PlusMinus,
@@ -90,6 +102,8 @@ export default {
     quote: Quote,
     world: World,
     'world-detailed': WorldDetailed,
+    'x-twitter': XTwitter,
+    youtube: Youtube,
     'x-mark': defineAsyncComponent({ suspensible: false, hydrate: hydrateOnIdle(), loader: () => import('./icons/x-mark.vue') }),
     heart: defineAsyncComponent({ suspensible: false, hydrate: hydrateOnIdle(), loader: () => import('./icons/heart.vue') }),
     'charging-station': defineAsyncComponent({ suspensible: false, hydrate: hydrateOnIdle(), loader: () => import('./icons/charging-station.vue') }),

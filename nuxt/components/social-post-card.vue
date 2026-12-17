@@ -24,7 +24,7 @@
         </div>
       </div>
       <div class="social-post-card__linkedin-badge">
-        <i class="fab fa-linkedin social-post-card__linkedin-icon"></i>
+        <icon icon="linkedin" size="small" />
       </div>
     </header>
 
@@ -299,11 +299,6 @@ export default {
 .social-post-card__meta,
 .social-post-card__linkedin-badge {
   color: var(--color-copy-reduced);
-}
-
-.social-post-card__linkedin-icon {
-  font-size: 1.1rem;
-  line-height: 1;
 }
 
 .social-post-card__author-handle-time {
