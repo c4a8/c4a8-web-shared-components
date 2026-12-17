@@ -30,7 +30,7 @@
                 ]"
                 :style="fontSize ? { '--cta-custom-font-size': fontSize } : undefined"
               >
-                <i v-if="!ctaData" class="fas fa-play"></i>
+                <icon v-if="!ctaData" icon="play" :size="13" />
                 <cta v-else v-bind="ctaData" />
               </span>
             </div>
@@ -87,7 +87,7 @@
                   ]"
                   :style="fontSize ? { '--cta-custom-font-size': fontSize } : undefined"
                 >
-                  <i v-if="!ctaData" class="fas fa-play"></i>
+                  <icon v-if="!ctaData" icon="play" :size="13" />
                   <cta v-else v-bind="ctaData" />
                 </span>
               </div>
@@ -105,7 +105,7 @@
               ]"
               :style="fontSize ? { '--cta-custom-font-size': fontSize } : undefined"
             >
-              <i v-if="!ctaData" class="fas fa-play"></i>
+              <icon v-if="!ctaData" icon="play" :size="13" />
               <cta v-else v-bind="ctaData" />
             </span>
           </div>

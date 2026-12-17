@@ -6,7 +6,7 @@
 
     <template v-for="(listEntry, index) in getList" :key="index">
       <a :href="listEntry.link" target="_blank" rel="noopener" :class="socialItemClass">
-        <i :class="listEntry.icon"></i>
+        <icon :icon="listEntry.icon" />
       </a>
     </template>
   </div>
@@ -45,9 +45,9 @@ export default {
         'https://twitter.com/intent/tweet?text=&url=',
       ];
       const diverseIcons = {
-        email: 'fas fa-envelope',
-        linkedin: 'fab fa-linkedin',
-        twitter: 'fab fa-x-twitter',
+        email: 'envelope',
+        linkedin: 'linkedin',
+        twitter: 'x-twitter',
       };
 
       const authorSocials = [
@@ -143,10 +143,13 @@ export default {
     }
   }
 
-  .fas,
-  .fab {
-    font-size: 1.6em;
+  .icon {
     color: var(--color-trout);
+
+    svg {
+      width: 1.6em;
+      height: 1.6em;
+    }
 
     &:hover {
       opacity: 0.7;
@@ -158,9 +161,9 @@ export default {
       display: flex;
       flex-direction: column;
 
-      .fas,
-      .fab {
-        font-size: 1.5em;
+      .icon svg {
+        width: 1.5em;
+        height: 1.5em;
       }
     }
   }

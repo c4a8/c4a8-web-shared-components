@@ -34,7 +34,7 @@
               </div>
               <span class="media-viewer-container">
                 <span class="video-player-icon">
-                  <i class="fas fa-play"></i>
+                  <icon icon="play" :size="13" />
                 </span>
               </span>
             </lightbox>
@@ -54,7 +54,7 @@
               </div>
               <span class="media-viewer-container">
                 <span class="video-player-icon">
-                  <i class="fas fa-play"></i>
+                  <icon icon="play" :size="13" />
                 </span>
               </span>
             </a>
@@ -72,7 +72,7 @@
                 @click="handleButtonClick"
               >
                 <span class="video-player-icon video__player-icon">
-                  <i class="fas fa-play"></i>
+                  <icon icon="play" :size="13" />
                 </span>
               </a>
             </template>
