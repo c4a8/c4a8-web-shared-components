@@ -11,7 +11,7 @@ declare class JobListings {
     getUrl(type: any, params: any, action: any): string;
     fetch(url: any, options: any): Promise<any>;
     getLangFromEntry(entry: any): any;
-    getJobId(hash?: string): string;
+    getJobId(hash?: string): any;
     getOrderedList(list: any): any[];
     getFormData(form: any): {
         job_position_id: number;

@@ -929,6 +929,17 @@ $line-height-map: (
       &:nth-child(#{$i}n) {
         animation: svgShape#{$i} #{$i + 8}s ease-in-out alternate infinite;
         transform-origin: center;
+
+        // Firefox repaints the large shapes on every frame and keeps its GPU process
+        // busy while the hero is visible (scepman.com issue 237). There they move out and
+        // back once and then rest at their start pose; -moz-appearance matches Firefox only.
+        @supports (-moz-appearance: none) {
+          animation-iteration-count: 2;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          animation: none;
+        }
       }
     }
   }

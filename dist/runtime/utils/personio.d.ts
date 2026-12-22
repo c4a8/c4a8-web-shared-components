@@ -50,6 +50,7 @@ declare class Personio {
     fetch(url: any, options: any, type: any): Promise<any>;
     uploadDocuments(fileData: any): Promise<any[]>;
     uploadDocument(fileData: any): Promise<any>;
+    rejectWithResponse(response: any, reject: any): any;
     applyFileData(fileData: any, _: any, fields: any): Promise<any>;
     addFilesToFields(responses: any, fields: any, resolve: any, reject: any): Promise<any>;
     getMappedFieldName(name: any): any;
@@ -69,4 +70,5 @@ declare class Personio {
         'Ocp-Apim-Subscription-Key': any;
     };
     apply(fields: any): Promise<any>;
+    lastSentAttributeIds: any;
 }

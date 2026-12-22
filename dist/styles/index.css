@@ -17640,17 +17640,57 @@ input[type=submit].btn-block {
   animation: svgShape1 9s ease-in-out alternate infinite;
   transform-origin: center;
 }
+@supports (-moz-appearance: none) {
+  .svg-shape-animation path:nth-child(1n) {
+    animation-iteration-count: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svg-shape-animation path:nth-child(1n) {
+    animation: none;
+  }
+}
 .svg-shape-animation path:nth-child(2n) {
   animation: svgShape2 10s ease-in-out alternate infinite;
   transform-origin: center;
+}
+@supports (-moz-appearance: none) {
+  .svg-shape-animation path:nth-child(2n) {
+    animation-iteration-count: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svg-shape-animation path:nth-child(2n) {
+    animation: none;
+  }
 }
 .svg-shape-animation path:nth-child(3n) {
   animation: svgShape3 11s ease-in-out alternate infinite;
   transform-origin: center;
 }
+@supports (-moz-appearance: none) {
+  .svg-shape-animation path:nth-child(3n) {
+    animation-iteration-count: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svg-shape-animation path:nth-child(3n) {
+    animation: none;
+  }
+}
 .svg-shape-animation path:nth-child(4n) {
   animation: svgShape4 12s ease-in-out alternate infinite;
   transform-origin: center;
+}
+@supports (-moz-appearance: none) {
+  .svg-shape-animation path:nth-child(4n) {
+    animation-iteration-count: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svg-shape-animation path:nth-child(4n) {
+    animation: none;
+  }
 }
 
 @keyframes scaleOut {

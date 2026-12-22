@@ -51,11 +51,14 @@ class JobListings {
       } else {
         jobId = hash.substring(1);
       }
-    } else if (this.options.jobId) {
-      jobId = this.options.jobId;
     }
 
-    return jobId;
+    // Als Job-Id kommt aus dem Hash nur eine Zahl in Frage. Ein Anker wie #tab1 oder
+    // #text-image landet sonst ueber parseInt als NaN in job_position_id, und Personio
+    // beantwortet die Bewerbung mit 400.
+    if (!/^\d+$/.test(jobId)) jobId = '';
+
+    return jobId || this.options.jobId || '';
   }
 
   getOrderedList(list) {

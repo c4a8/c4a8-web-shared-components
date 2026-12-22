@@ -198,21 +198,44 @@ class Personio {
     });
   }
 
+  // Eine abgelehnte Bewerbung sagt bislang nur, dass sie abgelehnt wurde. Der Body
+  // nennt aber den Grund, etwa einen Attributwert, den Personio nicht als Option
+  // kennt. Ohne 'errors' im Body hat das alte reject ausserdem nie gefeuert und das
+  // Modal drehte sich endlos weiter, deshalb settlet das hier in jedem Fall.
+  rejectWithResponse(response, reject) {
+    return response
+      .text()
+      .catch(() => '')
+      .then((body) => {
+        let parsed = null;
+
+        try {
+          parsed = body ? JSON.parse(body) : null;
+        } catch {
+          // Kein JSON, der Rohtext unten reicht.
+        }
+
+        // Als ein String, nicht als Objekt: die Konsole klappt verschachtelte Arrays
+        // zu und genau darin steht die Begruendung.
+        console.error(
+          [
+            `Personio ${response.status} ${response.url}`,
+            `sentAttributeIds: ${(this.lastSentAttributeIds ?? []).join(', ')}`,
+            `response: ${body}`,
+          ].join('\n')
+        );
+
+        reject({ statusCode: response.status, errors: parsed?.errors ?? parsed ?? body });
+      });
+  }
+
   async applyFileData(fileData, _, fields) {
     return new Promise((resolve, reject) => {
       this.uploadDocuments(fileData)
         .then((responses) => {
           if (this.hasValidResponseCodes(responses)) return this.addFilesToFields(responses, fields, resolve, reject);
-          const response = responses[0];
 
-          response
-            .json()
-            .then((jsonResponse) => {
-              if (jsonResponse.errors) return reject({ statusCode: response.status, errors: jsonResponse.errors });
-            })
-            .catch((error) => {
-              return reject(error);
-            });
+          return this.rejectWithResponse(responses[0], reject);
         })
         .catch((error) => {
           return reject(error);
@@ -242,6 +265,15 @@ class Personio {
 
   getMappedFieldName(name) {
     let mappedName;
+
+    // Individuelle Personio-Attribute heissen in der API custom_attribute_<id>.
+    // Seiten duerfen sie als attribute_<id> oder voll ausgeschrieben angeben,
+    // beides landet hier auf dem API-Namen. Ohne diesen Zweig wuerde der
+    // default unten ein zweites Prefix anhaengen:
+    // custom_attribute_attribute_3840073.
+    const customAttribute = name.match(/^(?:custom_)?attribute_(\d+)$/);
+
+    if (customAttribute) return `custom_attribute_${customAttribute[1]}`;
 
     switch (name) {
       case 'salary':
@@ -282,14 +314,7 @@ class Personio {
         .then((response) => {
           if (this.isValidResponseCode(response)) return resolve();
 
-          response
-            .json()
-            .then((jsonResponse) => {
-              if (jsonResponse.errors) return reject({ statusCode: response.status, errors: jsonResponse.errors });
-            })
-            .catch((error) => {
-              return reject(error);
-            });
+          return this.rejectWithResponse(response, reject);
         })
         .catch((error) => {
           return reject(error);
@@ -337,6 +362,10 @@ class Personio {
 
   async apply(fields) {
     const url = this.getUrl(this.types.APPLICATIONS);
+
+    // Nur die Feldnamen, nie die Werte: ein falsch gemapptes Attribut faellt damit
+    // auf, ohne dass Bewerberdaten in der Konsole landen.
+    this.lastSentAttributeIds = (fields.fields?.attributes ?? []).map((attribute) => attribute.id);
 
     return this.fetch(url, {
       method: 'POST',
