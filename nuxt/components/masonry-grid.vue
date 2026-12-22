@@ -14,7 +14,7 @@
                 v-for="(social, index) in socials"
                 :key="index"
               >
-                <i :class="social.icon" class="fab"></i>
+                <icon :icon="social.icon.replace('fa-', '')" :size="24" />
               </a>
             </div>
           </header>

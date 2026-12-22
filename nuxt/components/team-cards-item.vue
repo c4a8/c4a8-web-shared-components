@@ -37,12 +37,12 @@
         <ul class="list-inline mb-0">
           <li v-if="twitter" class="list-inline-item">
             <a :href="twitter">
-              <i class="fab fa-x-twitter" style="font-size: 1.5rem"></i>
+              <icon icon="x-twitter" :size="24" />
             </a>
           </li>
           <li v-if="linkedin" class="list-inline-item">
             <a :href="linkedin">
-              <i class="fab fa-linkedin" style="font-size: 1.5rem"></i>
+              <icon icon="linkedin" :size="24" />
             </a>
           </li>
         </ul>

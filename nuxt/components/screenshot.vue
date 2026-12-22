@@ -30,7 +30,7 @@
             <v-img :img="image" :alt="alt" :cloudinary="cloudinary" class="position-relative z-index-2" />
             <span class="media-viewer-container">
               <span class="media-viewer-icon">
-                <i class="fas fa-plus"></i>
+                <icon icon="plus" :size="15" />
               </span>
             </span>
           </lightbox>
@@ -89,8 +89,13 @@ export default {
     }
   }
 
-  .media-viewer-icon {
-    font-size: 20px;
+  .media-viewer-icon svg {
+    overflow: visible;
+
+    path {
+      stroke: currentColor;
+      stroke-width: 4;
+    }
   }
 }
 
